@@ -5,7 +5,7 @@
 function world(opts={}){
  const W={gravity:opts.gravity??640,dt:1/240,bodies:[],boxes:[],shots:0,won:false,impactLog:[],time:0};
  W.circle=(x,y,r,m=1,vx=0,vy=0)=>{let b={x,y,r,m,vx,vy,active:true};W.bodies.push(b);return b};
- W.box=(x,y,w,h,props={})=>{let b={x,y,w,h,active:true,breakImpulse:props.breakImpulse??Infinity,kind:props.kind||'solid',restitution:props.restitution??0.08};W.boxes.push(b);return b};
+ W.box=(x,y,w,h,props={})=>{let b={x,y,w,h,active:true,breakImpulse:props.breakImpulse??Infinity,minMass:props.minMass??0,kind:props.kind||'solid',restitution:props.restitution??0.08};W.boxes.push(b);return b};
  W.step=()=>{const dt=W.dt;W.time+=dt;
  for(const b of W.bodies){if(!b.active)continue;b.vy+=W.gravity*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
  for(const o of W.boxes){if(!o.active)continue;let cx=Math.max(o.x,Math.min(b.x,o.x+o.w)),cy=Math.max(o.y,Math.min(b.y,o.y+o.h));let dx=b.x-cx,dy=b.y-cy,d2=dx*dx+dy*dy;if(d2>=b.r*b.r)continue;
@@ -14,7 +14,7 @@ function world(opts={}){
  if(impulse>=o.breakImpulse){o.active=false;W.impactLog.push({kind:'fracture',impulse,x:b.x,y:b.y});continue}
  b.x+=nx*depth;b.y+=ny*depth;
  if(vn<0){b.vx-=nx*vn*(1+o.restitution);b.vy-=ny*vn*(1+o.restitution)}
- if(o.kind==='vault'&&impulse>=180){W.won=true;W.impactLog.push({kind:'vault',impulse,x:b.x,y:b.y})}
+ if(o.kind==='vault'&&b.m>=o.minMass&&impulse>=180){W.won=true;W.impactLog.push({kind:'vault',impulse,x:b.x,y:b.y})}
  }
  if(b.y>600||b.x>750||b.x< -100)b.active=false;
  }
@@ -25,9 +25,9 @@ function world(opts={}){
 function demo(catcherX=220){
  const w=world();
  // The shelf is a breakable physical collider, not a switch or state transition.
- w.box(220,247,190,10,{breakImpulse:105,kind:'shelf'});
+ w.box(220,247,190,10,{breakImpulse:550,kind:'shelf'});
  w.box(0,445,580,20);
- w.box(328,395,56,50,{kind:'vault'});
+ w.box(328,395,56,50,{kind:'vault',minMass:2.5});
  w.box(catcherX,340,92,12,{kind:'catcher'});
  const payload=w.circle(355,226,11,3);
  // Initially stationary on shelf. A fired projectile can fracture the shelf.
