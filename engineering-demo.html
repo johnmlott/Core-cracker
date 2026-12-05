@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Core Cracker — Engineering Demonstration</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#111923;color:#f0f4f7;font:16px system-ui}main{max-width:740px;margin:auto;padding:12px}h1{font-size:1.4rem}canvas{width:100%;aspect-ratio:580/460;touch-action:none;border:1px solid #718493;border-radius:8px;background:#1d3040}.row{display:flex;gap:10px;align-items:center;margin:12px 0;flex-wrap:wrap}input{flex:1;min-width:80px}button{padding:12px 18px;border:1px solid #7f92a3;border-radius:8px;background:#f1cb76;color:#18232e;font:inherit;font-weight:700}small{color:#b8c7d4}#status{min-height:44px;color:#f2d28c}</style>
+<main><small>SUGAR CREEK GAMES · PHYSICS ENGINEERING EXPERIMENT</small><h1>One mechanism. Different geometry.</h1>
+<p>Break the shelf with the cannon. A heavy ball falls under gravity. Move the catch tray to change what the falling ball hits. The rules do not change.</p>
+<canvas id="board" width="1160" height="920" aria-label="Cannon aiming and physical demonstration"></canvas>
+<div class="row"><label>Aim <input id="angle" type="range" min="0" max="70" step=".25" value="39"></label><output id="degrees">39°</output></div>
+<div class="row"><label>Tray position <input id="tray" type="range" min="185" max="345" step="5" value="220"></label><output id="position">220</output></div>
+<div class="row"><button id="fire">Fire</button><button id="retry">Reset physics</button></div><p id="status" role="status">Aim at the shelf and fire.</p><small>Geometry control is an engineering diagnostic, not a proposed player-facing puzzle mechanic. Original Drop Gate remains at index.html.</small></main>
+<script src="engineering/physics.js"></script><script>
+const $=x=>document.getElementById(x),ctx=$('board').getContext('2d');let sim,angle=39,active=false,raf=0,shot=null,initialTray=220;
+function reset(){cancelAnimationFrame(raf);sim=CorePhysics.demo(+$('tray').value);active=false;shot=null;$('fire').disabled=false;$('status').textContent='Aim at the breakable shelf. Then watch the falling ball.';draw()}
+function draw(){ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,580,460);ctx.fillStyle='#1e3042';ctx.fillRect(0,0,580,460);for(const o of sim.w.boxes){if(!o.active)continue;ctx.fillStyle=o.kind==='vault'?'#72bfa3':o.kind==='shelf'?'#f0c678':o.kind==='catcher'?'#92a6bb':'#526779';ctx.fillRect(o.x,o.y,o.w,o.h)}
+for(const b of sim.w.bodies){if(!b.active)continue;ctx.fillStyle=b===sim.payload?'#efba6d':'#f7e7b0';ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill()}
+ctx.save();ctx.translate(44,397);ctx.rotate(-angle*Math.PI/180);ctx.fillStyle='#e6c37b';ctx.fillRect(0,-7,39,14);ctx.restore();
+ctx.fillStyle='#d6e4ed';ctx.font='13px system-ui';ctx.fillText('Breakable shelf',225,235);ctx.fillText('Vault',333,389);ctx.fillText('Catch tray',+$('tray').value,332)}
+function tick(){for(let i=0;i<3;i++)sim.w.step();draw();if(sim.w.won){active=false;$('status').textContent='The falling ball struck the vault. Gem freed!';$('fire').disabled=true;return}if(sim.w.time>4){active=false;$('status').textContent='The structure settled without freeing the gem. Move the tray and retry.';$('fire').disabled=true;return}raf=requestAnimationFrame(tick)}
+$('fire').onclick=()=>{if(active||sim.w.shots)return;CorePhysics.fire(sim.w,angle);active=true;$('fire').disabled=true;tick()};
+$('retry').onclick=reset;$('angle').oninput=e=>{angle=+e.target.value;$('degrees').textContent=angle.toFixed(2)+'°';draw()};$('tray').oninput=e=>{$('position').textContent=e.target.value;reset()};
+$('board').addEventListener('pointerdown',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)*580/r.width-44,y=397-(e.clientY-r.top)*460/r.height;if(x<10)return;angle=Math.max(0,Math.min(70,Math.round(Math.atan2(y,x)*180/Math.PI*4)/4));$('angle').value=angle;$('degrees').textContent=angle.toFixed(2)+'°';draw()});
+reset();
+</script></main></html>
