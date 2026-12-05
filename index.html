@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Core Cracker — Drop Gate</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121820;color:#edf1f5;font:16px system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px 12px max(16px,env(safe-area-inset-bottom))}
+header,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.eyebrow{display:block;color:#a9b9c8;font-size:.8rem}h1{font-size:1.45rem;margin:.1em 0}
+p{margin:.55em 0;line-height:1.35}.ammo{color:#ffe089;font-weight:700;white-space:nowrap}
+canvas{display:block;width:100%;height:auto;aspect-ratio:580/484;background:#1c2630;border:1px solid #536374;border-radius:8px;touch-action:none}
+.controls{margin-top:10px}.controls input{min-width:0;flex:1;accent-color:#f8ce72}
+button{min-height:46px;padding:0 15px;background:#2c3b48;color:#fff;border:1px solid #6f8294;border-radius:6px;font:inherit;font-weight:650}
+#fire{background:#f8ce72;color:#21201a;border-color:#f8ce72}button:disabled{opacity:.45}
+#status{min-height:2.7em;color:#f5da96}details{margin-top:.4em;color:#c0ccd7}summary{cursor:pointer;min-height:36px}output{font-variant-numeric:tabular-nums;min-width:3.5em;text-align:right}
+</style>
+<main>
+<header><div><span class="eyebrow">CORE CRACKER · MILESTONE 10</span><h1>Drop Gate</h1></div><span class="ammo" id="ammo"></span></header>
+<p>Crack the vault and free the gem in two shots.</p>
+<canvas id="board" width="1160" height="968" aria-label="Cannon puzzle. Touch the board to aim or use the angle slider."></canvas>
+<div class="controls">
+<label for="aim">Aim</label><input id="aim" type="range" value="2"><output id="degrees" for="aim"></output>
+<button id="fire">Fire</button><button id="reset">Retry</button>
+</div>
+<p id="status" role="status">Touch or drag on the board to aim, then tap Fire.</p>
+<details><summary>How the rig works</summary>
+<p>Shots stop on first contact. Amber weights can be knocked off. Take away enough weight and the heavier end of the beam sinks to its stop. The left end can trip the steel shutter lever.</p>
+<p>The red release drops the ram straight down from its current position. The catch tray can stop it. Look at where the ram hangs before shooting the release.</p>
+</details>
+</main>
+<script>
+/* Shared by the offline player and exhaustive validator. Screen coordinates, fixed power. */
+const Physics = (() => {
+  const origin = {x:48,y:365}, pivot = {x:312,y:234};
+  const speed = 1100, gravity = 620, radius = 5;
+  const min = -20, max = 78, step = .125;
+  const angles = Array.from({length:(max-min)/step+1}, (_,i)=>min+i*step);
+  const start = () => ({left:true,right:true,ram:true,land:'',open:false,won:false,ammo:2});
+  const torque = s => -140*3*Number(s.left) + 140*3*Number(s.right) + (s.ram?172*2:0)-344;
+  const pose = s => {
+    const moment = torque(s);
+    return (Math.abs(moment)<=360 ? 0 : Math.sign(moment)*33)*Math.PI/180;
+  };
+  function local(x,y,a) {
+    return {x:pivot.x+x*Math.cos(a)-y*Math.sin(a),y:pivot.y+x*Math.sin(a)+y*Math.cos(a)};
+  }
+  const vault = {x:520,y:385,w:35,h:53};
+  const catcher = {x:438,y:350,w:61,h:13};
+  const shield = {x:446,y:371,w:18,h:83};
+  const roof = {x:461,y:372,w:55,h:17};
+  function geometry(s) {
+    const a = pose(s);
+    const boxes = [
+      {id:'catcher',...catcher},
+      {id:'roof',...roof},
+      {id:'vault',...vault},
+      {id:'floor',x:0,y:454,w:580,h:30},
+      {id:'beam',a,x:pivot.x,y:pivot.y,offsetX:-145,offsetY:-6,w:323,h:12},
+    ];
+    if (!s.open) boxes.push({id:'shield',...shield});
+    if (s.land) boxes.push({id:'spentRam',x:s.land.x-13,y:s.land.y-18,w:26,h:18});
+    if (s.ram) {
+      // The stationary release plate drives the moving ram through a cable.
+      const ram=local(172,-145,a);
+      boxes.push({id:'ram',...ram,offsetX:-13,offsetY:-9,w:26,h:18});
+      boxes.push({id:'pin',x:119,y:100,offsetX:-19,offsetY:-14,w:38,h:29});
+    }
+    if (s.left) boxes.push({id:'left',...local(-140,-53,a),offsetX:-23,offsetY:-20,w:46,h:40});
+    if (s.right) boxes.push({id:'right',...local(140,40,a),offsetX:-22,offsetY:-20,w:44,h:40});
+    return boxes;
+  }
+  // Slab intersection along a small segment. Rotating the segment keeps beam collision aligned.
+  function contact(p,q,box) {
+    const c = Math.cos(box.a||0), s = Math.sin(box.a||0);
+    const x = p.x-box.x, y = p.y-box.y, dx = q.x-p.x, dy = q.y-p.y;
+    const ox = box.offsetX||0, oy = box.offsetY||0;
+    let first = 0, last = 1;
+    for (const [v,d,lo,hi] of [
+      [x*c+y*s,dx*c+dy*s,ox-radius,ox+box.w+radius],
+      [-x*s+y*c,-dx*s+dy*c,oy-radius,oy+box.h+radius],
+    ]) {
+      if (Math.abs(d)<1e-10) {
+        if (v<lo||v>hi) return Infinity;
+        continue;
+      }
+      const a=(lo-v)/d, b=(hi-v)/d;
+      first=Math.max(first,Math.min(a,b));
+      last=Math.min(last,Math.max(a,b));
+      if (first>last) return Infinity;
+    }
+    return first;
+  }
+  function flight(state,angle, geometryForShot = geometry) {
+    const boxes = geometryForShot(state);
+    const radians=angle*Math.PI/180, vx=speed*Math.cos(radians), vy=-speed*Math.sin(radians);
+    let p=origin;
+    const points=[p];
+    for(let i=1;i<=270;i++) {
+      const time=i/240;
+      const q={x:origin.x+vx*time,y:origin.y+vy*time+gravity*time*time/2};
+      let t=Infinity, hit=null;
+      for(const box of boxes) {
+        const f=contact(p,q,box);
+        if(f<t) {t=f;hit=box.id;}
+      }
+      if(hit) {
+        points.push({x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t});
+        return {hit,points};
+      }
+      points.push(q);
+      if(q.x>580) break;
+      p=q;
+    }
+    return {hit:'miss',points};
+  }
+  // Low ballistic arc to the touched point. Preview still stops at the first obstacle.
+  function aimAt(dx,dy) {
+    const fall = gravity*dx*dx/(2*speed*speed);
+    const discriminant = dx*dx - 4*fall*(fall-dy);
+    const slope = discriminant < 0 ? dx/(2*fall) : 2*(fall-dy)/(dx+Math.sqrt(discriminant));
+    const degrees = Math.atan(slope)*180/Math.PI;
+    return Math.min(max,Math.max(min,Math.round(degrees/step)*step));
+  }
+  function ramLanding(s) {
+    const {x}=local(172,-145,pose(s));
+    if(x>=catcher.x-2&&x<=catcher.x+catcher.w+2) return {x,y:catcher.y,surface:'tray'};
+    if(x>=vault.x&&x<=vault.x+vault.w) return {x,y:vault.y,surface:'vault'};
+    return {x,y:454,surface:'floor'};
+  }
+  function resolve(s,hit) {
+    if(s.ammo===0||s.won) return {state:s,message:''};
+    const n={...s,ammo:s.ammo-1};
+    let message = hit==='miss'?'The ball cleared the structure.':'The ball stopped against fixed steel.';
+    if(hit==='left'||hit==='right') {
+      n[hit]=false;
+      message='The shot knocked a weight off the beam.';
+    } else if(hit==='pin') {
+      const landing=ramLanding(s);
+      n.ram=false;
+      n.land={x:landing.x,y:landing.y};
+      if(landing.surface==='tray') {
+        message='The catch tray took the falling ram.';
+      } else if(landing.surface==='vault') {
+        n.land.y+=35;
+        n.won=true;
+        message='The ram split the vault from above.';
+      } else {
+        message='The ram fell beside the vault.';
+      }
+    } else if(hit==='vault') {
+      n.won=true;
+      message='The ball split the exposed vault.';
+    } else if(hit==='shield') {
+      message='The steel shutter stopped the ball.';
+    } else if(hit==='spentRam') {
+      message='The spent ram stopped the ball.';
+    }
+    // The left beam end reaches a plunger only at the left-down stop.
+    const lever=local(-145,0,pose(n));
+    if(!n.open&&lever.y>=307) {
+      n.open=true;
+      message+=' The low beam end tripped the shutter lever.';
+    } else if(Math.sign(pose(n))!==Math.sign(pose(s))&&(hit==='left'||hit==='right')) {
+      message+=pose(n)===0?' The beam returned to level.':' The heavier end sank.';
+    }
+    if(!n.won&&n.ammo===0) message+=' Out of shots. Retry to reset the rig.';
+    return {state:n,message};
+  }
+  return {origin,pivot,vault,catcher,shield,roof,start,angles,min,max,step,pose,local,geometry,flight,aimAt,ramLanding,resolve};
+})();
+if(typeof module!=='undefined') module.exports=Physics;
+
+</script>
+<script>
+const p = Physics;
+const el = id => document.getElementById(id);
+const canvas = el('board'), ctx = canvas.getContext('2d');
+const slider = el('aim'), fireButton = el('fire'), resetButton = el('reset');
+Object.assign(slider,{min:p.min,max:p.max,step:p.step});
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let state, preview, shot, frame, pointer;
+const rectangle = (x,y,w,h,color) => {ctx.fillStyle=color;ctx.fillRect(x,y,w,h);};
+function line(points,color,width=2) {
+  ctx.strokeStyle=color; ctx.lineWidth=width; ctx.beginPath();
+  for(const [i,point] of points.entries()) i ? ctx.lineTo(...point) : ctx.moveTo(...point);
+  ctx.stroke();
+}
+function circle(x,y,r,color) {
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+}
+function label(text,x,y,color='#e5edf3',size=17) {
+  ctx.fillStyle=color;ctx.font='bold '+size+'px sans-serif';ctx.textAlign='center';ctx.fillText(text,x,y);
+}
+function box({x,y,w,h},color) {rectangle(x,y,w,h,color);}
+function gem(x,y,size) {
+  ctx.beginPath();ctx.moveTo(x,y-size);ctx.lineTo(x+size,y);
+  ctx.lineTo(x,y+size);ctx.lineTo(x-size,y);ctx.closePath();
+  ctx.fillStyle='#63e8bb';ctx.fill();ctx.strokeStyle='#caffee';ctx.lineWidth=2;ctx.stroke();
+}
+function render(now=0) {
+  ctx.setTransform(2,0,0,2,0,0);rectangle(0,0,580,484,'#1c2630');
+  const elapsed=shot ? now-shot.start : 0;
+  const after=shot&&elapsed>=shot.flightMs;
+  const t=after?Math.max(0,Math.min(1,(elapsed-shot.flightMs)/shot.settleMs)):0;
+  const live=after?shot.result.state:state;
+  const angle=p.pose(state)+(p.pose(live)-p.pose(state))*(1-Math.pow(1-t,3));
+  const at=(x,y)=>p.local(x,y,angle);
+  const ram=at(172,-145), release={x:119,y:100};
+  rectangle(0,454,580,30,'#374655');
+  line([[0,454],[580,454]],'#8496a5',2);
+  // Connector is drawn behind the cannon's plane, like the rear hinge mounting.
+  line([[184,319],[184,472],[452,472],[452,445]],'#698d91',3);
+  rectangle(177,313-(live.open?0:10),14,23,'#80c1b8');
+  label('SHUTTER LEVER',184,361,'#a8c9cc',15);
+  rectangle(303,241,18,213,'#253541');
+  box(p.catcher,'#708694');
+  line([[438,345],[438,350],[499,350],[499,345]],'#adc1ca',3);
+  label('TRAY',469,343,'#b8cad5',15);
+  box(p.roof,'#687c8a');
+  const shutterT=state.open?1:live.open?t:0;
+  if(shutterT<1) rectangle(p.shield.x,p.shield.y+p.shield.h*shutterT,p.shield.w,p.shield.h*(1-shutterT),'#7a929e');
+  if(!live.won||t<.68) {
+    box(p.vault,'#677586');
+    rectangle(p.vault.x+4,p.vault.y+3,p.vault.w-8,p.vault.h-7,'#343f4b');
+    gem(538,415,8);label('VAULT',538,441,'#edf2f7',11);
+  } else {
+    const spread=(t-.68)/.32;
+    for(let i=0;i<8;i++) {
+      const dx=(i-3.5)*9*spread, dy=-Math.sin(spread*Math.PI)*((i%3)*8+12);
+      rectangle(534+dx,432+dy,7,6,i%2?'#a1aebb':'#6a7f90');
+    }
+    gem(538,416-Math.sin(spread*Math.PI/2)*25,13);
+  }
+  if(live.won&&!shot) gem(538,390,13);
+  ctx.save();ctx.translate(p.pivot.x,p.pivot.y);ctx.rotate(angle);
+  rectangle(-145,-6,323,12,'#9bafbb');
+  rectangle(-145,-6,323,3,'#d1dbe0');
+  ctx.restore();
+  circle(p.pivot.x,p.pivot.y,12,'#374c59');circle(p.pivot.x,p.pivot.y,5,'#d7e0e7');
+  for(const [id,x,y,mass,offset,width] of [['left',-140,-53,'3 t',-23,46],['right',140,40,'3 t',-22,44]]) {
+    if(!state[id]&&!live[id]) continue;
+    const weight=live[id]?at(x,y):p.local(x,y,p.pose(state));
+    const anchor=at(x,0);
+    const falling=live[id]?0:t;
+    if(!falling) line([[anchor.x,anchor.y],[weight.x,weight.y]],'#cfb377',4);
+    const wy=weight.y+(490-weight.y)*falling*falling;
+    rectangle(weight.x+offset,wy-20,width,40,'#edc371');
+    label(mass,weight.x,wy+6,'#27231d');
+  }
+  if(live.ram) {
+    const anchor=at(172,0);
+    // A thin cable and the ram's projection show what the release will affect.
+    line([[release.x,release.y],[release.x,44],[ram.x,44],[ram.x,ram.y]],'#ab7773',2);
+    line([[anchor.x,anchor.y],[ram.x,ram.y]],'#8ea4ad',3);
+    ctx.setLineDash([4,6]);
+    line([[ram.x,ram.y+13],[ram.x,p.ramLanding(live).y]],'#93a7ac',1);
+    ctx.setLineDash([]);
+    rectangle(release.x-19,release.y-14,38,29,'#da786b');
+    label('RELEASE',release.x+9,release.y-22,'#f6aaa0',16);
+    rectangle(ram.x-13,ram.y-9,26,18,'#acb9c6');
+    label('RAM',Math.min(548,ram.x+30),ram.y-14,'#d0dce7',16);
+  } else if(live.land) {
+    const before=p.local(172,-145,p.pose(state));
+    const y=shot&&state.ram?before.y+(live.land.y-before.y)*Math.min(1,t*t*1.9):live.land.y;
+    rectangle(live.land.x-13,y-18,26,18,'#9aabbc');
+  }
+  if(!shot&&!state.won&&state.ammo) {
+    ctx.setLineDash([2,7]);
+    line(preview.points.map(q=>[q.x,q.y]),'#f2d79b',2);
+    ctx.setLineDash([]);
+    const end=preview.points.at(-1);
+    if(preview.hit!=='miss')circle(end.x,end.y,4,'#f9d77e');
+  }
+  const aim=Number(slider.value)*Math.PI/180;
+  circle(p.origin.x-9,p.origin.y+13,18,'#0f151d');
+  line([[p.origin.x-10,p.origin.y+6],[p.origin.x+27*Math.cos(aim),p.origin.y-27*Math.sin(aim)]],'#b8c6d0',14);
+  if(shot&&!after) {
+    const q=shot.path.points[Math.min(shot.path.points.length-1,Math.floor(elapsed/shot.flightMs*shot.path.points.length))];
+    circle(q.x,q.y,5,'#fff0b5');
+  }
+  if(after&&t<.22&&shot.path.hit!=='miss') {
+    const q=shot.path.points.at(-1);circle(q.x,q.y,5+36*t,'#f6c975');
+  }
+}
+function refresh() {
+  el('ammo').textContent=state.ammo+' / 2 shots';
+  el('degrees').textContent=Number(slider.value).toFixed(2)+'°';
+  slider.disabled=fireButton.disabled=Boolean(shot||state.won||!state.ammo);
+  preview=p.flight(state,Number(slider.value));
+  render();
+}
+function reset() {
+  cancelAnimationFrame(frame);shot=null;pointer=null;state=p.start();slider.value=2;
+  el('status').textContent='Touch or drag on the board to aim, then tap Fire.';
+  refresh();
+}
+function animation(now) {
+  render(now);
+  if(now-shot.start<shot.flightMs+shot.settleMs) frame=requestAnimationFrame(animation);
+  else finish();
+}
+function finish() {
+  state=shot.result.state;
+  el('status').textContent=(state.won?'Gem freed! ':'')+shot.result.message;
+  shot=null;refresh();
+}
+function shoot() {
+  if(shot||!state.ammo||state.won)return;
+  const path=preview;
+  shot={path,result:p.resolve(state,path.hit),start:performance.now(),flightMs:Math.max(160,path.points.length/240*1000),settleMs:630};
+  fireButton.disabled=slider.disabled=true;
+  if(reducedMotion)finish();
+  else frame=requestAnimationFrame(animation);
+}
+function pointAim(event) {
+  const rect=canvas.getBoundingClientRect(), dx=(event.clientX-rect.left)*580/rect.width-p.origin.x;
+  const dy=(event.clientY-rect.top)*484/rect.height-p.origin.y;
+  if(dx<8)return;
+  slider.value=p.aimAt(dx,dy);
+  refresh();
+}
+canvas.addEventListener('pointerdown',event=>{
+  if(slider.disabled||pointer!==null)return;
+  pointer=event.pointerId;canvas.setPointerCapture(pointer);pointAim(event);
+});
+canvas.addEventListener('pointermove',event=>{if(event.pointerId===pointer&&!slider.disabled)pointAim(event);});
+canvas.addEventListener('lostpointercapture',()=>{pointer=null;});
+slider.addEventListener('input',refresh);
+fireButton.addEventListener('click',shoot);
+resetButton.addEventListener('click',reset);
+reset();
+
+</script>
+</html>
