@@ -27,7 +27,7 @@ function world(opts={}){
  for(const o of W.boxes){if(!o.active)continue;let cx=Math.max(o.x,Math.min(b.x,o.x+o.w)),cy=Math.max(o.y,Math.min(b.y,o.y+o.h));let dx=b.x-cx,dy=b.y-cy,d2=dx*dx+dy*dy;if(d2>=b.r*b.r)continue;
  let nx,ny,depth;if(d2>1e-10){let d=Math.sqrt(d2);nx=dx/d;ny=dy/d;depth=b.r-d}else{let left=b.x-o.x,right=o.x+o.w-b.x,top=b.y-o.y,bottom=o.y+o.h-b.y;let k=Math.min(left,right,top,bottom);nx=k===left?-1:k===right?1:0;ny=k===top?-1:k===bottom?1:0;depth=b.r+k}
  let vn=b.vx*nx+b.vy*ny;let impulse=Math.max(0,-vn*b.m*(1+o.restitution));
- if(impulse>=o.breakImpulse){o.active=false;W.impactLog.push({kind:'fracture',impulse,x:b.x,y:b.y});continue}
+ if(impulse>=o.breakImpulse){o.active=false;W.impactLog.push({kind:'fracture',impulse,x:b.x,y:b.y});if(b.projectile){b.active=false;break}continue}
  b.x+=nx*depth;b.y+=ny*depth;
  if(vn<0){b.vx-=nx*vn*(1+o.restitution);b.vy-=ny*vn*(1+o.restitution)}
  if(o.kind==='vault'&&b.m>=o.minMass&&impulse>=180){W.won=true;W.impactLog.push({kind:'vault',impulse,x:b.x,y:b.y})}
@@ -49,7 +49,12 @@ function demo(catcherX=220){
  // Initially stationary on shelf. A fired projectile can fracture the shelf.
  return {w,payload};
 }
-function fire(w,angle,origin={x:44,y:397},speed=980){const a=angle*Math.PI/180;const shot=w.circle(origin.x,origin.y,5,1.5,speed*Math.cos(a),-speed*Math.sin(a));w.shots++;return shot}
-root.CorePhysics={world,demo,fire};
+function structuralPuzzle(){
+ const {w,payload}=demo(310);
+ w.boxes.find(o=>o.kind==='catcher').breakImpulse=1300;
+ return {w,payload};
+}
+function fire(w,angle,origin={x:44,y:397},speed=980){const a=angle*Math.PI/180;const shot=w.circle(origin.x,origin.y,5,1.5,speed*Math.cos(a),-speed*Math.sin(a));shot.projectile=true;w.shots++;return shot}
+root.CorePhysics={world,demo,structuralPuzzle,fire};
 if(typeof module!=='undefined')module.exports=root.CorePhysics;
 })(typeof globalThis!=='undefined'?globalThis:this);
