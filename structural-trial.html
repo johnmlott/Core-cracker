@@ -3,8 +3,22 @@ const $=id=>document.getElementById(id),canvas=$('board'),g=canvas.getContext('2
 function reset(){cancelAnimationFrame(frame);sim=CorePhysics.structuralPuzzle();shots=0;busy=false;angle=40;$('aim').value=40;$('status').textContent='Study the structure and plan your shots.';draw()}
 function render(){g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,580,460);g.fillStyle='#203348';g.fillRect(0,0,580,460);for(const o of sim.w.boxes){if(!o.active)continue;g.fillStyle=o.kind==='vault'?'#76c8a9':o.kind==='shelf'?'#eac57b':o.kind==='catcher'?'#9eafbe':'#536c7a';g.fillRect(o.x,o.y,o.w,o.h)}
 for(const b of sim.w.bodies){if(!b.active)continue;g.fillStyle=b===sim.payload?'#e8b66e':'#f6e9b5';g.beginPath();g.arc(b.x,b.y,b.r,0,Math.PI*2);g.fill()}
+// Predict first impact against current live geometry using a separate physics world.
+if(!busy&&shots<2&&!sim.w.won){
+ const ghost=CorePhysics.world();
+ for(const o of sim.w.boxes)if(o.active)ghost.box(o.x,o.y,o.w,o.h,{breakImpulse:o.breakImpulse,minMass:o.minMass,loadWeakening:o.loadWeakening,kind:o.kind});
+ const ball=CorePhysics.fire(ghost,angle);
+ const pts=[{x:ball.x,y:ball.y}];
+ for(let i=0;i<250;i++){
+   const before=ghost.impactLog.length,oldVx=ball.vx,oldVy=ball.vy;
+   ghost.step();pts.push({x:ball.x,y:ball.y});
+   if(ghost.impactLog.length>before||!ball.active||Math.abs(ball.vx-oldVx)>40||ball.y>450||ball.x>580)break;
+ }
+ g.save();g.strokeStyle='#f5d789';g.lineWidth=2;g.setLineDash([5,6]);g.beginPath();
+ pts.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.stroke();g.setLineDash([]);g.restore();
+}
 g.save();g.translate(44,397);g.rotate(-angle*Math.PI/180);g.fillStyle='#eac57b';g.fillRect(0,-7,41,14);g.restore();
-g.fillStyle='#d8e6ef';g.font='13px system-ui';g.fillText('Suspended weight',295,210);g.fillText('Breakable shelf',230,240);g.fillText('Catch beam',315,328);g.fillText('Gem vault',330,386);
+g.fillStyle='#d8e6ef';g.font='13px system-ui';g.fillText('Gem',344,386);
 $('degrees').textContent=angle.toFixed(2)+'°';$('ammo').textContent=(2-shots)+' shots left';$('fire').disabled=busy||sim.w.won||shots>=2}
 function draw(){render()}
 function tick(now){for(let i=0;i<4;i++)sim.w.step();draw();if(sim.w.won){busy=false;$('status').textContent='Gem released! Victory!';draw();return}if(now-start>=2400){busy=false;$('status').textContent=shots===2?'No shots left. Retry to attempt a different solution.':'The structure has settled. Plan your next shot.';draw();return}frame=requestAnimationFrame(tick)}
