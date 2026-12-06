@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121922">
+<link rel="icon" href="data:,">
+<title>Three-Star Challenge · Core Cracker</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#121922;color:#eef3f8;font:15px/1.35 system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:540px;margin:auto;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#eyebrow{display:block;font-size:.7rem;letter-spacing:.08em;color:#93a3b5}
+h1{font-size:1.2rem;margin:0}
+#goal{margin:1px 0 4px;color:#c9d5e1;font-size:.85rem}
+#ammo{display:flex;gap:4px;padding-top:4px}
+#ammo i{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff1c6,#d1a24a);display:block}
+#ammo i.spent{background:#3a4552}
+.toolbar{display:flex;gap:6px;align-items:center;margin-top:4px}
+.toolbar a,.toolbar button,.toolbar label{font-size:.8rem;color:#b9c8d8}
+canvas{display:block;margin:4px auto 0;border-radius:10px;border:1px solid #33445a;touch-action:none;background:#17202c;-webkit-user-select:none;user-select:none}
+#controls{margin-top:6px}
+.row{display:flex;gap:8px;align-items:center}
+button{min-height:46px;min-width:46px;border-radius:10px;border:1px solid #5f7389;background:#25344a;color:#eef3f8;font:inherit;font-weight:700;touch-action:manipulation}
+button:disabled{opacity:.45}
+#fire{flex:1;background:#ffce70;color:#231f12;border-color:#ffce70;font-size:1.05rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#status{min-height:2.7em;margin:6px 0 0;color:#f4dc9c;font-size:.86rem}
+#rulesBox{background:#1b2533;border:1px solid #33445a;border-radius:10px;padding:6px 10px;margin-top:6px;font-size:.84rem}
+#rulesBox ul{margin:4px 0;padding-left:18px}
+#rulesBox li{margin:3px 0}
+.link{background:none;border:none;min-height:32px;padding:0 4px;text-decoration:underline;color:#b9c8d8;font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(8,12,18,.78);display:flex;align-items:center;justify-content:center;padding:14px;z-index:5}
+.modal[hidden]{display:none}
+.modal>div{background:#1b2533;border:1px solid #ffce70;border-radius:14px;padding:14px 16px;max-width:420px;max-height:88vh;overflow:auto}
+.modal h2{margin:0 0 4px;font-size:1.05rem;color:#ffce70}
+.modal ul{margin:6px 0;padding-left:18px;font-size:.9rem}.modal li{margin:5px 0}
+.modal .row{justify-content:flex-end}
+#introOk{background:#ffce70;color:#231f12;border-color:#ffce70;padding:0 22px}
+#meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding-top:2px}
+#shots{font-size:.95rem;color:#ffdb8a;font-variant-numeric:tabular-nums}
+#best{font-size:.75rem;color:#9fb0c2}
+.st{color:#3a4656;display:inline-block}.st.on{color:#ffcf4a;text-shadow:0 0 8px rgba(255,207,74,.45)}
+.st.sm{font-size:.85rem}
+.st.big{font-size:2.6rem;margin:0 3px;transform:scale(.2);opacity:0;animation:pop .45s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:calc(var(--i)*.22s + .15s)}
+@keyframes pop{to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion: reduce){.st.big{animation:none;transform:none;opacity:1}}
+#winNote span{display:block;margin:3px 0;color:#c9d5e1;font-size:.9rem}
+#winNote span:last-child{color:#93a3b5;font-size:.8rem}
+.row.col{flex-direction:column;align-items:stretch;gap:8px}
+#win .primary,#win a.primary{background:#ffce70;color:#231f12;border:1px solid #ffce70}
+#win a.secondary,#win #list{background:#25344a;color:#eef3f8;border:1px solid #5f7389}
+#win #list{display:inline-flex}
+#win #list[hidden]{display:none}
+button.pulse{animation:pulse 1.2s ease-in-out infinite;border-color:#ffce70}
+@keyframes pulse{50%{box-shadow:0 0 0 4px rgba(255,206,112,.35)}}
+#win{position:fixed;inset:0;background:rgba(8,12,18,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+#win[hidden]{display:none}
+#win>div{background:#1d2938;border:1px solid #55f0cf;border-radius:14px;padding:18px;max-width:320px;text-align:center}
+#win h2{margin:0 0 4px;color:#55f0cf}
+#win .row{justify-content:center;margin-top:12px}
+#win a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:10px;background:#55f0cf;color:#0f2a24;font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<div id="top">
+  <div><span id="eyebrow">THREE-STAR CHALLENGE</span><h1 id="title">Loading…</h1><p id="goal"></p></div>
+  <div id="meta"><strong id="shots">Shots: 0</strong><span id="best"></span></div>
+</div>
+<canvas id="board" aria-label="Puzzle board. Touch to aim; the dotted line stops at the first thing the shot will hit."></canvas>
+<div id="controls">
+  <span id="aimInfo" class="sr" aria-live="polite"></span>
+  <div class="row" id="fireRow">
+    <button id="left" aria-label="Aim at the next thing higher up">▲</button>
+    <button id="right" aria-label="Aim at the next thing lower down">▼</button>
+    <button id="fire">Fire</button>
+    <button id="reset">Retry</button>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div class="toolbar"><a href="index.html">‹ Puzzle list</a><button class="link" id="rulesBtn">How the rig works</button><label><input type="checkbox" id="mute"> mute</label></div>
+  <div id="rulesBox" hidden><ul id="rules"></ul></div>
+</div>
+</main>
+<div id="intro" class="modal" hidden><div><h2 id="introTitle">How this rig works</h2><ul id="introRules"></ul><div class="row"><button id="introOk">Got it</button></div></div></div>
+<div id="win" hidden><div><h2>Gem freed!</h2><div id="winStars" aria-live="polite"></div><p id="winShots"></p><p id="winNote"></p><div class="row col"><button id="again">Retry for ★★★</button><a id="next" href="index.html">Next ›</a><a id="list" href="index.html">Puzzle list</a></div></div></div>
+<script src="rig.js?v=16.2"></script>
+<script src="reach.js?v=16.2"></script>
+<script src="play.js?v=16.2"></script>
+</body>
+</html>

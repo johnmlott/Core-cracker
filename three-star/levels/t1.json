@@ -1,0 +1,195 @@
+{
+ "id": "t1",
+ "title": "Cascade",
+ "goal": "Crack the vault.",
+ "ammo": 99,
+ "stars": {
+  "three": 1,
+  "two": 2
+ },
+ "viewTop": 110,
+ "introRules": true,
+ "rules": [
+  "A beam tips toward the heavier side. A weight counts for more the further it sits from the pivot.",
+  "A loose ball rolls downhill along a tipped beam. A peg stops it; otherwise it rolls off the end.",
+  "Shoot a rope to drop its weight straight down. It stays wherever it lands.",
+  "Anything heavy enough that lands on the vault cracks it open."
+ ],
+ "parts": [
+  {
+   "id": "floor",
+   "type": "steel",
+   "x": 0,
+   "y": 510,
+   "w": 360,
+   "h": 30
+  },
+  {
+   "id": "beamA",
+   "name": "the upper beam",
+   "type": "beam",
+   "x": 200,
+   "y": 230,
+   "n": 2,
+   "u": 26,
+   "tilt": 16,
+   "pegs": [
+    true,
+    false
+   ]
+  },
+  {
+   "id": "ballA",
+   "name": "the 3 t ball",
+   "type": "ball",
+   "mass": 3,
+   "loc": {
+    "kind": "cup",
+    "beam": "beamA",
+    "at": 0
+   }
+  },
+  {
+   "id": "wA",
+   "name": "the upper-left weight",
+   "type": "weight",
+   "mass": 1,
+   "loc": {
+    "kind": "hang",
+    "beam": "beamA",
+    "at": -2,
+    "len": 26
+   }
+  },
+  {
+   "id": "wA2",
+   "name": "the upper-right weight",
+   "type": "weight",
+   "mass": 2,
+   "loc": {
+    "kind": "hang",
+    "beam": "beamA",
+    "at": 1,
+    "len": 26
+   }
+  },
+  {
+   "id": "beamB",
+   "name": "the lower beam",
+   "type": "beam",
+   "x": 230,
+   "y": 390,
+   "n": 2,
+   "u": 26,
+   "tilt": 16,
+   "pegs": [
+    true,
+    false
+   ]
+  },
+  {
+   "id": "ballB",
+   "name": "the 2 t ball",
+   "type": "ball",
+   "mass": 2,
+   "loc": {
+    "kind": "cup",
+    "beam": "beamB",
+    "at": -2
+   }
+  },
+  {
+   "id": "wL1",
+   "name": "the far-left weight",
+   "type": "weight",
+   "mass": 1,
+   "loc": {
+    "kind": "hang",
+    "beam": "beamB",
+    "at": -2,
+    "len": 64,
+    "dx": 0
+   }
+  },
+  {
+   "id": "wL2",
+   "name": "a near-left weight",
+   "type": "weight",
+   "mass": 1,
+   "loc": {
+    "kind": "hang",
+    "beam": "beamB",
+    "at": -1,
+    "len": 18,
+    "dx": -7
+   }
+  },
+  {
+   "id": "wL3",
+   "name": "a near-left weight",
+   "type": "weight",
+   "mass": 1,
+   "loc": {
+    "kind": "hang",
+    "beam": "beamB",
+    "at": -1,
+    "len": 44,
+    "dx": 7
+   }
+  },
+  {
+   "id": "wR1",
+   "name": "a right weight",
+   "type": "weight",
+   "mass": 1,
+   "loc": {
+    "kind": "hang",
+    "beam": "beamB",
+    "at": 1,
+    "len": 30
+   }
+  },
+  {
+   "id": "wR2",
+   "name": "the big right weight",
+   "type": "weight",
+   "mass": 2,
+   "loc": {
+    "kind": "hang",
+    "beam": "beamB",
+    "at": 2,
+    "len": 30
+   }
+  },
+  {
+   "id": "hookBar",
+   "type": "deco",
+   "x": 240,
+   "y": 296,
+   "w": 32,
+   "h": 6
+  },
+  {
+   "id": "hook",
+   "name": "the hanging 2 t weight",
+   "type": "weight",
+   "mass": 2,
+   "loc": {
+    "kind": "hook",
+    "x": 256,
+    "y": 300,
+    "len": 12
+   }
+  },
+  {
+   "id": "vault",
+   "name": "the vault",
+   "type": "vault",
+   "x": 298,
+   "y": 456,
+   "w": 56,
+   "h": 54,
+   "crush": 2
+  }
+ ]
+}

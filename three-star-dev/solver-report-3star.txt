@@ -1,0 +1,60 @@
+## t1 — Cascade
+reachable mechanism configurations: 355 · minimum shots: 1 · stars: 3★ ≤ 1, 2★ ≤ 2, 1★ any win
+winning plans enumerated (effectful, cycle-free): 342 · minimal: 15 · padded/redundant (excluded): 327
+random-target player (4000 runs): 3★ 16.3% · 2★ 17.9% · 1★ 46.8% · jammed 19.0%
+first shot options:
+  - floor (no effect) · window 3° · then 1 more to win
+  - wL1 · window 11.75° · then 1 more to win · The shot cut the far-left weight loose. The far-left weight hit the floor.
+  - wL3 · window 6° · then 1 more to win · The shot cut a near-left weight loose. A near-left weight hit the floor.
+  - wL2 · window 10° · then 1 more to win · The shot cut a near-left weight loose. A near-left weight hit the floor.
+  - beamB (no effect) · window 6.25° · then 1 more to win
+  - ballB (no effect) · window 6.5° · then 1 more to win
+  - hook · window 2.75° · then 1 more to win · The shot cut the hanging 2 t weight loose. The hanging 2 t weight landed on the lower beam.
+  - miss (no effect) · window 7° · then 1 more to win
+  - wA2 · window 8.25° · then 2 more to win · The shot cut the upper-right weight loose. The upper-right weight landed on the lower beam. The upper beam tipped to the left (2 : 0).
+  - beamA (no effect) · window 3.5° · then 1 more to win
+  - wA · window 8° · then 0 more to win · The shot cut the upper-left weight loose. The upper-left weight hit the floor. The upper beam tipped to the right (0 : 2). The 3 t ball rolled off the upper beam. The 3 t ball landed on the lower beam. The lower beam tipped to the right (8 : 11). The 3 t ball rolled off the lower beam. The 3 t ball crushed the vault.
+  - vault (no effect) · window 1.5° · then 1 more to win
+  - ballA (no effect) · window 1.5° · then 1 more to win
+THREE-STAR strategies (1):
+  * 1 shots [the upper-left weight] → The 3 t ball crushed the vault · 1 order(s): wA · narrowest window 8°
+TWO-STAR strategies (1):
+  * 2 shots [the far-left weight, the hanging 2 t weight] → The 2 t ball crushed the vault · 2 order(s): wL1 > hook | hook > wL1 · narrowest window 2.75°
+ONE-STAR strategies (2):
+  * 3 shots [a near-left weight, a near-left weight, the far-left weight] → The 2 t ball crushed the vault · 6 order(s): wL1 > wL3 > wL2 | wL1 > wL2 > wL3 | wL3 > wL1 > wL2 | wL3 > wL2 > wL1 … · narrowest window 6°
+  * 3 shots [a near-left weight, a near-left weight, the hanging 2 t weight] → The 2 t ball crushed the vault · 6 order(s): wL3 > wL2 > hook | wL3 > hook > wL2 | wL2 > wL3 > hook | wL2 > hook > wL3 … · narrowest window 2.75°
+moves that can jam the rig (89 transitions; examples by target):
+  x wA2: The shot cut the upper-right weight loose. The upper-right weight landed on the lower beam. The upper beam tipped to the left (2 : 0).
+  x wR2: The shot cut the big right weight loose. The big right weight hit the floor.
+  x wA: The shot cut the upper-left weight loose. The upper-left weight hit the floor. The upper beam tipped to the right (0 : 2). The 3 t ball rolled off the upper beam. The 3 t ball landed on the lower beam.
+  x wR1: The shot cut a right weight loose. A right weight hit the floor. The lower beam tipped to the left (7 : 6).
+  x wL2: The shot cut a near-left weight loose. A near-left weight hit the floor. The lower beam levelled (4 : 4).
+  x wL3: The shot cut a near-left weight loose. A near-left weight hit the floor. The lower beam levelled (4 : 4).
+  x wL1: The shot cut the far-left weight loose. The far-left weight hit the floor. The lower beam levelled (4 : 4).
+
+## t2 — Trapdoor
+reachable mechanism configurations: 330 · minimum shots: 2 · stars: 3★ ≤ 2, 2★ ≤ 3, 1★ any win
+winning plans enumerated (effectful, cycle-free): 1674 · minimal: 20 · padded/redundant (excluded): 1654
+random-target player (4000 runs): 3★ 3.9% · 2★ 5.6% · 1★ 80.0% · jammed 10.5%
+first shot options:
+  - floor (no effect) · window 2.5° · then 2 more to win
+  - vault (no effect) · window 15.25° · then 2 more to win
+  - miss (no effect) · window 4.5° · then 2 more to win
+  - hatch (no effect) · window 7° · then 2 more to win
+  - ledge (no effect) · window 1° · then 2 more to win
+  - guard (no effect) · window 4.5° · then 2 more to win
+  - wC · window 11.25° · then 2 more to win · The shot cut a left weight loose. A left weight hit the floor.
+  - wA · window 15° · then 2 more to win · The shot cut a left weight loose. A left weight hit the floor.
+  - beam (no effect) · window 7° · then 2 more to win
+  - sw · window 5° · then 1 more to win · The switch flipped.
+  - cap (no effect) · window 2.75° · then 2 more to win
+  - ball (no effect) · window 0.25° · then 2 more to win
+  - gate · window 1.5° · then 2 more to win · The gate released the 3 t ball. The 3 t ball landed on the trapdoor.
+  - lvl2 · window 4.5° · then 2 more to win · The orange lever flipped. The guard shutter opened.
+THREE-STAR strategies (1):
+  * 2 shots [the gate, the switch] → The 3 t ball crushed the vault · 1 order(s): sw > gate · narrowest window 1.5°
+TWO-STAR strategies (1):
+  * 3 shots [the blue lever, the gate, the orange lever] → The 3 t ball crushed the vault · 3 order(s): gate > lvl2 > lvl1 | lvl2 > lvl1 > gate | lvl2 > gate > lvl1 · narrowest window 1.5°
+ONE-STAR strategies (1):
+  * 4 shots [a left weight, a left weight, a left weight, the gate] → The 3 t ball crushed the vault · 16 order(s): wC > wB > wA > gate | wC > wB > gate > wA | wC > wA > wB > gate | wC > wA > gate > wB … · narrowest window 1.5°
+moves that can jam the rig (0 transitions; examples by target):

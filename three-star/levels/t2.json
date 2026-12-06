@@ -1,0 +1,244 @@
+{
+ "id": "t2",
+ "title": "Trapdoor",
+ "goal": "Crack the vault.",
+ "ammo": 99,
+ "stars": {
+  "three": 2,
+  "two": 3
+ },
+ "viewTop": 110,
+ "introRules": true,
+ "rules": [
+  "Shoot the gate to release the ball. It follows the switch's arrow; shoot the switch to flip it.",
+  "A beam tips toward the heavier side; weights further from the pivot count for more. Loose balls roll off the low end.",
+  "A plunger is pressed while something rests on it. Shapes with the same colour tag are linked: a plunger or lever toggles them.",
+  "Shoot a rope to drop its weight straight down.",
+  "Anything heavy enough that lands on the vault cracks it."
+ ],
+ "parts": [
+  {
+   "id": "floor",
+   "type": "steel",
+   "x": 0,
+   "y": 510,
+   "w": 360,
+   "h": 30
+  },
+  {
+   "id": "track",
+   "type": "track",
+   "nodes": {
+    "g": [
+     82,
+     150
+    ],
+    "a": [
+     150,
+     170
+    ],
+    "v": [
+     272,
+     196
+    ],
+    "b": [
+     222,
+     228
+    ]
+   },
+   "next": {
+    "g": "a",
+    "a": {
+     "switch": "sw",
+     "options": [
+      "v",
+      "b"
+     ]
+    },
+    "v": "drop",
+    "b": "drop"
+   }
+  },
+  {
+   "id": "gate",
+   "name": "the gate",
+   "type": "gate",
+   "x": 70,
+   "y": 150,
+   "node": "track:g",
+   "queue": [
+    "ball"
+   ]
+  },
+  {
+   "id": "gShelf",
+   "type": "deco",
+   "x": 30,
+   "y": 150,
+   "w": 52,
+   "h": 6
+  },
+  {
+   "id": "ball",
+   "name": "the 3 t ball",
+   "type": "ball",
+   "mass": 3
+  },
+  {
+   "id": "sw",
+   "name": "the switch",
+   "type": "switch",
+   "x": 150,
+   "y": 170,
+   "track": "track",
+   "node": "a",
+   "state": 0
+  },
+  {
+   "id": "beam",
+   "name": "the beam",
+   "type": "beam",
+   "x": 170,
+   "y": 330,
+   "n": 2,
+   "u": 26,
+   "tilt": 16
+  },
+  {
+   "id": "wA",
+   "name": "a left weight",
+   "type": "weight",
+   "mass": 1,
+   "loc": {
+    "kind": "hang",
+    "beam": "beam",
+    "at": -2,
+    "len": 26
+   }
+  },
+  {
+   "id": "wB",
+   "name": "a left weight",
+   "type": "weight",
+   "mass": 1,
+   "loc": {
+    "kind": "hang",
+    "beam": "beam",
+    "at": -1,
+    "len": 24,
+    "dx": -6
+   }
+  },
+  {
+   "id": "wC",
+   "name": "a left weight",
+   "type": "weight",
+   "mass": 1,
+   "loc": {
+    "kind": "hang",
+    "beam": "beam",
+    "at": -1,
+    "len": 52,
+    "dx": 6
+   }
+  },
+  {
+   "id": "wR",
+   "name": "the right weight",
+   "type": "weight",
+   "mass": 1,
+   "loc": {
+    "kind": "hang",
+    "beam": "beam",
+    "at": 1,
+    "len": 30
+   }
+  },
+  {
+   "id": "plunger",
+   "name": "the plunger",
+   "type": "plunger",
+   "color": "#7dd98c",
+   "x": 212,
+   "y": 358,
+   "w": 24,
+   "beam": "beam",
+   "side": 1
+  },
+  {
+   "id": "hatch",
+   "name": "the trapdoor",
+   "type": "shutter",
+   "x": 226,
+   "y": 420,
+   "w": 76,
+   "h": 6,
+   "drivers": [
+    "plunger",
+    "lvl1"
+   ]
+  },
+  {
+   "id": "vault",
+   "name": "the vault",
+   "type": "vault",
+   "x": 232,
+   "y": 456,
+   "w": 64,
+   "h": 54,
+   "crush": 3
+  },
+  {
+   "id": "lvl2",
+   "name": "the orange lever",
+   "type": "lever",
+   "color": "#ff9a5c",
+   "x": 40,
+   "y": 262
+  },
+  {
+   "id": "lvl2Base",
+   "type": "deco",
+   "x": 26,
+   "y": 273,
+   "w": 28,
+   "h": 6
+  },
+  {
+   "id": "cap",
+   "type": "steel",
+   "x": 294,
+   "y": 338,
+   "w": 66,
+   "h": 8
+  },
+  {
+   "id": "ledge",
+   "type": "steel",
+   "x": 294,
+   "y": 398,
+   "w": 66,
+   "h": 8
+  },
+  {
+   "id": "guard",
+   "name": "the guard shutter",
+   "type": "shutter",
+   "x": 296,
+   "y": 346,
+   "w": 8,
+   "h": 52,
+   "drivers": [
+    "lvl2"
+   ]
+  },
+  {
+   "id": "lvl1",
+   "name": "the blue lever",
+   "type": "lever",
+   "color": "#5aa8ff",
+   "x": 334,
+   "y": 380
+  }
+ ]
+}

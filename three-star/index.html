@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121922">
+<link rel="icon" href="data:,">
+<title>Three-Star Challenge · Core Cracker</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#121922;color:#eef3f8;font:16px/1.4 system-ui,-apple-system,sans-serif}
+main{max-width:520px;margin:auto;padding:max(18px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 28px max(14px,env(safe-area-inset-left))}
+.eyebrow{font-size:.72rem;letter-spacing:.09em;color:#93a3b5}
+h1{margin:.1em 0 .2em;font-size:1.7rem}
+p{color:#c9d5e1;margin:.3em 0 1.1em}
+ol{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+a.card{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:#1d2938;border:1px solid #33465c;color:#eef3f8;text-decoration:none;min-height:72px}
+a.card:focus-visible{outline:3px solid #ffce70;outline-offset:2px}
+.n{width:34px;height:34px;border-radius:50%;background:#ffce70;color:#231f12;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.t{font-weight:700;font-size:1.05rem}.d{font-size:.84rem;color:#a9b8c8}
+.stars{margin-left:auto;font-size:1.25rem;letter-spacing:2px;white-space:nowrap;color:#3a4656}
+.stars .on{color:#ffcf4a}
+.best{font-size:.72rem;color:#8ea0b4;text-align:right}
+footer{margin-top:22px;font-size:.8rem;color:#8495a8}
+footer a{color:#b9c8d8}
+</style>
+</head>
+<body>
+<main>
+<span class="eyebrow">CORE CRACKER · MILESTONE 16</span>
+<h1>Three-Star Challenge</h1>
+<p>Crack the vault in any way you can. Then see if you can do it with fewer shots: one star for any solve, three for the cleverest.</p>
+<ol>
+<li><a class="card" href="play.html?level=t1" data-l="t1"><span class="n">1</span><span><span class="t">Cascade</span><br><span class="d">Two beams, one vault</span></span><span><span class="stars"></span><div class="best"></div></span></a></li>
+<li><a class="card" href="play.html?level=t2" data-l="t2"><span class="n">2</span><span><span class="t">Trapdoor</span><br><span class="d">Rails, levers and a beam</span></span><span><span class="stars"></span><div class="best"></div></span></a></li>
+</ol>
+<footer>Prototype for blind playtesting; no solutions are shown in the game. Your best result is kept on this device. <a href="../rig-lab/">Milestone 15 Rig Lab</a></footer>
+</main>
+<script>
+let best = {}; try { best = JSON.parse(localStorage.getItem('threestar.best') || '{}'); } catch (e) {}
+document.querySelectorAll('a.card').forEach(a => {
+  const b = best[a.dataset.l], el = a.querySelector('.stars');
+  let h = ''; for (let i = 0; i < 3; i++) h += '<span class="' + (b && i < b.stars ? 'on' : '') + '">★</span>';
+  el.innerHTML = h;
+  a.querySelector('.best').textContent = b ? 'best: ' + b.shots + ' shot' + (b.shots === 1 ? '' : 's') : 'not solved yet';
+});
+</script>
+</body>
+</html>
