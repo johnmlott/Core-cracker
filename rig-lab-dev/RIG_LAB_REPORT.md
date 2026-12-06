@@ -275,5 +275,5 @@ Equivalent alternative: purple switch, gate, gate. The 1 t ball goes to the pit 
   - Rails sit on the back wall, so cannonballs pass in front of them. That is a simplification a player might notice.
 - **What was not tested:**
   - **No real iPhone, no Safari (WebKit) and no physical touch.** The phone-size tests used headless Chrome with emulation.
-  - The live GitHub Pages URLs have not been checked (see the delivery notes).
+  - Live GitHub Pages were checked in the Claude desktop app's built-in browser (Chromium) at a 390×844 phone viewport: all six puzzles load without console errors; every intended plan wins against the published files; Puzzle 4 was played to a win by clicking on the live page. Earlier prototypes (Drop Gate, Structural Trial, Switchback, M13) still load.
   - Sound was not verified, because headless audio was not checked.
