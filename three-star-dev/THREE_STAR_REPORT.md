@@ -151,6 +151,10 @@ The test also checks that a jam is reported in Cascade, and that the selection p
   - **Cascade's ★★★ is a single shot at a visible target,** so about 1 in 6 random first shots finds it by accident. A player who stumbles on it gets no reason to replay. I kept it because the cascade is a satisfying thing to watch, but it is the weaker of the two.
   - **The tiers are thin.** Trapdoor has exactly one strategy per tier, and Cascade one or two.
   - The ★★ strategies depend on the "distance matters" rule (Cascade) and on reading colour tags (Trapdoor). Whether players treat these as insight or as rule-reading is a playtest question.
+- **Live check:** I checked the published GitHub Pages in the Claude desktop app's built-in browser (Chromium) at a 390×844 viewport:
+  - every intended star plan of both puzzles, run against the published files, earns its expected tier;
+  - on the live page I played Trapdoor by clicking: 2★ in 3 shots, then Retry for ★★★, then 3★ in 2 shots;
+  - the best result was stored correctly, then I cleared the test data.
 - **Not tested:**
   - no real iPhone and no Safari (WebKit) engine;
   - sound was not verified.
