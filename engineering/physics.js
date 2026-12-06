@@ -13,7 +13,7 @@ function world(opts={}){
  for(const b of W.bodies){if(!b.active)continue;b.vy+=W.gravity*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
  for(const h of W.hinges){if(!h.active)continue;
  const ux=Math.cos(h.angle),uy=Math.sin(h.angle),rx=b.x-h.x,ry=b.y-h.y;
- const along=Math.max(0,Math.min(h.length,rx*ux+ry*uy));
+ const along=Math.max(h.backLength?-h.backLength:0,Math.min(h.length,rx*ux+ry*uy));
  const cx=h.x+ux*along,cy=h.y+uy*along,dx=b.x-cx,dy=b.y-cy,d=Math.hypot(dx,dy);
  if(d>=b.r+4)continue;
  const nx=d>1e-7?dx/d:-uy,ny=d>1e-7?dy/d:ux;
