@@ -58,7 +58,9 @@ $('introOk').addEventListener('click', () => { $('intro').hidden = true; try { c
 function reset() {
   state = R.init(lv); history = []; playing = null; particles = []; gemLift = 0;
   angle = lv.startAim || 30; $('win').hidden = true; winsKey = '';
-  const ws0 = aimWindows().filter(w => w.hit !== 'miss'); let w0 = ws0.find(w => angle >= w.from && angle <= w.to) || ws0.find(w => w.mid >= angle) || ws0[0]; if (w0) angle = w0.mid;
+  // start aimed at something inert (steel, armour) so the default aim never suggests a move
+  const ws0 = aimWindows().filter(w => w.hit !== 'miss'); const inert = ws0.filter(w => w.role === 'stop' || w.role === 'armour');
+  const pool = inert.length ? inert : ws0; const w0 = pool.slice().sort((a, b) => Math.abs(a.mid - angle) - Math.abs(b.mid - angle))[0]; if (w0) angle = w0.mid;
   status('Touch the board to aim. The dotted line stops at the first thing the cannonball will hit.');
   refresh();
 }
