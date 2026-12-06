@@ -14,5 +14,13 @@ module.exports = {
     one: [['wC', 'wB', 'wA', 'gate'], ['gate', 'wC', 'wB', 'wA']],
     losses: [['gate'], ['gate', 'sw'], ['lvl1'], ['wA', 'wC', 'gate'], ['lvl2', 'gate']],
     jams: [],
-    tiersExpected: { three: 1, two: 1, one: 1 } }
+    tiersExpected: { three: 1, two: 1, one: 1 } },
+  // Trapdoor, redrawn and simplified after the first playtest (Tabletop Workshop look, one mechanism chain)
+  t3: { minShots: 2, stars: { three: 2, two: 3 },
+    three: [['sw', 'gate']],
+    two: [['wFar', 'wBig', 'gate'], ['gate', 'wBig', 'wFar']],
+    one: [['wS2', 'wS1', 'wFar', 'gate'], ['gate', 'wS2', 'wS1', 'wBig']],
+    losses: [['gate'], ['wS1', 'wS2', 'gate'], ['wFar', 'gate'], ['sw'], ['block', 'gate']],
+    jams: [],
+    tiersExpected: { three: 1, two: 1, one: 2 } }
 };

@@ -6,8 +6,8 @@ const $ = id => document.getElementById(id);
 const canvas = $('board'), ctx = canvas.getContext('2d');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params = new URLSearchParams(location.search);
-const LEVELS = ['t1', 't2'];
-const levelId = LEVELS.includes(params.get('level')) ? params.get('level') : 'p1';
+const LEVELS = ['t1', 't3']; // the puzzle list; t2 is the original Trapdoor, kept for comparison
+const levelId = [...LEVELS, 't2'].includes(params.get('level')) ? params.get('level') : 't1';
 let lv, state, angle = 30, preview = null, playing = null, particles = [], shake = 0, lastT = 0, gemLift = 0;
 let history = [];
 let VT = 0; // top of the visible part of the board (levels may crop empty sky)
@@ -299,27 +299,33 @@ function draw() {
   ctx.save();
   ctx.clearRect(0, VT, R.W, VH());
   if (shake) ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake);
-  ctx.fillStyle = C.bg; ctx.fillRect(-10, VT - 10, R.W + 20, VH() + 20);
-  ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
-  for (let x = 20; x < R.W; x += 20) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, R.H); ctx.stroke(); }
-  for (let y = 20; y < R.H; y += 20) { if (y < VT) continue; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(R.W, y); ctx.stroke(); }
+  if (lv.style === 'workshop') { window.Workshop.begin(ctx, { rr, text, line }); window.Workshop.background(VT, VH()); }
+  else {
+    ctx.fillStyle = C.bg; ctx.fillRect(-10, VT - 10, R.W + 20, VH() + 20);
+    ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
+    for (let x = 20; x < R.W; x += 20) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, R.H); ctx.stroke(); }
+    for (let y = 20; y < R.H; y += 20) { if (y < VT) continue; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(R.W, y); ctx.stroke(); }
+  }
 
   const P = R.parts(s);
-  for (const p of P) if (p.type === 'track') drawTrack(s, p);
-  for (const p of P) if (p.type === 'funnel') drawFunnel(p);
-  for (const p of P) if (p.type === 'deco') { ctx.fillStyle = '#2a3646'; rr(p.x, p.y, p.w, p.h, 2); ctx.fill(); }
-  for (const p of P) if (p.type === 'steel' || p.type === 'tray') drawSteel(p);
-  for (const p of P) if (p.type === 'pit') drawPit(p);
-  for (const p of P) if (p.type === 'plunger') drawPlunger(s, p);
-  for (const p of P) if (p.type === 'shutter') drawShutter(s, p, ov.shutter[p.id]);
-  for (const p of P) if (p.type === 'vault') drawVault(p);
-  for (const p of P) if (p.type === 'lever') drawLever(p, ov.toggle[p.id]);
-  for (const p of P) if (p.type === 'switch') drawSwitch(s, p, ov.toggle[p.id]);
-  for (const p of P) if (p.type === 'gate') drawGate(p);
-  if (!playing && !s.won) drawPlumbs(s);
-  for (const p of P) if (p.type === 'beam') drawBeam(s, p, ov);
-  for (const p of P) if (p.type === 'weight' || p.type === 'ball') drawObject(s, p, ov);
-  drawCannon();
+  if (lv.style === 'workshop') drawWorkshop(s, P, ov);
+  else {
+    for (const p of P) if (p.type === 'track') drawTrack(s, p);
+    for (const p of P) if (p.type === 'funnel') drawFunnel(p);
+    for (const p of P) if (p.type === 'deco') { ctx.fillStyle = '#2a3646'; rr(p.x, p.y, p.w, p.h, 2); ctx.fill(); }
+    for (const p of P) if (p.type === 'steel' || p.type === 'tray') drawSteel(p);
+    for (const p of P) if (p.type === 'pit') drawPit(p);
+    for (const p of P) if (p.type === 'plunger') drawPlunger(s, p);
+    for (const p of P) if (p.type === 'shutter') drawShutter(s, p, ov.shutter[p.id]);
+    for (const p of P) if (p.type === 'vault') drawVault(p);
+    for (const p of P) if (p.type === 'lever') drawLever(p, ov.toggle[p.id]);
+    for (const p of P) if (p.type === 'switch') drawSwitch(s, p, ov.toggle[p.id]);
+    for (const p of P) if (p.type === 'gate') drawGate(p);
+    if (!playing && !s.won) drawPlumbs(s);
+    for (const p of P) if (p.type === 'beam') drawBeam(s, p, ov);
+    for (const p of P) if (p.type === 'weight' || p.type === 'ball') drawObject(s, p, ov);
+  }
+  if (lv.style === 'workshop') window.Workshop.cannon(R.cannonOf(lv), angle); else drawCannon();
   if (preview && !playing) drawPreview();
   if (ov.shot) { if (ov.trail) for (let i = 1; i < ov.trail.length; i++) line(ov.trail[i - 1], ov.trail[i], 'rgba(255,240,200,' + (i / ov.trail.length * .5) + ')', 3); ctx.fillStyle = '#fff3cf'; ctx.beginPath(); ctx.arc(ov.shot.x, ov.shot.y, R.BALL_R, 0, 7); ctx.fill(); }
   for (const p of particles) { ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 2)); ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
@@ -327,6 +333,24 @@ function draw() {
   ctx.restore();
 }
 
+function drawWorkshop(s, P, ov) {
+  const W = window.Workshop;
+  for (const p of P) if (p.type === 'track') W.rails(s, p);
+  for (const p of P) if (p.type === 'steel' || p.type === 'tray') W.steel(p);
+  const hatchOf = id => P.find(q => q.type === 'shutter' && (q.drivers || []).includes(id));
+  for (const p of P) if (p.type === 'plunger') W.pull(s, p, hatchOf(p.id));
+  for (const p of P) if (p.type === 'vault') W.safe(p, gemLift, reduced, gem);
+  for (const p of P) if (p.type === 'shutter') W.trapdoor(p, ov.shutter[p.id]);
+  for (const p of P) if (p.type === 'switch') W.switchBlade(s, p, ov.toggle[p.id]);
+  for (const p of P) if (p.type === 'gate') W.gate(p);
+  if (!playing && !s.won && preview && preview.hit) {   // show consequences only for the part being aimed at
+    const t = s.parts[preview.hit];
+    if (t && t.type === 'gate' && t.queue.length) W.route(s, t);
+    if (t && (t.type === 'weight' || t.type === 'ball') && t.loc && ['hang', 'hook'].includes(t.loc.kind)) W.drop(s, t);
+  }
+  for (const p of P) if (p.type === 'beam') W.seesaw(s, p, ov);
+  for (const p of P) if (p.type === 'weight' || p.type === 'ball') W.object(s, p, ov, ov.rope);
+}
 function drawSteel(p) {
   ctx.fillStyle = C.steel; rr(p.x, p.y, p.w, p.h, 2); ctx.fill();
   ctx.fillStyle = C.steelHi; ctx.fillRect(p.x, p.y, p.w, Math.min(3, p.h));

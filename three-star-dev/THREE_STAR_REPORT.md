@@ -158,3 +158,44 @@ The test also checks that a jam is reported in Cascade, and that the selection p
 - **Not tested:**
   - no real iPhone and no Safari (WebKit) engine;
   - sound was not verified.
+
+---
+
+## 7. Update after the first playtest: Trapdoor redrawn (`?level=t3`)
+
+**Feedback:**
+- The owner finished with the levers and found that the two-shot solution "wasn't even remotely clear as a possibility".
+- Amy found "so much weird stuff" on the board that she couldn't work out the puzzle.
+
+**What changed.** The selection page now points to the new version. The original stays playable at `?level=t2`.
+
+- **Fewer parts, one mechanism chain.** The puzzle is now a ball, one switch, a seesaw, a pull rod and a trapdoor over a safe. The levers, the guard shutter, the colour tags and the decorative brackets are gone.
+- **Tabletop Workshop look** (`three-star/workshop.js`, drawing only):
+  - a wooden seesaw on an A-frame stand;
+  - cast-iron weights on chains, sized by mass;
+  - a bolted 3 t iron block that visibly can't be shot loose;
+  - rails with sleepers, the unused branch still solid but dimmer, and a lip where each rail ends;
+  - a brass switch blade;
+  - a red gate latch;
+  - **a visible spring and rod from the seesaw's right end to the trapdoor hinge**, in place of colour tags;
+  - a safe with a "≥3t" plaque and the gem in a window;
+  - a brass cannon on a carriage;
+  - no grid, and no text on the board except masses.
+- **Consequences shown only for the part being aimed at:**
+  - Aiming at the gate draws the ball's route with the switch as it is now, and where it will land.
+  - Aiming at a weight draws where it will fall.
+
+**Solver** for `t3`:
+- 146 configurations; verified minimum 2 shots; no moves that jam the rig.
+
+| Stars | Strategy |
+|---|---|
+| ★★★ (2 shots) | **switch, then gate.** The ball lands on the far right of the seesaw. Its weight tips the seesaw, the right end pulls the trapdoor open, and the ball rolls off through it. |
+| ★★ (3 shots) | Gate, plus cut the **far 1 t** and the **2 t** weights. Both count 2 against the bolted 3 t block's 3, so the seesaw tips right and pulls the trapdoor open. |
+| ★ (4 shots) | Gate, plus cut both small near weights and one of the two "2-count" weights. Two strategies. |
+
+Random-target play: ★★★ 2.5%, ★★ 10.6%, ★ 86.8%.
+
+**Tests:**
+- `tests3.js`: **311 checks pass**, now covering all three levels.
+- `e2e3.py`: **345 browser checks pass** at three iPhone sizes, including every star tier of t3 played by touch.

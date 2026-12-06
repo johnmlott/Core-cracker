@@ -1,0 +1,212 @@
+{
+ "id": "t3",
+ "title": "Trapdoor",
+ "goal": "Crack the safe.",
+ "style": "workshop",
+ "ammo": 99,
+ "stars": {
+  "three": 2,
+  "two": 3
+ },
+ "viewTop": 100,
+ "introRules": true,
+ "rules": [
+  "The ball rolls down the rail and drops off the end. The switch decides which rail it takes.",
+  "The seesaw tips toward the heavier side. Weights further from the middle count for more.",
+  "When the seesaw's right end goes down, it pulls the trapdoor open.",
+  "Shoot a chain to drop its weight. Anything heavy that falls on the safe cracks it."
+ ],
+ "parts": [
+  {
+   "id": "floor",
+   "type": "steel",
+   "x": 0,
+   "y": 510,
+   "w": 360,
+   "h": 30
+  },
+  {
+   "id": "track",
+   "type": "track",
+   "nodes": {
+    "g": [
+     84,
+     140
+    ],
+    "a": [
+     148,
+     158
+    ],
+    "t": [
+     282,
+     196
+    ],
+    "s": [
+     216,
+     232
+    ]
+   },
+   "next": {
+    "g": "a",
+    "a": {
+     "switch": "sw",
+     "options": [
+      "t",
+      "s"
+     ]
+    },
+    "t": "drop",
+    "s": "drop"
+   }
+  },
+  {
+   "id": "gate",
+   "name": "the gate",
+   "type": "gate",
+   "x": 72,
+   "y": 140,
+   "node": "track:g",
+   "queue": [
+    "ball"
+   ]
+  },
+  {
+   "id": "ball",
+   "name": "the 3 t ball",
+   "type": "ball",
+   "mass": 3
+  },
+  {
+   "id": "sw",
+   "name": "the switch",
+   "type": "switch",
+   "x": 148,
+   "y": 158,
+   "track": "track",
+   "node": "a",
+   "state": 0
+  },
+  {
+   "id": "beam",
+   "name": "the seesaw",
+   "type": "beam",
+   "x": 160,
+   "y": 340,
+   "n": 2,
+   "u": 28,
+   "tilt": 14,
+   "stand": 164
+  },
+  {
+   "id": "wFar",
+   "name": "the far 1 t weight",
+   "type": "weight",
+   "mass": 1,
+   "loc": {
+    "kind": "hang",
+    "beam": "beam",
+    "at": -2,
+    "len": 90
+   }
+  },
+  {
+   "id": "wBig",
+   "name": "the 2 t weight",
+   "type": "weight",
+   "mass": 2,
+   "loc": {
+    "kind": "hang",
+    "beam": "beam",
+    "at": -1,
+    "len": 18,
+    "dx": -9
+   }
+  },
+  {
+   "id": "wS1",
+   "name": "a small 1 t weight",
+   "type": "weight",
+   "mass": 1,
+   "loc": {
+    "kind": "hang",
+    "beam": "beam",
+    "at": -1,
+    "len": 50,
+    "dx": 9
+   }
+  },
+  {
+   "id": "wS2",
+   "name": "a small 1 t weight",
+   "type": "weight",
+   "mass": 1,
+   "loc": {
+    "kind": "hang",
+    "beam": "beam",
+    "at": -1,
+    "len": 120,
+    "dx": 0
+   }
+  },
+  {
+   "id": "block",
+   "name": "the bolted 3 t block",
+   "type": "weight",
+   "mass": 3,
+   "bolted": true,
+   "loc": {
+    "kind": "cup",
+    "beam": "beam",
+    "at": 1
+   }
+  },
+  {
+   "id": "pedal",
+   "name": "the trapdoor pull",
+   "type": "plunger",
+   "x": 208,
+   "y": 368,
+   "w": 24,
+   "beam": "beam",
+   "side": 1
+  },
+  {
+   "id": "postL",
+   "type": "steel",
+   "x": 222,
+   "y": 420,
+   "w": 6,
+   "h": 90
+  },
+  {
+   "id": "postR",
+   "type": "steel",
+   "x": 312,
+   "y": 420,
+   "w": 6,
+   "h": 90
+  },
+  {
+   "id": "hatch",
+   "name": "the trapdoor",
+   "type": "shutter",
+   "x": 228,
+   "y": 420,
+   "w": 84,
+   "h": 6,
+   "drivers": [
+    "pedal"
+   ]
+  },
+  {
+   "id": "vault",
+   "name": "the safe",
+   "type": "vault",
+   "x": 238,
+   "y": 452,
+   "w": 64,
+   "h": 58,
+   "crush": 3
+  }
+ ]
+}

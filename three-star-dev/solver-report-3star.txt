@@ -58,3 +58,29 @@ TWO-STAR strategies (1):
 ONE-STAR strategies (1):
   * 4 shots [a left weight, a left weight, a left weight, the gate] → The 3 t ball crushed the vault · 16 order(s): wC > wB > wA > gate | wC > wB > gate > wA | wC > wA > wB > gate | wC > wA > gate > wB … · narrowest window 1.5°
 moves that can jam the rig (0 transitions; examples by target):
+
+## t3 — Trapdoor
+reachable mechanism configurations: 146 · minimum shots: 2 · stars: 3★ ≤ 2, 2★ ≤ 3, 1★ any win
+winning plans enumerated (effectful, cycle-free): 829 · minimal: 55 · padded/redundant (excluded): 774
+random-target player (4000 runs): 3★ 2.5% · 2★ 10.6% · 1★ 86.8% · jammed 0.1%
+first shot options:
+  - beam (no effect) · window 10° · then 2 more to win
+  - wS2 · window 14° · then 2 more to win · The shot cut a small 1 t weight loose. A small 1 t weight hit the floor.
+  - wFar · window 23.75° · then 2 more to win · The shot cut the far 1 t weight loose. The far 1 t weight hit the floor.
+  - wS1 · window 5.5° · then 2 more to win · The shot cut a small 1 t weight loose. A small 1 t weight hit the floor.
+  - wBig · window 14° · then 2 more to win · The shot cut the 2 t weight loose. The 2 t weight hit the floor.
+  - miss (no effect) · window 3° · then 2 more to win
+  - sw · window 5° · then 1 more to win · The switch flipped.
+  - floor (no effect) · window 0.75° · then 2 more to win
+  - postR (no effect) · window 0.5° · then 2 more to win
+  - hatch (no effect) · window 1° · then 2 more to win
+  - gate · window 2.5° · then 2 more to win · The gate released the 3 t ball. The 3 t ball landed on the trapdoor.
+  - ball (no effect) · window 2° · then 2 more to win
+THREE-STAR strategies (1):
+  * 2 shots [the gate, the switch] → The 3 t ball crushed the vault · 1 order(s): sw > gate · narrowest window 2.5°
+TWO-STAR strategies (1):
+  * 3 shots [the 2 t weight, the far 1 t weight, the gate] → The 3 t ball crushed the vault · 6 order(s): wFar > wBig > gate | wFar > gate > wBig | wBig > wFar > gate | wBig > gate > wFar … · narrowest window 2.5°
+ONE-STAR strategies (2):
+  * 4 shots [a small 1 t weight, a small 1 t weight, the far 1 t weight, the gate] → The 3 t ball crushed the vault · 24 order(s): wS2 > wFar > wS1 > gate | wS2 > wFar > gate > wS1 | wS2 > wS1 > wFar > gate | wS2 > wS1 > gate > wFar … · narrowest window 2.5°
+  * 4 shots [a small 1 t weight, a small 1 t weight, the 2 t weight, the gate] → The 3 t ball crushed the vault · 24 order(s): wS2 > wS1 > wBig > gate | wS2 > wS1 > gate > wBig | wS2 > wBig > wS1 > gate | wS2 > wBig > gate > wS1 … · narrowest window 1.5°
+moves that can jam the rig (0 transitions; examples by target):
