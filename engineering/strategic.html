@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Core Cracker</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #131a24; color: #f0f3f7; font: 16px system-ui,sans-serif }
+main { width: min(100%,720px); margin: auto; padding: 14px max(12px,env(safe-area-inset-right)) 16px max(12px,env(safe-area-inset-left)) }
+header,.actions,.aim { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+[hidden] { display: none !important }
+header span { color: #afbdcf; font-size: .82rem }
+h1 { margin: 0; font-size: 1.65rem }
+p { margin: 8px 0 }
+#ammo { color: #ffdb8a; font-weight: 700; white-space: nowrap }
+canvas { display: block; width: 100%; height: auto; border: 1px solid #4e647b; border-radius: 10px; background: #202a38; touch-action: none }
+.aim { min-height: 48px }
+.aim input { flex: 1; min-width: 0; margin: 0; height: 44px; accent-color: #ffce70 }
+output { min-width: 3.8em; text-align: right; font-variant-numeric: tabular-nums }
+button { min-height: 46px; padding: 0 18px; border: 1px solid #70839a; border-radius: 8px; background: #29384a; color: inherit; font: inherit; font-weight: 700 }
+#fire { flex: 1; background: #ffce70; color: #232013; border-color: #ffce70 }
+button:disabled { opacity: .55 }
+#status { min-height: 2.8em; color: #ffdb8a }
+</style>
+</head>
+<body>
+<main>
+<header><div><span id="level"></span><h1 id="title"></h1></div><strong id="ammo"></strong></header>
+<p id="goal"></p>
+<canvas id="board" width="1160" height="930" aria-label="Cannon puzzle board. Touch or drag to aim, or use the Aim slider."></canvas>
+<div class="aim"><label for="angle">Aim</label><input type="range" id="angle" ><output for="angle" id="degrees"></output></div>
+<div class="aim" id="timing" hidden><label for="wait">Wait before firing</label><input type="range" id="wait" min="0" max="2.75" step=".25" value="0"><output id="seconds" for="wait"></output></div>
+<div class="actions"><button id="fire">Fire</button><button id="reset">Retry</button></div>
+<p id="status" role="status"></p>
+</main>
+<script src="physics.js?v=13"></script>
+<script src="strategy.js"></script>
+<script>
+"use strict";
+const {create,shoot,preview,min,max,step}=CoreStrategy;
+const requested=new URLSearchParams(location.search).get('puzzle');
+const titles={chain:'Relay Line',scale:'Loaded Scale',aperture:'Pivot Screen',cadence:'Crossing Window',foundry:'Foundry'};
+const puzzle=Object.hasOwn(titles,requested)?requested:'chain';
+const timing=puzzle==='cadence';
+document.querySelector('#timing').hidden=!timing;
+document.querySelector('#level').textContent='CORE CRACKER';
+document.querySelector('#title').textContent=titles[puzzle];
+document.title=titles[puzzle]+' · Core Cracker';
+const board=document.querySelector('#board'), ctx=board.getContext('2d');
+const slider=document.querySelector('#angle'), degrees=document.querySelector('#degrees');
+Object.assign(slider,{min,max,step});
+const delaySlider=document.querySelector('#wait'), seconds=document.querySelector('#seconds');
+const delayTicks=()=>timing?Math.round(Number(delaySlider.value)*240):0;
+const fireButton=document.querySelector('#fire'), ammo=document.querySelector('#ammo'), status=document.querySelector('#status');
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let state, flight, remaining, accumulator, lastTime, logIndex, particles, aimPath, gemLift, frameId, waiting, launchAngle;
+
+function refreshAim(){
+  degrees.value=slider.value+'°';
+  seconds.value=Number(delaySlider.value).toFixed(2)+' s';
+  aimPath=remaining||state.w.shots===state.ammo||state.w.won?[]:preview(state,Number(slider.value),delayTicks());
+  draw();
+}
+function refreshControls(message){
+  const shots=state.ammo-state.w.shots;
+  ammo.textContent=shots+(shots===1?' shot':' shots');
+  slider.disabled=delaySlider.disabled=fireButton.disabled=Boolean(remaining)||!shots||state.w.won;
+  status.textContent=message;
+}
+function reset(){
+  cancelAnimationFrame(frameId);
+  state=create(puzzle);
+  document.querySelector('#goal').textContent='Free the gem in '+state.ammo+(state.ammo===1?' shot.':' shots.');
+  flight=null;
+  remaining=waiting=accumulator=logIndex=gemLift=0;
+  lastTime=null;
+  particles=[];
+  slider.value=18;
+  delaySlider.value=0;
+  refreshControls('Touch or drag to aim, then tap Fire.');
+  refreshAim();
+}
+function aimAt(event){
+  if(slider.disabled)return;
+  const {origin,speed}=state;
+  const rect=board.getBoundingClientRect();
+  const dx=Math.max(10,(event.clientX-rect.left)*580/rect.width-origin.x);
+  const dy=(event.clientY-rect.top)*465/rect.height-origin.y;
+  // Choose the low arc closest to the touch at this horizontal distance.
+  let best=Infinity, angle=0;
+  for(let a=Number(slider.min);a<=Number(slider.max);a+=Number(slider.step)){
+    const radians=a*Math.PI/180;
+    const t=dx/(speed*Math.cos(radians));
+    const y=-speed*Math.sin(radians)*t+320*t*(t+state.w.dt);
+    const error=Math.abs(y-dy);
+    if(error<best){best=error;angle=a;}
+  }
+  slider.value=angle;
+  refreshAim();
+}
+board.addEventListener('pointerdown',event=>{
+  if(slider.disabled||event.button!==0)return;
+  board.setPointerCapture(event.pointerId);
+  aimAt(event);
+});
+board.addEventListener('pointermove',event=>{
+  if(board.hasPointerCapture(event.pointerId))aimAt(event);
+});
+slider.addEventListener('input',refreshAim);
+delaySlider.addEventListener('input',refreshAim);
+document.querySelector('#reset').addEventListener('click',reset);
+fireButton.addEventListener('click',()=>{
+  if(fireButton.disabled)return;
+  launchAngle=Number(slider.value);
+  waiting=delayTicks();
+  flight=null;
+  remaining=waiting+state.ticks;
+  if(!waiting)flight=shoot(state,launchAngle);
+  accumulator=0;
+  lastTime=null;
+  refreshControls(waiting?'Waiting to fire…':'Shot in motion…');
+  refreshAim();
+  frameId=requestAnimationFrame(frame);
+});
+
+function burst(e,color,count){
+  if(reducedMotion)return;
+  for(let i=0;i<count;i++){
+    const a=i/count*2*Math.PI;
+    const speed=45+Math.random()*95;
+    particles.push({x:e.x,y:e.y,vx:speed*Math.cos(a),vy:speed*Math.sin(a)-40,life:.48,color});
+  }
+}
+function frame(now){
+  const elapsed=lastTime===null?0:Math.min(.08,(now-lastTime)/1000);
+  lastTime=now;
+  accumulator+=elapsed;
+  while(remaining&&accumulator>=state.w.dt){
+    state.w.step();
+    remaining--;
+    if(waiting&&!--waiting){
+      flight=shoot(state,launchAngle);
+      refreshControls('Shot in motion…');
+    }
+    accumulator-=state.w.dt;
+    while(logIndex<state.w.impactLog.length){
+      const event=state.w.impactLog[logIndex++];
+      if(event.kind==='fracture')burst(event,'#ffc075',14);
+      if((event.kind==='hinge-impact'||event.kind==='circle-impact')&&event.impulse>550)burst(event,'#b4e7ff',7);
+      if(event.kind==='vault'&&!gemLift){
+        gemLift=.001;
+        burst({x:state.vault.x+state.vault.w/2,y:state.vault.y+20},'#64ffe1',24);
+      }
+    }
+    if(!remaining){
+      flight.active=false;
+      refreshControls(state.w.won?'Gem freed!':state.w.shots===state.ammo?'Out of shots. Tap Retry to try again.':(state.ammo-state.w.shots)+' shot'+(state.ammo-state.w.shots===1?'':'s')+' left.');
+      refreshAim();
+    }
+  }
+  if(gemLift)gemLift=Math.min(1,gemLift+elapsed*1.7);
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){
+    p.x+=p.vx*elapsed;p.y+=p.vy*elapsed;p.vy+=230*elapsed;p.life-=elapsed;
+  }
+  draw();
+  if(remaining||particles.length||(gemLift&&gemLift<1))frameId=requestAnimationFrame(frame);
+}
+function line(x,y,X,Y,color,width){
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke();
+}
+function disk(x,y,r,color){
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();
+}
+function gem(x,y,size){
+  ctx.save();ctx.translate(x,y);ctx.scale(size,size);
+  ctx.fillStyle='#59f2d4';ctx.beginPath();ctx.moveTo(-1,-.3);ctx.lineTo(-.55,-.82);
+  ctx.lineTo(.55,-.82);ctx.lineTo(1,-.3);ctx.lineTo(0,1);ctx.closePath();ctx.fill();
+  line(-.8,-.25,.8,-.25,'#d0fff5',.1);
+  line(0,.78,.27,-.69,'#16a98d',.1);
+  ctx.restore();
+}
+function draw(){
+  ctx.setTransform(2,0,0,2,0,0);
+  ctx.clearRect(0,0,580,465);
+  for(let y=40;y<445;y+=40)line(0,y,580,y,'#283645',1);
+  for(let x=40;x<580;x+=40)line(x,0,x,445,'#283645',1);
+
+  const {w,vault,payload,origin}=state;
+  if(timing&&!remaining&&delayTicks()&&!w.won){
+    ctx.lineWidth=1.8;
+    ctx.setLineDash([5,4]);
+    ctx.strokeStyle='#8cb6cf';
+    for(const {gate,y,travel,phase} of state.gates){
+      const future=y+travel*(1-Math.cos(2*Math.PI*((w.time+delayTicks()/240)/3+phase)))/2;
+      ctx.strokeRect(gate.x+.5,future+.5,gate.w-1,gate.h-1);
+    }
+    ctx.setLineDash([]);
+  }
+  for(const box of w.boxes){
+    if(!box.active||box===vault)continue;
+    const timber=box.kind==='wood'||box.kind==='weight';
+    const mirror=box.kind==='shutter';
+    ctx.fillStyle=timber?'#ae7747':mirror?'#73b5cf':'#47596b';
+    ctx.fillRect(box.x,box.y,box.w,box.h);
+    line(box.x+1,box.y+1,box.x+box.w-1,box.y+1,timber?'#ffd08c':mirror?'#d8f7ff':'#7b8ea4',2);
+    if(timber){
+      for(let y=box.y+9;y+10<box.y+box.h;y+=18){
+        line(box.x+3,y,box.x+box.w/2,y+6,'#6b422b',2);
+        line(box.x+box.w/2,y+6,box.x+box.w-3,y+3,'#6b422b',2);
+      }
+    }
+    if(mirror)line(box.x,box.y+1,box.x,box.y+box.h-1,'#d8f7ff',3);
+  }
+  for(const h of w.hinges){
+    const x=h.x+Math.cos(h.angle)*h.length, y=h.y+Math.sin(h.angle)*h.length;
+    const back=h.backLength||0;
+    const bx=h.x-Math.cos(h.angle)*back, by=h.y-Math.sin(h.angle)*back;
+    line(bx,by,x,y,'#73bde4',8);
+    if(back)disk(bx,by,4,'#daf5ff');
+    disk(h.x,h.y,11,'#243343');
+    disk(h.x,h.y,7,'#b7def1');
+    disk(h.x,h.y,2.5,'#435a72');
+    disk(x,y,4,'#daf5ff');
+  }
+  ctx.fillStyle='#273644';ctx.fillRect(vault.x,vault.y,vault.w,vault.h);
+  ctx.strokeStyle='#88a1b8';ctx.lineWidth=3;
+  ctx.strokeRect(vault.x+2,vault.y+2,vault.w-4,vault.h-4);
+  const gx=vault.x+vault.w/2,gy=vault.y+24;
+  if(!gemLift)gem(gx,gy,12);
+  else {
+    const lift=reducedMotion?1:1-(1-gemLift)**3;
+    gem(gx,gy-85*lift,12+9*lift);
+  }
+  for(const body of w.bodies.slice(0,state.initialBodies)){
+    if(!body.active)continue;
+    const main=body===payload;
+    disk(body.x,body.y,body.r,main?'#dfa75d':'#9eabc6');
+    disk(body.x-body.r*.28,body.y-body.r*.31,body.r*.3,main?'#ffe3a4':'#e1ecff');
+  }
+  const a=Number(slider.value)*Math.PI/180;
+  line(origin.x,origin.y,origin.x+25*Math.cos(a),origin.y-25*Math.sin(a),'#c3d2e1',12);
+  disk(origin.x,origin.y,13,'#637990');disk(origin.x,origin.y,6,'#b6c6d7');
+  let banked=false;
+  for(const dot of aimPath.slice(2)){
+    if(dot.x<5||dot.x>575||dot.y<5||dot.y>460)continue;
+    if(dot.contact&&dot.tick<300&&!banked){
+      ctx.strokeStyle='#fff1c1';ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.arc(dot.x,dot.y,4.5,0,2*Math.PI);ctx.stroke();
+    }else if(dot.tick%6===0){
+      disk(dot.x,dot.y,banked?1.6:2.2,banked?'#bcb595':'#ffe3a1');
+    }
+    if(dot.contact)banked=true;
+  }
+  if(flight?.active)disk(flight.x,flight.y,flight.r,'#fff3ca');
+  for(const p of particles)if(p.life>0){
+    ctx.globalAlpha=Math.min(1,p.life*5);
+    disk(p.x,p.y,2.6,p.color);
+  }
+  ctx.globalAlpha=1;
+}
+reset();
+</script>
+</body>
+</html>
