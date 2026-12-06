@@ -1,0 +1,157 @@
+{
+ "id": "p3",
+ "title": "Points",
+ "family": "B",
+ "goal": "Send the 3 t ball into the vault. 2 shots.",
+ "ammo": 2,
+ "startAim": 45,
+ "rules": [
+  "Shoot the gate to release one ball. It rolls along the rails and follows each switch's yellow arrow.",
+  "Shoot a switch to flip its arrow to the other rail. The dashed rail is the one not in use.",
+  "Where a rail ends, the ball drops straight down and stays where it lands.",
+  "The vault cracks if something at least as heavy as its CRUSH rating lands on it.",
+  "The cannonball stops at the first thing it touches."
+ ],
+ "parts": [
+  {
+   "id": "floorL",
+   "type": "steel",
+   "x": 0,
+   "y": 510,
+   "w": 130,
+   "h": 30
+  },
+  {
+   "id": "pit",
+   "type": "pit",
+   "x": 130,
+   "y": 510,
+   "w": 44
+  },
+  {
+   "id": "floorR",
+   "type": "steel",
+   "x": 174,
+   "y": 510,
+   "w": 186,
+   "h": 30
+  },
+  {
+   "id": "track",
+   "type": "track",
+   "nodes": {
+    "g": [
+     96,
+     150
+    ],
+    "a": [
+     170,
+     176
+    ],
+    "p": [
+     152,
+     250
+    ],
+    "b": [
+     250,
+     200
+    ],
+    "t": [
+     232,
+     300
+    ],
+    "v": [
+     303,
+     250
+    ]
+   },
+   "next": {
+    "g": "a",
+    "a": {
+     "switch": "s1",
+     "options": [
+      "p",
+      "b"
+     ]
+    },
+    "p": "drop",
+    "b": {
+     "switch": "s2",
+     "options": [
+      "v",
+      "t"
+     ]
+    },
+    "t": "drop",
+    "v": "drop"
+   }
+  },
+  {
+   "id": "gate",
+   "name": "the gate",
+   "type": "gate",
+   "x": 84,
+   "y": 150,
+   "node": "track:g",
+   "queue": [
+    "ball"
+   ]
+  },
+  {
+   "id": "gShelf",
+   "type": "deco",
+   "x": 40,
+   "y": 150,
+   "w": 60,
+   "h": 8
+  },
+  {
+   "id": "ball",
+   "name": "the 3 t ball",
+   "type": "ball",
+   "mass": 3
+  },
+  {
+   "id": "s1",
+   "name": "the first switch",
+   "type": "switch",
+   "x": 170,
+   "y": 176,
+   "track": "track",
+   "node": "a",
+   "state": 0
+  },
+  {
+   "id": "s2",
+   "name": "the second switch",
+   "type": "switch",
+   "x": 250,
+   "y": 200,
+   "track": "track",
+   "node": "b",
+   "state": 0
+  },
+  {
+   "id": "tray",
+   "name": "the tray",
+   "type": "tray",
+   "x": 212,
+   "y": 420,
+   "w": 42,
+   "h": 8
+  },
+  {
+   "id": "vault",
+   "name": "the vault",
+   "type": "vault",
+   "x": 276,
+   "y": 460,
+   "w": 56,
+   "h": 50,
+   "crush": 3
+  }
+ ],
+ "viewTop": 100,
+ "introRules": true,
+ "introTitle": "New mechanism: switch tracks"
+}

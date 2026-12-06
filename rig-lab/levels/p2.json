@@ -1,0 +1,188 @@
+{
+ "id": "p2",
+ "title": "Counterweights",
+ "family": "A",
+ "goal": "Free the gem. 2 shots.",
+ "ammo": 2,
+ "startAim": 30,
+ "rules": [
+  "A beam tips toward the side with more <b>mass \u00d7 distance</b>; everything it carries counts, including loose balls. The numbers under the pivot are the two totals.",
+  "A loose ball rolls to the low end of a tipped beam. A peg stops it; with no peg it rolls off.",
+  "Shoot a hanging weight to cut its rope. It drops straight down (dotted line) and stays where it lands.",
+  "A plunger is pressed while a beam end (or anything) rests on it. A lever flips when shot.",
+  "Each lever or plunger toggles the shutters and hatches that share its colour tag.",
+  "The vault cracks if something at least as heavy as its CRUSH rating lands on it, or if a cannonball hits its glass.",
+  "A ball too light to crack the vault rolls off its domed roof.",
+  "The cannonball stops at the first thing it touches."
+ ],
+ "parts": [
+  {
+   "id": "floorL",
+   "type": "steel",
+   "x": 0,
+   "y": 510,
+   "w": 62,
+   "h": 30
+  },
+  {
+   "id": "pit",
+   "type": "pit",
+   "x": 62,
+   "y": 510,
+   "w": 30
+  },
+  {
+   "id": "floorR",
+   "type": "steel",
+   "x": 92,
+   "y": 510,
+   "w": 268,
+   "h": 30
+  },
+  {
+   "id": "beam",
+   "name": "the beam",
+   "type": "beam",
+   "x": 190,
+   "y": 290,
+   "n": 3,
+   "u": 28,
+   "tilt": 16
+  },
+  {
+   "id": "ball",
+   "name": "the 2 t ball",
+   "type": "ball",
+   "mass": 2,
+   "loc": {
+    "kind": "cup",
+    "beam": "beam",
+    "at": -2
+   }
+  },
+  {
+   "id": "wL",
+   "name": "the left 3 t weight",
+   "type": "weight",
+   "mass": 3,
+   "loc": {
+    "kind": "hang",
+    "beam": "beam",
+    "at": -1,
+    "len": 34
+   }
+  },
+  {
+   "id": "wR2",
+   "name": "the 2 t weight",
+   "type": "weight",
+   "mass": 2,
+   "loc": {
+    "kind": "hang",
+    "beam": "beam",
+    "at": 2,
+    "len": 56
+   }
+  },
+  {
+   "id": "wR3",
+   "name": "the right 1 t weight",
+   "type": "weight",
+   "mass": 1,
+   "loc": {
+    "kind": "hang",
+    "beam": "beam",
+    "at": 3,
+    "len": 30
+   }
+  },
+  {
+   "id": "hook",
+   "name": "the top 5 t weight",
+   "type": "weight",
+   "mass": 5,
+   "loc": {
+    "kind": "hook",
+    "x": 162,
+    "y": 118,
+    "len": 40
+   }
+  },
+  {
+   "id": "hookBar",
+   "type": "deco",
+   "x": 146,
+   "y": 110,
+   "w": 32,
+   "h": 8
+  },
+  {
+   "id": "plunger",
+   "name": "the plunger",
+   "type": "plunger",
+   "color": "#7dd98c",
+   "x": 82,
+   "y": 330,
+   "w": 30,
+   "beam": "beam",
+   "side": -1
+  },
+  {
+   "id": "lever",
+   "name": "the lever",
+   "type": "lever",
+   "color": "#ff9a5c",
+   "x": 340,
+   "y": 330
+  },
+  {
+   "id": "lvShelf",
+   "type": "deco",
+   "x": 326,
+   "y": 341,
+   "w": 34,
+   "h": 8
+  },
+  {
+   "id": "hatch",
+   "name": "the hatch",
+   "type": "shutter",
+   "x": 284,
+   "y": 402,
+   "w": 52,
+   "h": 6,
+   "drivers": [
+    "lever"
+   ]
+  },
+  {
+   "id": "shield",
+   "name": "the shutter",
+   "type": "shutter",
+   "x": 258,
+   "y": 448,
+   "w": 9,
+   "h": 62,
+   "drivers": [
+    "plunger"
+   ]
+  },
+  {
+   "id": "vault",
+   "name": "the vault",
+   "type": "vault",
+   "x": 284,
+   "y": 456,
+   "w": 52,
+   "h": 54,
+   "crush": 2,
+   "glass": {
+    "y": 466,
+    "h": 34
+   }
+  }
+ ],
+ "viewTop": 90,
+ "introRules": true,
+ "introTitle": "Rules for this rig"
+}

@@ -1,0 +1,109 @@
+{
+ "id": "p1",
+ "title": "Tipping Point",
+ "family": "A",
+ "goal": "Roll the 2 t ball into the vault. 2 shots.",
+ "ammo": 2,
+ "startAim": 35,
+ "rules": [
+  "Every weight and ball shows its mass in tonnes (t). The marks on a beam count 1, 2, 3 out from the pivot.",
+  "A beam tips toward the side with more <b>mass \u00d7 distance</b>. Equal sides stay level. The two numbers under the pivot are those totals.",
+  "Everything a beam carries counts: hanging weights, weights resting on it and loose balls.",
+  "A loose ball rolls to the low end of a tipped beam. A peg stops it; with no peg it rolls off.",
+  "Shoot a hanging weight to cut its rope. It drops straight down (the faint dotted line shows where it would land right now) and stays where it lands.",
+  "The vault cracks if something at least as heavy as its CRUSH rating lands on it.",
+  "The cannonball stops at the first thing it touches. The aim line ends there."
+ ],
+ "parts": [
+  {
+   "id": "floor",
+   "type": "steel",
+   "x": 0,
+   "y": 510,
+   "w": 360,
+   "h": 30
+  },
+  {
+   "id": "beam",
+   "name": "the beam",
+   "type": "beam",
+   "x": 176,
+   "y": 300,
+   "n": 3,
+   "u": 28,
+   "tilt": 16,
+   "pegs": [
+    true,
+    false
+   ]
+  },
+  {
+   "id": "ball",
+   "name": "the 2 t ball",
+   "type": "ball",
+   "mass": 2,
+   "loc": {
+    "kind": "cup",
+    "beam": "beam",
+    "at": -3
+   }
+  },
+  {
+   "id": "wL",
+   "name": "the 2 t weight",
+   "type": "weight",
+   "mass": 2,
+   "loc": {
+    "kind": "hang",
+    "beam": "beam",
+    "at": -1,
+    "len": 44
+   }
+  },
+  {
+   "id": "wR",
+   "name": "the 1 t weight",
+   "type": "weight",
+   "mass": 1,
+   "loc": {
+    "kind": "hang",
+    "beam": "beam",
+    "at": 2,
+    "len": 44
+   }
+  },
+  {
+   "id": "hook",
+   "name": "the 3 t weight",
+   "type": "weight",
+   "mass": 3,
+   "loc": {
+    "kind": "hook",
+    "x": 230,
+    "y": 120,
+    "len": 40
+   }
+  },
+  {
+   "id": "hookBar",
+   "type": "deco",
+   "x": 214,
+   "y": 112,
+   "w": 32,
+   "h": 8
+  },
+  {
+   "id": "vault",
+   "name": "the vault",
+   "type": "vault",
+   "x": 272,
+   "y": 462,
+   "w": 58,
+   "h": 48,
+   "crush": 2
+  }
+ ],
+ "viewTop": 90,
+ "introRules": true,
+ "introTitle": "New mechanism: balance beams"
+}

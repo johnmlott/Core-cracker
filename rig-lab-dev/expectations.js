@@ -1,0 +1,27 @@
+/* SPOILERS. Design expectations checked by tests.js. Plans are sequences of first-contact target ids. */
+module.exports = {
+  p1: { ammo: 2, minShots: 2, strategies: 1, minWindow: 1.5,
+    wins: [['wL', 'hook'], ['hook', 'wL']],
+    losses: [['wR', 'hook'], ['hook', 'wR'], ['wR', 'wL'], ['ball', 'wL'], ['wL']],
+    trapsFirst: ['wR'], requiredAny: [['wL'], ['hook']] },
+  p2: { ammo: 2, minShots: 2, strategies: 2, causes: 2, minWindow: 1,
+    wins: [['wL', 'lever'], ['lever', 'wL'], ['hook', 'vault:glass']],
+    losses: [['wR2', 'hook'], ['wR3', 'hook'], ['hook', 'lever'], ['hook', 'wL'], ['vault:glass'], ['shield', 'lever']],
+    trapsFirst: ['wR2', 'wR3'] },
+  p3: { ammo: 2, minShots: 2, strategies: 1, minWindow: 2,
+    wins: [['s1', 'gate']],
+    losses: [['gate'], ['s2', 'gate'], ['s1', 's2'], ['gate', 's1']],
+    trapsFirst: ['gate', 's2'], requiredAny: [['s1']] },
+  p4: { ammo: 3, minShots: 3, strategies: 2, causes: 2, minWindow: 2,
+    wins: [['gate', 'trip', 'gate'], ['trip', 'gate', 'gate'], ['s1', 'gate', 'vault:glass']],
+    losses: [['gate', 'gate'], ['gate', 's1', 'gate'], ['s1', 'gate', 'gate'], ['trip', 'trip', 'gate']],
+    requiredAny: [['trip', 's1']] },
+  p5: { ammo: 3, minShots: 3, strategies: 1, minWindow: 2,
+    wins: [['blue', 'red', 'vault:glass']],
+    losses: [['red', 'blue'], ['red', 'vault:glass'], ['blue', 'blue', 'red']],
+    trapsFirst: ['red'], requiredAny: [['blue'], ['red']] },
+  p6: { ammo: 3, minShots: 3, strategies: 2, causes: 2, minWindow: 1,
+    wins: [['wR', 'gate', 'vault:glass'], ['sw', 'lever', 'gate'], ['sw', 'gate', 'lever']],
+    losses: [['gate'], ['lever', 'sw', 'gate'], ['lever', 'gate'], ['sw', 'wR', 'gate'], ['wR', 'lever', 'gate'], ['wR', 'sw', 'gate'], ['vault:glass']],
+    trapsFirst: ['gate', 'lever'] }
+};

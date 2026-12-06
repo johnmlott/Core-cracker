@@ -1,0 +1,219 @@
+{
+ "id": "p6",
+ "title": "Foundry",
+ "family": "C",
+ "goal": "Free the gem. 3 shots.",
+ "ammo": 3,
+ "startAim": 30,
+ "rules": [
+  "The cannonball stops at the first thing it touches. The aim line ends there and outlines what it will hit.",
+  "A beam tips toward the side with more <b>mass \u00d7 distance</b>; everything it carries counts. Loose balls roll to the low end; a peg stops them, otherwise they roll off.",
+  "Shoot a hanging weight to cut its rope; it drops straight down. Shoot the gate to release the ball onto the rails; it follows the switch's yellow arrow. Shoot a switch to flip it.",
+  "A plunger is pressed while a beam end rests on it. A lever flips when shot.",
+  "Each lever or plunger toggles every shutter, hatch or guard that carries its colour tag.",
+  "The vault cracks if something at least as heavy as its CRUSH rating lands on it, or if a cannonball hits its glass.",
+  "A ball too light to crack the vault rolls off its domed roof.",
+  "Rails run on the back wall: cannonballs fly in front of them."
+ ],
+ "parts": [
+  {
+   "id": "floorL",
+   "type": "steel",
+   "x": 0,
+   "y": 510,
+   "w": 336,
+   "h": 30
+  },
+  {
+   "id": "pit",
+   "type": "pit",
+   "x": 336,
+   "y": 510,
+   "w": 24
+  },
+  {
+   "id": "track",
+   "type": "track",
+   "nodes": {
+    "g": [
+     100,
+     150
+    ],
+    "a": [
+     160,
+     166
+    ],
+    "b": [
+     266,
+     166
+    ],
+    "c": [
+     178,
+     250
+    ]
+   },
+   "next": {
+    "g": "a",
+    "a": {
+     "switch": "sw",
+     "options": [
+      "b",
+      "c"
+     ]
+    },
+    "b": "drop",
+    "c": "drop"
+   }
+  },
+  {
+   "id": "gate",
+   "name": "the gate",
+   "type": "gate",
+   "x": 88,
+   "y": 150,
+   "node": "track:g",
+   "queue": [
+    "ball"
+   ]
+  },
+  {
+   "id": "gShelf",
+   "type": "deco",
+   "x": 48,
+   "y": 150,
+   "w": 52,
+   "h": 6
+  },
+  {
+   "id": "ball",
+   "name": "the 3 t ball",
+   "type": "ball",
+   "mass": 3
+  },
+  {
+   "id": "sw",
+   "name": "the switch",
+   "type": "switch",
+   "x": 160,
+   "y": 166,
+   "track": "track",
+   "node": "a",
+   "state": 0
+  },
+  {
+   "id": "guard",
+   "name": "the switch guard",
+   "type": "shutter",
+   "x": 140,
+   "y": 182,
+   "w": 40,
+   "h": 6,
+   "open": true,
+   "drivers": [
+    "lever"
+   ]
+  },
+  {
+   "id": "swCap",
+   "type": "steel",
+   "x": 144,
+   "y": 146,
+   "w": 32,
+   "h": 6
+  },
+  {
+   "id": "beam",
+   "name": "the beam",
+   "type": "beam",
+   "x": 290,
+   "y": 220,
+   "n": 2,
+   "u": 24,
+   "tilt": 16,
+   "pegs": [
+    true,
+    false
+   ]
+  },
+  {
+   "id": "wR",
+   "name": "the 2 t weight",
+   "type": "weight",
+   "mass": 2,
+   "loc": {
+    "kind": "hang",
+    "beam": "beam",
+    "at": 2,
+    "len": 10
+   }
+  },
+  {
+   "id": "plunger",
+   "name": "the plunger",
+   "type": "plunger",
+   "color": "#7dd98c",
+   "x": 220,
+   "y": 244,
+   "w": 26,
+   "beam": "beam",
+   "side": -1
+  },
+  {
+   "id": "lever",
+   "name": "the lever",
+   "type": "lever",
+   "color": "#ff9a5c",
+   "x": 318,
+   "y": 110
+  },
+  {
+   "id": "lvBase",
+   "type": "deco",
+   "x": 304,
+   "y": 121,
+   "w": 28,
+   "h": 6
+  },
+  {
+   "id": "hatch",
+   "name": "the hatch",
+   "type": "shutter",
+   "x": 146,
+   "y": 404,
+   "w": 64,
+   "h": 6,
+   "drivers": [
+    "lever"
+   ]
+  },
+  {
+   "id": "shield",
+   "name": "the shutter",
+   "type": "shutter",
+   "x": 132,
+   "y": 446,
+   "w": 9,
+   "h": 64,
+   "drivers": [
+    "plunger"
+   ]
+  },
+  {
+   "id": "vault",
+   "name": "the vault",
+   "type": "vault",
+   "x": 150,
+   "y": 456,
+   "w": 56,
+   "h": 54,
+   "crush": 3,
+   "glass": {
+    "y": 466,
+    "h": 36
+   }
+  }
+ ],
+ "viewTop": 80,
+ "introRules": true,
+ "introTitle": "Rules for this rig"
+}

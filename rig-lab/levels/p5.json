@@ -1,0 +1,128 @@
+{
+ "id": "p5",
+ "title": "Crossfire",
+ "family": "C",
+ "goal": "Shoot the vault glass. 3 shots.",
+ "ammo": 3,
+ "startAim": 20,
+ "rules": [
+  "The cannonball stops at the first thing it touches. The aim line ends there and outlines what it will hit.",
+  "Shoot a lever to flip it.",
+  "A lever toggles every shutter that carries its colour tag: open shutters close and closed shutters open.",
+  "Shutters and steel stop cannonballs. An open shutter is drawn up out of the way.",
+  "A cannonball that reaches the vault glass cracks the vault."
+ ],
+ "parts": [
+  {
+   "id": "floor",
+   "type": "steel",
+   "x": 0,
+   "y": 510,
+   "w": 360,
+   "h": 30
+  },
+  {
+   "id": "tunnelRoof",
+   "type": "steel",
+   "x": 192,
+   "y": 412,
+   "w": 168,
+   "h": 8
+  },
+  {
+   "id": "s3",
+   "name": "the outer shutter",
+   "type": "shutter",
+   "x": 196,
+   "y": 420,
+   "w": 9,
+   "h": 90,
+   "open": true,
+   "drivers": [
+    "red",
+    "blue"
+   ]
+  },
+  {
+   "id": "s1",
+   "name": "the inner shutter",
+   "type": "shutter",
+   "x": 270,
+   "y": 420,
+   "w": 9,
+   "h": 90,
+   "drivers": [
+    "red"
+   ]
+  },
+  {
+   "id": "vault",
+   "name": "the vault",
+   "type": "vault",
+   "x": 292,
+   "y": 456,
+   "w": 56,
+   "h": 54,
+   "glass": {
+    "y": 466,
+    "h": 36
+   }
+  },
+  {
+   "id": "red",
+   "name": "the red lever",
+   "type": "lever",
+   "color": "#ff6b5e",
+   "x": 120,
+   "y": 250
+  },
+  {
+   "id": "redBase",
+   "type": "deco",
+   "x": 106,
+   "y": 261,
+   "w": 28,
+   "h": 6
+  },
+  {
+   "id": "nicheRoof",
+   "type": "steel",
+   "x": 286,
+   "y": 336,
+   "w": 74,
+   "h": 8
+  },
+  {
+   "id": "s2",
+   "name": "the upper shutter",
+   "type": "shutter",
+   "x": 288,
+   "y": 344,
+   "w": 9,
+   "h": 68,
+   "open": true,
+   "drivers": [
+    "red"
+   ]
+  },
+  {
+   "id": "blue",
+   "name": "the blue lever",
+   "type": "lever",
+   "color": "#5aa8ff",
+   "x": 330,
+   "y": 364
+  },
+  {
+   "id": "blueBase",
+   "type": "deco",
+   "x": 316,
+   "y": 375,
+   "w": 28,
+   "h": 6
+  }
+ ],
+ "viewTop": 150,
+ "introRules": true,
+ "introTitle": "New mechanism: line of fire"
+}

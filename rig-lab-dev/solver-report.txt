@@ -1,0 +1,153 @@
+## p1 — Tipping Point
+ammo 2 · reachable states 14 (9 distinct mechanism configurations) · minimum shots 2
+random-angle player wins 0.4% · random-target player wins 33.6%
+first shot options:
+  - floor (no effect) · widest window 4° · DEAD END
+  - vault (no effect) · widest window 11.75° · DEAD END
+  - miss (no effect) · widest window 23° · DEAD END
+  - wR · widest window 3.25° · DEAD END · The shot cut the 1 t weight loose.
+  - wL · widest window 14.5° · still winnable · The shot cut the 2 t weight loose.
+  - beam (no effect) · widest window 19.5° · DEAD END
+  - ball (no effect) · widest window 1.5° · DEAD END
+  - hook · widest window 2° · still winnable · The shot cut the 3 t weight loose.; The 3 t weight landed on the beam.; The beam levelled (8 : 8).
+winning strategies (1), 2 winning shot sequences:
+  * [hook, wL] → The 2 t ball crushed the vault. · orders: wL > hook | hook > wL · narrowest window 2°
+trap moves (3):
+  x after [start] shooting wR: The shot cut the 1 t weight loose.
+  x after [wL] shooting wR: The shot cut the 1 t weight loose.
+  x after [hook] shooting wR: The shot cut the 1 t weight loose.; The beam tipped to the left (8 : 6).
+
+## p2 — Counterweights
+ammo 2 · reachable states 29 (22 distinct mechanism configurations) · minimum shots 2
+random-angle player wins 1.0% · random-target player wins 14.8%
+first shot options:
+  - floorR (no effect) · widest window 3.5° · DEAD END
+  - shield (no effect) · widest window 15.75° · DEAD END
+  - miss (no effect) · widest window 4.5° · DEAD END
+  - hatch (no effect) · widest window 4.75° · DEAD END
+  - wR2 · widest window 9.5° · DEAD END · The shot cut the 2 t weight loose.; The beam tipped to the left (7 : 3).; The shutter opened.; The 2 t ball rolled off the beam.; The 2 t ball fell into the pit.; The beam levelled (3 : 3).; The shutter closed.
+  - wR3 · widest window 1.75° · DEAD END · The shot cut the right 1 t weight loose.; The beam tipped to the left (7 : 4).; The shutter opened.; The 2 t ball rolled off the beam.; The 2 t ball fell into the pit.; The beam tipped to the right (3 : 4).; The shutter closed.
+  - beam (no effect) · widest window 3.25° · DEAD END
+  - wL · widest window 14.25° · still winnable · The shot cut the left 3 t weight loose.; The beam tipped to the right (4 : 7).; The 2 t ball rolled off the beam.
+  - plunger (no effect) · widest window 13.5° · DEAD END
+  - lever · widest window 1.25° · still winnable · The lever flipped.; The hatch opened.
+  - hook · widest window 2° · still winnable · The shot cut the top 5 t weight loose.; The top 5 t weight landed on the beam.; The beam tipped to the left (12 : 7).; The shutter opened.; The 2 t ball rolled off the beam.; The 2 t ball fell into the pit.
+  - ball (no effect) · widest window 1° · DEAD END
+winning strategies (2), 3 winning shot sequences:
+  * [lever, wL] → The 2 t ball crushed the vault. · orders: wL > lever | lever > wL · narrowest window 1.25°
+  * [hook, vault:glass] → The shot smashed the vault glass. · orders: hook > vault:glass · narrowest window 2°
+trap moves (12):
+  x after [start] shooting wR2: The shot cut the 2 t weight loose.; The beam tipped to the left (7 : 3).; The shutter opened.; The 2 t ball rolled off the beam.; The 2 t ball fell into the pit.; The beam levelled (3 : 3).; The shutter closed.
+  x after [start] shooting wR3: The shot cut the right 1 t weight loose.; The beam tipped to the left (7 : 4).; The shutter opened.; The 2 t ball rolled off the beam.; The 2 t ball fell into the pit.; The beam tipped to the right (3 : 4).; The shutter closed.
+  x after [wL] shooting wR2: The shot cut the 2 t weight loose.
+  x after [wL] shooting wR3: The shot cut the right 1 t weight loose.
+  x after [wL] shooting hook: The shot cut the top 5 t weight loose.; The top 5 t weight landed on the beam.
+  x after [lever] shooting wR2: The shot cut the 2 t weight loose.; The beam tipped to the left (7 : 3).; The shutter opened.; The 2 t ball rolled off the beam.; The 2 t ball fell into the pit.; The beam levelled (3 : 3).; The shutter closed.
+  x after [lever] shooting wR3: The shot cut the right 1 t weight loose.; The beam tipped to the left (7 : 4).; The shutter opened.; The 2 t ball rolled off the beam.; The 2 t ball fell into the pit.; The beam tipped to the right (3 : 4).; The shutter closed.
+  x after [lever] shooting lever: The lever flipped.; The hatch closed.
+  x after [lever] shooting hook: The shot cut the top 5 t weight loose.; The top 5 t weight landed on the beam.; The beam tipped to the left (12 : 7).; The shutter opened.; The 2 t ball rolled off the beam.; The 2 t ball fell into the pit.
+  x after [hook] shooting lever: The lever flipped.; The hatch opened.
+  x after [hook] shooting wR2: The shot cut the 2 t weight loose.
+  x after [hook] shooting wL: The shot cut the left 3 t weight loose.; The beam tipped to the right (5 : 7).; The shutter closed.
+
+## p3 — Points
+ammo 2 · reachable states 13 (8 distinct mechanism configurations) · minimum shots 2
+random-angle player wins 0.3% · random-target player wins 11.2%
+first shot options:
+  - floorR (no effect) · widest window 4.25° · DEAD END
+  - vault (no effect) · widest window 12° · DEAD END
+  - miss (no effect) · widest window 29.25° · DEAD END
+  - tray (no effect) · widest window 7.5° · DEAD END
+  - s2 · widest window 5.25° · DEAD END · The second switch flipped.
+  - s1 · widest window 5.25° · still winnable · The first switch flipped.
+  - gate · widest window 2.75° · DEAD END · The gate released the 3 t ball.; The 3 t ball fell into the pit.
+  - ball (no effect) · widest window 2.25° · DEAD END
+  - floorL (no effect) · widest window 0.25° · DEAD END
+winning strategies (1), 1 winning shot sequences:
+  * [gate, s1] → The 3 t ball crushed the vault. · orders: s1 > gate · narrowest window 2.75°
+trap moves (4):
+  x after [start] shooting s2: The second switch flipped.
+  x after [start] shooting gate: The gate released the 3 t ball.; The 3 t ball fell into the pit.
+  x after [s1] shooting s2: The second switch flipped.
+  x after [s1] shooting s1: The first switch flipped.
+
+## p4 — Sorting Yard
+ammo 3 · reachable states 37 (22 distinct mechanism configurations) · minimum shots 3
+random-angle player wins 0.1% · random-target player wins 10.4%
+first shot options:
+  - shield (no effect) · widest window 23.75° · DEAD END
+  - miss (no effect) · widest window 17.5° · DEAD END
+  - plunger (no effect) · widest window 6.5° · DEAD END
+  - beam (no effect) · widest window 3.5° · DEAD END
+  - trip · widest window 5.75° · still winnable · The purple switch flipped.
+  - s1 · widest window 5° · still winnable · The yellow switch flipped.
+  - gate · widest window 2.75° · still winnable · The gate released the 1 t ball.; The purple switch flipped as the ball passed.; The 1 t ball was too light to crack the vault and rolled off its roof.
+  - light (no effect) · widest window 1.25° · DEAD END
+  - heavy (no effect) · widest window 4° · DEAD END
+winning strategies (2), 3 winning shot sequences:
+  * [gate, trip] → The 3 t ball crushed the vault. · orders: trip > gate > gate | gate > trip > gate · narrowest window 2.75°
+  * [gate, s1, vault:glass] → The shot smashed the vault glass. · orders: s1 > gate > vault:glass · narrowest window 2.75°
+trap moves (13):
+  x after [trip] shooting trip: The purple switch flipped.
+  x after [trip] shooting s1: The yellow switch flipped.
+  x after [s1] shooting trip: The purple switch flipped.
+  x after [s1] shooting s1: The yellow switch flipped.
+  x after [gate] shooting s1: The yellow switch flipped.
+  x after [gate] shooting gate: The gate released the 3 t ball.; The purple switch flipped as the ball passed.; The 3 t ball fell into the pit.
+  x after [trip > gate] shooting trip: The purple switch flipped.
+  x after [trip > gate] shooting s1: The yellow switch flipped.
+  x after [s1 > gate] shooting trip: The purple switch flipped.
+  x after [s1 > gate] shooting s1: The yellow switch flipped.
+  x after [s1 > gate] shooting gate: The gate released the 3 t ball.; The 3 t ball landed on the beam.
+  x after [gate > trip] shooting trip: The purple switch flipped.
+  x after [gate > trip] shooting s1: The yellow switch flipped.
+
+## p5 — Crossfire
+ammo 3 · reachable states 13 (5 distinct mechanism configurations) · minimum shots 3
+random-angle player wins 0.1% · random-target player wins 12.0%
+first shot options:
+  - floor (no effect) · widest window 4° · DEAD END
+  - s1 (no effect) · widest window 19° · DEAD END
+  - tunnelRoof (no effect) · widest window 10° · DEAD END
+  - blue · widest window 2.25° · still winnable · The blue lever flipped.; The outer shutter closed.
+  - nicheRoof (no effect) · widest window 5.25° · DEAD END
+  - miss (no effect) · widest window 27.75° · DEAD END
+  - red · widest window 7.25° · DEAD END · The red lever flipped.; The outer shutter closed.; The inner shutter opened.; The upper shutter closed.
+winning strategies (1), 1 winning shot sequences:
+  * [blue, red, vault:glass] → The shot smashed the vault glass. · orders: blue > red > vault:glass · narrowest window 2.25°
+trap moves (3):
+  x after [start] shooting red: The red lever flipped.; The outer shutter closed.; The inner shutter opened.; The upper shutter closed.
+  x after [blue] shooting blue: The blue lever flipped.; The outer shutter opened.
+  x after [blue > red] shooting red: The red lever flipped.; The outer shutter closed.; The inner shutter closed.; The upper shutter opened.
+
+## p6 — Foundry
+ammo 3 · reachable states 42 (23 distinct mechanism configurations) · minimum shots 3
+random-angle player wins 0.0% · random-target player wins 6.9%
+first shot options:
+  - shield (no effect) · widest window 30.75° · DEAD END
+  - hatch (no effect) · widest window 12.25° · DEAD END
+  - miss (no effect) · widest window 3.25° · DEAD END
+  - wR · widest window 6.25° · still winnable · The shot cut the 2 t weight loose.; The beam levelled (0 : 0).
+  - beam (no effect) · widest window 3.25° · DEAD END
+  - plunger (no effect) · widest window 6° · DEAD END
+  - lever · widest window 3.75° · DEAD END · The lever flipped.; The switch guard closed.; The hatch opened.
+  - sw · widest window 4.75° · still winnable · The switch flipped.
+  - swCap (no effect) · widest window 1.75° · DEAD END
+  - gate · widest window 2.75° · DEAD END · The gate released the 3 t ball.; The 3 t ball landed on the beam.; The 3 t ball rolled off the beam.; The 3 t ball fell into the pit.
+  - ball (no effect) · widest window 2.5° · DEAD END
+winning strategies (2), 3 winning shot sequences:
+  * [gate, vault:glass, wR] → The shot smashed the vault glass. · orders: wR > gate > vault:glass · narrowest window 2.75°
+  * [gate, lever, sw] → The 3 t ball crushed the vault. · orders: sw > lever > gate | sw > gate > lever · narrowest window 2.75°
+trap moves (12):
+  x after [start] shooting lever: The lever flipped.; The switch guard closed.; The hatch opened.
+  x after [start] shooting gate: The gate released the 3 t ball.; The 3 t ball landed on the beam.; The 3 t ball rolled off the beam.; The 3 t ball fell into the pit.
+  x after [wR] shooting lever: The lever flipped.; The switch guard closed.; The hatch opened.
+  x after [wR] shooting sw: The switch flipped.
+  x after [sw] shooting wR: The shot cut the 2 t weight loose.; The beam levelled (0 : 0).
+  x after [sw] shooting sw: The switch flipped.
+  x after [wR > gate] shooting lever: The lever flipped.; The switch guard closed.; The hatch opened.
+  x after [wR > gate] shooting sw: The switch flipped.
+  x after [sw > lever] shooting wR: The shot cut the 2 t weight loose.; The beam levelled (0 : 0).
+  x after [sw > lever] shooting lever: The lever flipped.; The switch guard opened.; The hatch closed.
+  x after [sw > gate] shooting wR: The shot cut the 2 t weight loose.; The beam levelled (0 : 0).
+  x after [sw > gate] shooting sw: The switch flipped.

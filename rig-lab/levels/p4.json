@@ -1,0 +1,200 @@
+{
+ "id": "p4",
+ "title": "Sorting Yard",
+ "family": "B",
+ "goal": "Free the gem. 3 shots.",
+ "ammo": 3,
+ "startAim": 40,
+ "rules": [
+  "Shoot the gate to release the next ball in line (the one touching the gate goes first). It rolls along the rails and follows each switch's yellow arrow.",
+  "Shoot a switch to flip it. A <b>purple \u21bb switch</b> also flips by itself every time a ball rolls through it.",
+  "Where a rail ends, the ball drops straight down and stays where it lands.",
+  "A beam tips toward the side with more mass \u00d7 distance. Loose balls roll to the low end; a peg stops them.",
+  "A plunger is pressed while a beam end rests on it, and toggles the shutters with its colour tag.",
+  "The vault cracks if something at least as heavy as its CRUSH rating lands on it, or if a cannonball hits its glass.",
+  "A ball too light to crack the vault rolls off its domed roof.",
+  "Rails run on the back wall: cannonballs fly in front of them. The cannonball stops at the first thing it touches."
+ ],
+ "parts": [
+  {
+   "id": "floorL",
+   "type": "steel",
+   "x": 0,
+   "y": 510,
+   "w": 136,
+   "h": 30
+  },
+  {
+   "id": "pit",
+   "type": "pit",
+   "x": 136,
+   "y": 510,
+   "w": 34
+  },
+  {
+   "id": "floorR",
+   "type": "steel",
+   "x": 170,
+   "y": 510,
+   "w": 190,
+   "h": 30
+  },
+  {
+   "id": "track",
+   "type": "track",
+   "nodes": {
+    "g": [
+     96,
+     150
+    ],
+    "a": [
+     150,
+     166
+    ],
+    "c": [
+     282,
+     166
+    ],
+    "b": [
+     196,
+     206
+    ],
+    "v": [
+     228,
+     262
+    ],
+    "p": [
+     153,
+     262
+    ]
+   },
+   "next": {
+    "g": "a",
+    "a": {
+     "switch": "s1",
+     "options": [
+      "b",
+      "c"
+     ]
+    },
+    "c": "drop",
+    "b": {
+     "switch": "trip",
+     "options": [
+      "v",
+      "p"
+     ]
+    },
+    "v": "drop",
+    "p": "drop"
+   }
+  },
+  {
+   "id": "gate",
+   "name": "the gate",
+   "type": "gate",
+   "x": 84,
+   "y": 150,
+   "node": "track:g",
+   "queue": [
+    "light",
+    "heavy"
+   ]
+  },
+  {
+   "id": "gShelf",
+   "type": "deco",
+   "x": 40,
+   "y": 150,
+   "w": 56,
+   "h": 6
+  },
+  {
+   "id": "light",
+   "name": "the 1 t ball",
+   "type": "ball",
+   "mass": 1
+  },
+  {
+   "id": "heavy",
+   "name": "the 3 t ball",
+   "type": "ball",
+   "mass": 3
+  },
+  {
+   "id": "s1",
+   "name": "the yellow switch",
+   "type": "switch",
+   "x": 150,
+   "y": 166,
+   "track": "track",
+   "node": "a",
+   "state": 0
+  },
+  {
+   "id": "trip",
+   "name": "the purple switch",
+   "type": "switch",
+   "trip": true,
+   "x": 196,
+   "y": 206,
+   "track": "track",
+   "node": "b",
+   "state": 0
+  },
+  {
+   "id": "beam",
+   "name": "the beam",
+   "type": "beam",
+   "x": 300,
+   "y": 330,
+   "n": 2,
+   "u": 20,
+   "tilt": 16,
+   "pegs": [
+    true,
+    true
+   ]
+  },
+  {
+   "id": "plunger",
+   "name": "the plunger",
+   "type": "plunger",
+   "color": "#7dd98c",
+   "x": 240,
+   "y": 352,
+   "w": 24,
+   "beam": "beam",
+   "side": -1
+  },
+  {
+   "id": "shield",
+   "name": "the shutter",
+   "type": "shutter",
+   "x": 182,
+   "y": 446,
+   "w": 9,
+   "h": 64,
+   "drivers": [
+    "plunger"
+   ]
+  },
+  {
+   "id": "vault",
+   "name": "the vault",
+   "type": "vault",
+   "x": 200,
+   "y": 456,
+   "w": 56,
+   "h": 54,
+   "crush": 3,
+   "glass": {
+    "y": 466,
+    "h": 36
+   }
+  }
+ ],
+ "viewTop": 96,
+ "introRules": true,
+ "introTitle": "Rules for this rig"
+}

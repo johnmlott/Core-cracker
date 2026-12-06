@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121922">
+<link rel="icon" href="data:,">
+<title>Rig Lab · Core Cracker</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#121922;color:#eef3f8;font:16px/1.4 system-ui,-apple-system,sans-serif}
+main{max-width:520px;margin:auto;padding:max(18px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 28px max(14px,env(safe-area-inset-left))}
+.eyebrow{font-size:.72rem;letter-spacing:.09em;color:#93a3b5}
+h1{margin:.1em 0 .2em;font-size:1.7rem}
+p{color:#c9d5e1;margin:.3em 0 1em}
+h2{font-size:.78rem;letter-spacing:.08em;color:#93a3b5;margin:1.3em 0 .5em}
+ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+a.card{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#1d2938;border:1px solid #33465c;color:#eef3f8;text-decoration:none;min-height:56px}
+a.card:focus-visible{outline:3px solid #ffce70;outline-offset:2px}
+.n{width:30px;height:30px;border-radius:50%;background:#ffce70;color:#231f12;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.t{font-weight:700}.d{font-size:.82rem;color:#a9b8c8}
+.done .n{background:#55f0cf}
+footer{margin-top:22px;font-size:.8rem;color:#8495a8}
+</style>
+</head>
+<body>
+<main>
+<span class="eyebrow">CORE CRACKER · MILESTONE 15</span>
+<h1>Rig Lab</h1>
+<p>Six mechanism puzzles. Study the rig, work out what each part does, then crack the vault. Tap the board to choose what to hit; aiming is never the hard part.</p>
+<h2>A · BALANCE RIGS</h2>
+<ol>
+<li><a class="card" href="play.html?level=p1" data-l="p1"><span class="n">1</span><span><span class="t">Tipping Point</span><br><span class="d">Masses, distance and a beam that moves</span></span></a></li>
+<li><a class="card" href="play.html?level=p2" data-l="p2"><span class="n">2</span><span><span class="t">Counterweights</span><br><span class="d">Weight distribution</span></span></a></li>
+</ol>
+<h2>B · SWITCH-TRACK ROUTING</h2>
+<ol>
+<li><a class="card" href="play.html?level=p3" data-l="p3"><span class="n">3</span><span><span class="t">Points</span><br><span class="d">Branching rails and switches</span></span></a></li>
+<li><a class="card" href="play.html?level=p4" data-l="p4"><span class="n">4</span><span><span class="t">Sorting Yard</span><br><span class="d">Two balls, interacting switches</span></span></a></li>
+</ol>
+<h2>C · LINE OF FIRE</h2>
+<ol>
+<li><a class="card" href="play.html?level=p5" data-l="p5"><span class="n">5</span><span><span class="t">Crossfire</span><br><span class="d">Levers, shutters and what you can reach</span></span></a></li>
+<li><a class="card" href="play.html?level=p6" data-l="p6"><span class="n">6</span><span><span class="t">Foundry</span><br><span class="d">Everything together</span></span></a></li>
+</ol>
+<footer>Prototype for blind playtesting. Solutions are not shown anywhere in the game. <a href="../" style="color:#b9c8d8">Earlier Core Cracker prototypes</a></footer>
+</main>
+<script>
+try{const d=JSON.parse(localStorage.getItem('riglab.done')||'{}');document.querySelectorAll('a.card').forEach(a=>{if(d[a.dataset.l])a.classList.add('done')})}catch(e){}
+</script>
+</body>
+</html>
