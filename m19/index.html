@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f1b1a">
+<link rel="icon" href="data:,">
+<title>Three Puzzles · Core Cracker</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#1a1716;color:#f3ece4;font:15px/1.35 system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:980px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.eyebrow{font-size:.68rem;letter-spacing:.1em;color:#b2a593;font-weight:600}
+h1{margin:2px 0 12px;font-size:1.35rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:640px) and (orientation:portrait){.grid{grid-template-columns:1fr}}
+a.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:#2a221d;border:1px solid #6b5a49;border-radius:14px;padding:12px;min-height:44px}
+a.card:active{transform:translateY(2px)}
+canvas{width:100%;aspect-ratio:40/22.1;border-radius:10px;background:#2c2522;display:block}
+.name{font-weight:700;font-size:1.05rem}
+.goal{color:#d8cdbf;font-size:.85rem}
+.best{color:#b2a593;font-size:.8rem;min-height:1.2em}
+.st{color:#4a4038}.st.on{color:#ffcf4a;text-shadow:0 0 8px rgba(255,207,74,.45)}
+.play{align-self:flex-start;background:#e8512f;color:#fff;border:2px solid #ffb199;border-radius:10px;padding:6px 16px;font-weight:700;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">CORE CRACKER</div>
+  <h1>Three puzzles</h1>
+  <div class="grid" id="grid"></div>
+</main>
+<script src="planck.min.js"></script>
+<script src="engine.js?v=19.1"></script>
+<script src="levels.js?v=19.1"></script>
+<script>
+(function () {
+  const CC = window.CC, best = (() => { try { return JSON.parse(localStorage.getItem('m19.best') || '{}'); } catch (e) { return {}; } })();
+  const grid = document.getElementById('grid');
+  for (const id of ['A', 'B', 'C']) {
+    const L = CC.levels[id], b = best[id];
+    const a = document.createElement('a'); a.className = 'card'; a.href = 'play.html?level=' + id;
+    a.innerHTML = '<canvas></canvas><div class="name">' + L.title + '</div><div class="goal">' + L.goal + '</div><div class="best">' +
+      (b ? 'Best ' + [0, 1, 2].map(i => '<span class="st ' + (i < b.stars ? 'on' : '') + '">★</span>').join('') + ' in ' + b.shots + ' shot' + (b.shots === 1 ? '' : 's') : 'Not played yet') + '</div><span class="play">PLAY</span>';
+    grid.appendChild(a);
+    thumb(a.querySelector('canvas'), new CC.Game(L));
+  }
+  function thumb(cv, g) {   // a plain silhouette of the puzzle at rest
+    const VT = CC.VIEW_TOP, VB = CC.FLOOR + 1.1, w = 400, k = w / CC.W; cv.width = w; cv.height = Math.round((VB - VT) * k);
+    const c = cv.getContext('2d'); c.setTransform(k, 0, 0, k, 0, -VT * k);
+    c.fillStyle = '#9a6a3e'; c.fillRect(0, CC.FLOOR, CC.W, 2);
+    for (const b of g.parts) {
+      const u = b.getUserData(); if (u.kind === 'hidden' || u.kind === 'table' || u.kind === 'shot') continue;
+      const p = b.getPosition(); c.save(); c.translate(p.x, p.y); c.rotate(b.getAngle());
+      c.fillStyle = u.kind === 'gem' ? '#55f0cf' : u.mat === 'stone' ? '#7d7a76' : u.mat === 'rock' ? '#9a948b' : u.mat === 'iron' ? '#4b525b' : '#c98f55';
+      if (u.shape === 'box') c.fillRect(-u.w / 2, -u.h / 2, u.w, u.h);
+      else if (u.shape === 'circle') { c.beginPath(); c.arc(0, 0, u.r, 0, 7); c.fill(); }
+      else if (u.shape === 'compound') for (const q of u.parts) { c.save(); c.translate(q[2], q[3]); c.rotate(q[4] || 0); c.fillRect(-q[0] / 2, -q[1] / 2, q[0], q[1]); c.restore(); }
+      else { c.beginPath(); u.pts.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.fill(); }
+      c.restore();
+    }
+    c.fillStyle = '#d8a94a'; c.fillRect(CC.CANNON.x - .4, CC.CANNON.y - .3, 1.4, .6);
+  }
+})();
+</script>
+</body>
+</html>
