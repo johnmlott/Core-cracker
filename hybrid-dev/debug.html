@@ -1,0 +1,22 @@
+<!doctype html><html><body style="margin:0;background:#222"><canvas id="c" width="540" height="900"></canvas>
+<script src="../hybrid/planck.min.js"></script><script src="../hybrid/sim.js"></script>
+<script>
+const H=window.Hybrid, S=30; const q=new URLSearchParams(location.search);
+const g=new H.Game(); const ctx=document.getElementById('c').getContext('2d'); for(const k of (q.get('strip')||'').split(',').filter(Boolean)) g.byName[k].setActive(false);
+const shots=(q.get('shots')||'').split(';').filter(Boolean).map(s=>s.split(',').map(Number));
+const t=+(q.get('t')||0);
+function draw(){ctx.fillStyle='#2b2421';ctx.fillRect(0,0,540,900);
+ for(const b of g.parts){if(!b.isActive())continue;const u=b.getUserData();if(u.kind==='hidden')continue;const p=b.getPosition(),a=b.getAngle();ctx.save();ctx.translate(p.x*S,p.y*S);ctx.rotate(a);
+  ctx.fillStyle={wood:'#c98f55',iron:'#555c66',gem:'#55f0cf',shot:'#e8d9a8',stone:'#7b7f86'}[u.mat]||'#999';
+  if(u.shape==='box'){ctx.fillRect(-u.w*S/2,-u.h*S/2,u.w*S,u.h*S);ctx.strokeStyle='#000';ctx.strokeRect(-u.w*S/2,-u.h*S/2,u.w*S,u.h*S)}
+  else if(u.shape==='circle'){ctx.beginPath();ctx.arc(0,0,u.r*S,0,7);ctx.fill()}
+  else {ctx.beginPath();u.pts.forEach((q,i)=>i?ctx.lineTo(q[0]*S,q[1]*S):ctx.moveTo(q[0]*S,q[1]*S));ctx.fill()}
+  ctx.restore()}
+ if(q.get('aim')){const [a,p]=q.get('aim').split(',').map(Number);const pv=g.preview(a,p);ctx.fillStyle='#ffe';for(const pt of pv.pts)ctx.fillRect(pt.x*S-1,pt.y*S-1,2,2);ctx.fillStyle='#fff';ctx.font='14px sans-serif';ctx.fillText('hit '+pv.hit,10,20)}
+ ctx.fillStyle='#fff';ctx.font='14px sans-serif';ctx.fillText('won '+g.won+' shots '+g.shots+' t '+g.t.toFixed(1),10,40);
+}
+for(const s of shots) g.shootAndSettle(s[0],s[1]);
+if(t){g.fire(...(q.get('fire')||'45,20').split(',').map(Number));for(let i=0;i<t*60;i++)g.step();}
+else for(let i=0;i<180;i++)g.step();
+draw(); document.title='done';
+</script></body></html>
