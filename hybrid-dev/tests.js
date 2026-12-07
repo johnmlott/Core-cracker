@@ -70,6 +70,20 @@ function region(prefix, filt, winFilt) { let n = 0, w = 0; for (let a = 2; a <= 
 { const [w, n] = region([[48, 11]]);
   t('after the fence drops, the finishing shot has a wide window', w >= 100, w + ' winning cells of ' + n); }
 
+// 8b. Milestone 18A: the player-facing cannon fires at one fixed speed. All three routes must still exist at that speed.
+{ const P = H.FIXED_POWER;
+  for (const [name, seq, want] of [['3★ chain', [51], 3], ['2★ drop the fence, then hit the gem', [35.5, 16.5], 2], ['1★ smash the boards, then hit the gem', [11.5, 6.5, 14.5], 1]]) {
+    const g = new H.Game(); let k = 0; for (const a of seq) { if (g.won) break; g.shootAndSettle(a, P, 12); k++; }
+    t('fixed power ' + P + ' m/s: ' + name, g.won && k === seq.length && starsFor(k) === want && (want !== 1 || hookOk(g)), 'won=' + g.won + ' in ' + k + ' → ' + starsFor(k) + '★');
+  }
+  const win = (pre) => { let n = 0; for (let a = 2; a <= 88; a += 0.5) { const g = new H.Game(); for (const x of pre) g.shootAndSettle(x, P, 12); g.shootAndSettle(a, P, 12); if (g.won) n++; } return n * 0.5; };
+  const w1 = win([]), w2 = win([35.5]);
+  t('fixed power: one-shot winning angles total ≥ 6°', w1 >= 6, w1 + '° of the 2–88° range');
+  t('fixed power: after the fence drops, winning angles total ≥ 8°', w2 >= 8, w2 + '°');
+  let drop = 0; for (let a = 2; a <= 88; a += 0.5) { const g = new H.Game(); g.shootAndSettle(a, P, 12); if (!g.won && !hookOk(g) && g.byName.board3.getPosition().y > 26.5) drop += 0.5; }
+  t('fixed power: angles that drop the fence total ≥ 5°', drop >= 5, drop + '°');
+}
+
 // 9. speed
 { const g = new H.Game(); g.fire(49, 22); const t0 = process.hrtime.bigint(); for (let i = 0; i < 600; i++) g.step(); const ms = Number(process.hrtime.bigint() - t0) / 1e6;
   t('step cost during the chain reaction', ms / 600 < 2, (ms / 600).toFixed(3) + ' ms per 1/60 s step (Node)'); }

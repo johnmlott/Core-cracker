@@ -179,6 +179,47 @@ Other analysis tools in `hybrid-dev/`:
 
 ---
 
+## Milestone 18A update: point-to-aim cannon controls
+
+**What changed (controls only):**
+- **Aiming:** the slingshot pull-back is gone. Touching the table points the barrel from the cannon toward the finger, and dragging keeps it following. The finger can be anywhere: holding it far out in the open air gives fine control and keeps it off the puzzle. Lifting the finger keeps the aim. Arrow keys nudge by 0.5° on a desktop.
+- **Power:** fixed at **20 m/s** (`Hybrid.FIXED_POWER`); the player no longer sets it.
+- **Firing:** only a completed tap on the large FIRE button fires. It is disabled ("Wait…") until everything has settled, so repeated taps fire once.
+- **Removed:** the angle and power steppers. A small angle readout sits above the cannon.
+- **Gestures:** page scrolling, pinch zoom and double-tap zoom are blocked during play. A second finger on the table is ignored.
+
+**Not changed:** level geometry, Planck.js settings, mechanisms, the win rule, the star thresholds, and the physics code. The only addition to `sim.js` is the `FIXED_POWER` constant.
+
+**Effect of fixed power on the solutions.** All three routes still exist at 20 m/s; only the angles changed. The aims in sections 2 and 4 used varying power and are kept as engine-level references.
+
+The power was chosen by sweeping 12–24 m/s in 0.5° angle steps (`hybrid-dev/fixedpower.js`, `fixedpower2.js`):
+- **12 and 14 m/s:** no one-shot win at all.
+- **20 m/s:** the widest set of routes, so it was chosen.
+
+**Solution angles at 20 m/s:**
+
+| Tier | Angles | Window |
+|---|---|---|
+| ★★★ chain | 49–56° (example 51°); also 80–82° | ≈10° of one-shot winning angles in total |
+| ★★ fence drop, shot 1 | 34–37° (example 35.5°); also 4.5–6° | ≈9.5° of fence-dropping angles |
+| ★★ finisher, shot 2 | 14–19° (example 16.5°) | 15° of winning angles after the drop |
+| ★ boards, then finisher | Example 11.5°, 6.5°, then 14.5°; the tie stays intact | — |
+
+**18A tests:**
+- **`node hybrid-dev/tests.js`:** 27 passed, 0 failed. This includes the three routes at fixed power and the three window sizes.
+- **`python3 hybrid-dev/e2e.py`:** ALL PASS. Headless Chromium with iPhone viewports (375×667, 390×844, 393×852, 430×932, 360×740), 3× pixel ratio, real touch events. It checks:
+  - the barrel points at the finger, with at most 0.4° error at seven points across the table;
+  - a drag sweep turns it smoothly, and the aim is kept on lift;
+  - taps, lifts and two-finger pinches never fire, and the page neither scrolls nor zooms;
+  - FIRE launches along the dotted arc with 0 m deviation over 65 steps;
+  - three fast FIRE taps give one shot;
+  - ↺ and "Retry for ★★★" work;
+  - the ★★★ / ★★ / ★ routes played by touch + FIRE score 3 / 2 / 1 stars;
+  - about 60 fps, with no page errors.
+- **Not done:** real-device testing.
+
+---
+
 ## 7. Files
 
 - **`hybrid/`** (published):

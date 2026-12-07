@@ -9,10 +9,11 @@ const canvas = $('board'); let ctx = canvas.getContext('2d');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params = new URLSearchParams(location.search);
 const VB = H.H, VW = H.W; let VT = 10, VH = VB - VT;          // visible board in metres (VT adapts to the screen)
-const DRAG_FULL = 6.5;                                       // metres of pull for full power
 const KEY = 'hybrid.best', LEVEL_ID = H.LEVEL.id;
 
-let g, angle = 38, power = 15, k = 20, dpr = 1;
+let g, angle = 30, k = 20, dpr = 1;
+const power = H.FIXED_POWER;                                 // fixed launch speed; the player only chooses direction
+let lastDragEnd = 0;
 let evIdx = 0, acc = 0, last = 0, still = 0, sinceFire = 0, busy = false, winShown = false, wonT = 0;
 let particles = [], shake = 0, flash = [], drag = null, prevTrail = [];
 let previewCache = null, previewKey = '', bg = null;
@@ -45,61 +46,61 @@ function fit() {
 function reset() {
   g = new H.Game(); evIdx = 0; acc = 0; still = 0; sinceFire = 99; busy = false; winShown = false; wonT = 0;
   particles = []; flash = []; prevTrail = []; previewKey = '';
-  $('win').hidden = true; $('reset').classList.remove('pulse');
+  $('win').hidden = true;
   refresh();
-  status('Drag on the table to aim, then Fire.');
+  status('Touch where you want to shoot, then press FIRE.');
 }
 function refresh() {
   $('shots').textContent = 'Shots: ' + g.shots;
-  $('aVal').textContent = Math.round(angle) + '°';
-  $('pVal').textContent = Math.round(100 * (power - H.MIN_POWER) / (H.MAX_POWER - H.MIN_POWER)) + '%';
-  $('aimInfo').textContent = 'Angle ' + Math.round(angle) + ' degrees, power ' + $('pVal').textContent;
-  const f = $('fire'); f.disabled = busy || g.won; f.classList.toggle('wait', busy && !g.won); f.textContent = busy && !g.won ? 'Settling…' : 'Fire';
+  $('aimInfo').textContent = 'Cannon aimed at ' + angle.toFixed(1) + ' degrees';
+  const f = $('fire'); f.disabled = busy || g.won; f.classList.toggle('wait', busy && !g.won); f.textContent = g.won ? 'FIRE' : busy ? 'Wait…' : 'FIRE';
   showBest();
 }
 function status(t) { $('status').textContent = t; }
-function setAim(a, p) {
-  angle = Math.max(2, Math.min(88, a)); power = Math.max(H.MIN_POWER, Math.min(H.MAX_POWER, p));
+function setAim(a) {
+  angle = Math.round(Math.max(2, Math.min(88, a)) * 10) / 10;
   refresh();
 }
 
-/* ---------- aiming by drag (pull back like a slingshot) ---------- */
+/* ---------- aiming: point where you want the shot to go ----------
+   Touch or drag anywhere on the table. The barrel turns to point from the cannon toward your finger, so a finger
+   held far out (for example in the open air above the scene) gives fine control and never covers the puzzle.
+   Lifting the finger keeps the aim. Only the FIRE button fires. */
 function toBoard(e) { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) / k, y: VT + (e.clientY - r.top) / k }; }
+function aimAt(q) {
+  const dx = q.x - H.CANNON.x, dy = H.CANNON.y - q.y;      // dy > 0 when the finger is above the cannon
+  if (Math.hypot(dx, dy) < 0.6) return;                    // right on the cannon: direction is meaningless, keep the aim
+  setAim(dx <= 0.05 ? (dy > 0 ? 88 : 2) : Math.atan2(dy, dx) * 180 / Math.PI);
+}
 canvas.addEventListener('pointerdown', e => {
   audio(); e.preventDefault();
-  if (g.won) return;
-  drag = { id: e.pointerId, start: toBoard(e), a0: angle, p0: power, moved: false };
-  canvas.setPointerCapture(e.pointerId);
+  if (g.won || (drag && drag.id !== e.pointerId)) return;  // ignore a second finger
+  drag = { id: e.pointerId, cur: toBoard(e) };
+  canvas.setPointerCapture(e.pointerId); aimAt(drag.cur);
 });
 canvas.addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return;
-  const c = toBoard(e), dx = drag.start.x - c.x, dy = drag.start.y - c.y, L = Math.hypot(dx, dy);
-  if (!drag.moved && L < 0.35) return;
-  drag.moved = true; drag.cur = c;
-  const a = Math.atan2(-dy, Math.max(0.0001, dx)) * 180 / Math.PI;
-  setAim(dx < 0 ? (dy < 0 ? 2 : 88) : a, H.MIN_POWER + (H.MAX_POWER - H.MIN_POWER) * Math.min(1, L / DRAG_FULL));
+  e.preventDefault(); drag.cur = toBoard(e); aimAt(drag.cur);
 });
-function endDrag(e) { if (drag && e.pointerId === drag.id) { drag = null; draw(); } }
+function endDrag(e) { if (drag && e.pointerId === drag.id) { drag = null; lastDragEnd = performance.now(); draw(); } }
 canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
-function hold(btn, fn) {   // tap = one step, hold = repeat
-  let t1 = null, t2 = null;
-  const stop = () => { clearTimeout(t1); clearInterval(t2); };
-  btn.addEventListener('pointerdown', e => { e.preventDefault(); audio(); fn(); t1 = setTimeout(() => { t2 = setInterval(fn, 70); }, 380); });
-  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) btn.addEventListener(ev, stop);
-  btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
-}
-hold($('aUp'), () => setAim(angle + 1, power)); hold($('aDn'), () => setAim(angle - 1, power));
-hold($('pUp'), () => setAim(angle, power + 0.2)); hold($('pDn'), () => setAim(angle, power - 0.2));
-$('fire').addEventListener('click', () => { audio(); fire(); });
+// no page scrolling, pinch-zoom or double-tap zoom from gestures on the game
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
+document.addEventListener('touchmove', e => { if (e.target === canvas || e.touches.length > 1) e.preventDefault(); }, { passive: false });
+const fireBtn = $('fire');
+fireBtn.addEventListener('click', e => {
+  audio(); fire();                                           // fires only on a completed tap of the button itself
+});
 $('reset').addEventListener('click', () => { audio(); reset(); });
 $('again').addEventListener('click', () => { reset(); });
-$('close').addEventListener('click', () => { $('win').hidden = true; $('reset').classList.add('pulse'); status('Tap ↺ to play again.'); });
-$('helpBtn').addEventListener('click', () => { $('help').hidden = !$('help').hidden; fit(); });
+$('close').addEventListener('click', () => { $('win').hidden = true; status('Tap ↺ to play again.'); });
+$('helpBtn').addEventListener('click', () => { $('help').hidden = false; });
+$('helpClose').addEventListener('click', () => { $('help').hidden = true; });
 window.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
-  const m = { ArrowUp: [1, 0], ArrowDown: [-1, 0], ArrowRight: [0, .2], ArrowLeft: [0, -.2] }[e.key];
-  if (m) { e.preventDefault(); setAim(angle + m[0], power + m[1]); }
-  if (e.key === ' ' || e.key === 'Enter') { if (document.activeElement === document.body) { e.preventDefault(); fire(); } }
+  const m = { ArrowUp: .5, ArrowRight: .5, ArrowDown: -.5, ArrowLeft: -.5 }[e.key];
+  if (m) { e.preventDefault(); setAim(angle + m); }
+  if ((e.key === ' ' || e.key === 'Enter') && document.activeElement === document.body) { e.preventDefault(); fire(); }
 });
 
 function fire() {
@@ -335,13 +336,15 @@ function drawPreview() {
   if (offTop) { ctx.fillStyle = 'rgba(255,232,170,.7)'; ctx.beginPath(); ctx.moveTo(offTop.x, VT + .15); ctx.lineTo(offTop.x - .22, VT + .5); ctx.lineTo(offTop.x + .22, VT + .5); ctx.closePath(); ctx.fill(); }
   if (pv.at) { ctx.strokeStyle = P.aim; ctx.lineWidth = .06; ctx.setLineDash([.12, .1]); circle(pv.at.x, pv.at.y, H.SHOT_R + .06); ctx.stroke(); ctx.setLineDash([]); }
 }
-function drawDrag() {
-  if (!drag || !drag.cur) return;
-  ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = .06; ctx.setLineDash([.15, .15]);
-  ctx.beginPath(); ctx.moveTo(drag.start.x, drag.start.y); ctx.lineTo(drag.cur.x, drag.cur.y); ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle = 'rgba(255,255,255,.3)'; circle(drag.start.x, drag.start.y, .18); ctx.fill();
+function drawDrag() {   // while aiming: a faint guide from the barrel toward the finger, and the angle near the cannon
+  const c = H.CANNON, r = angle * Math.PI / 180;
+  if (drag && drag.cur) {
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = .05; ctx.setLineDash([.2, .25]);
+    ctx.beginPath(); ctx.moveTo(c.x + Math.cos(r) * c.muzzle, c.y - Math.sin(r) * c.muzzle); ctx.lineTo(drag.cur.x, drag.cur.y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(255,255,255,.22)'; circle(drag.cur.x, drag.cur.y, .45); ctx.fill();
+  }
+  if (!busy && !g.won) { ctx.fillStyle = 'rgba(255,232,170,.85)'; ctx.font = '600 0.62px system-ui, sans-serif'; ctx.fillText(Math.round(angle) + '°', c.x - .55, c.y - 1.35); }
 }
-
 function draw() {
   if (!g) return;
   ctx.setTransform(dpr * k, 0, 0, dpr * k, 0, -VT * dpr * k);
@@ -371,7 +374,7 @@ function draw() {
 }
 
 // test hooks (used by the automated browser tests; not part of play)
-window.HybridPlay = { game: () => g, aim: setAim, fire, reset, state: () => ({ angle, power, busy, shots: g.shots, won: g.won, winShown }), preview: () => aimPreview() };
+window.HybridPlay = { game: () => g, aim: setAim, fire, reset, state: () => ({ angle, power, busy, shots: g.shots, won: g.won, winShown, dragging: !!drag }), preview: () => aimPreview() };
 
 window.addEventListener('resize', fit);
 if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);

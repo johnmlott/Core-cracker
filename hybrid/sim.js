@@ -11,6 +11,7 @@ const GRAV = 10;                       // m/s², y points DOWN
 const W = 18, H = 30, FLOOR = 28;      // board in metres
 const SHOT_R = 0.3, SHOT_DENSITY = 9;
 const MIN_POWER = 8, MAX_POWER = 24;   // m/s
+const FIXED_POWER = 20;                // m/s: the player-facing cannon always fires at this speed (Milestone 18A)
 const CANNON = { x: 1.4, y: 26.9, muzzle: 1.1 };
 const MAT = {                           // density (kg/m² in 2-D), friction, restitution
   wood: [0.7, 0.6, 0.15], iron: [7.5, 0.4, 0.05], gem: [1.5, 0.5, 0.1], shot: [SHOT_DENSITY, 0.4, 0.1], stone: [0, 0.8, 0.05], felt: [0, 0.9, 0]
@@ -233,7 +234,7 @@ const LEVEL = {
   }   // the gem has fallen from its perch
 };
 
-const Hybrid = { SEE, HUT, BALL, FENCE, GEM, CANOPY, Game, LEVEL, DT, GRAV, W, H, FLOOR, CANNON, SHOT_R, MIN_POWER, MAX_POWER, pl };
+const Hybrid = { SEE, HUT, BALL, FENCE, GEM, CANOPY, Game, LEVEL, DT, GRAV, W, H, FLOOR, CANNON, SHOT_R, MIN_POWER, MAX_POWER, FIXED_POWER, pl };
 root.Hybrid = Hybrid;
 if (typeof module !== 'undefined') module.exports = Hybrid;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
