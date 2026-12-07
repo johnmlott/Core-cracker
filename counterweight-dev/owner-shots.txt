@@ -1,0 +1,46 @@
+angle | preview first contact | 18B: catch damage/HP → result | 18C: what the shot struck (blow N·s) → catch damage/HP → result
+ 63.6 | post     | 25.3/25 BROKE    | post(23), catch(5), weight(glancing 1), lip(20), trapdoor(19), bucket(19) → 5/17 intact
+ 64.0 | post     | 25/25 BROKE      | post(22), catch(6), weight(glancing 0), lip(20), trapdoor(11) → 6.4/17 intact
+ 64.4 | post     | 23.7/25 intact   | post(22), catch(8), lip(20), trapdoor(19), bucket(19) → 7.7/17 intact
+ 59.6 | post     | 1.8/25 intact    | post(26), catch(2), weight(9), lip(8), bucket(20) → 2.4/17 intact
+ 60.0 | catch    | 4.3/25 intact    | post(25), catch(glancing 7), weight(11), lip(9), trapdoor(glancing 4), bucket(21) → 7.2/17 intact
+ 60.4 | catch    | 9.8/25 intact    | catch(glancing 8), post(20), weight(12), lip(10), bucket(glancing 6) → 8.2/17 intact
+ 61.6 | catch    | 24.3/25 intact   | catch(24), post(20), trapdoor(16), lip(10), bucket(5), weight(15) → 24.2/17 BROKE
+ 62.0 | catch    | 26.1/25 BROKE    | catch(24), post(19), trapdoor(16), lip(10), bucket(5), weight(16) → 23.9/17 BROKE
+ 62.4 | catch    | 23.7/25 intact   | catch(24), post(glancing 2), trapdoor(15), lip(8), bucket(23), weight(glancing 4) → 23.6/17 BROKE
+ 57.6 | weight   | 7.5/25 intact    | weight(16), post(13), catch(7), lip(8), bucket(20) → 7.2/17 intact
+ 58.0 | weight   | 0/25 intact      | weight(glancing 0), post(26), lip(9), trapdoor(5), bucket(21) → 0/17 intact
+ 58.4 | post     | 0/25 intact      | post(27), weight(8), lip(6), bucket(20)    → 0/17 intact
+ 58.6 | post     | 0/25 intact      | post(27), weight(8), lip(7), bucket(20)    → 0/17 intact
+ 59.0 | post     | 0/25 intact      | post(26), weight(9), lip(8), bucket(20)    → 0/17 intact
+ 59.4 | post     | 0/25 intact      | post(26), weight(10), lip(8), bucket(19)   → 0/17 intact
+ 56.6 | lip      | 0/25 intact      | lip(glancing 13), weight(27), bucket(19)   → 0/17 intact
+ 57.0 | weight   | 0/25 intact      | weight(24), post(glancing 5)               → 0/17 intact
+ 57.4 | weight   | 6/25 intact      | weight(19), post(10), catch(6), lip(10), trapdoor(glancing 4), bucket(20) → 5.9/17 intact
+ 55.6 | bucket   | 0/25 intact      | bucket(29), weight(11)                     → 0/17 intact
+ 56.0 | bucket   | 0/25 intact      | bucket(23), weight(7), post(8)             → 0/17 intact
+ 56.4 | lip      | 0/25 intact      | lip(24), weight(26)                        → 0/17 intact
+ 60.6 | catch    | 14/25 intact     | catch(18), post(22), weight(glancing 8), trapdoor(12), lip(5), bucket(22) → 18.5/17 BROKE
+ 61.0 | catch    | 17.3/25 intact   | catch(26), post(21), trapdoor(15), lip(12) → 25.5/17 BROKE
+ 61.4 | catch    | 22.3/25 intact   | catch(25), post(21), trapdoor(15), lip(13) → 24.5/17 BROKE
+ 54.6 | bucket   | 0/25 intact      | bucket(29), lip(9), trapdoor(7), table(42) → 0/17 intact
+ 55.0 | bucket   | 0/25 intact      | bucket(29), lip(9)                         → 0/17 intact
+ 55.4 | bucket   | 0/25 intact      | bucket(29), lip(4), weight(9)              → 0/17 intact
+ 64.6 | post     | 25.1/25 BROKE    | post(22), catch(8), lip(20), trapdoor(19), bucket(20) → 8.1/17 intact
+ 65.0 | post     | 22.7/25 intact   | post(22), catch(9), lip(20), trapdoor(19), bucket(18) → 9/17 intact
+ 65.4 | post     | 21.4/25 intact   | post(21), catch(10), lip(20), trapdoor(19), bucket(18) → 9.9/17 intact
+ 65.6 | post     | 21.5/25 intact   | post(21), catch(10), lip(20), trapdoor(19), bucket(19) → 10.2/17 intact
+ 66.0 | post     | 14.6/25 intact   | post(21), catch(11), bucket(27)            → 11.1/17 intact
+ 66.4 | post     | 19.8/25 intact   | post(20), catch(12), lip(20), trapdoor(17), bucket(19) → 11.6/17 intact
+ 70.6 | post     | 21.9/25 intact   | post(17), catch(15), lip(15), trapdoor(9), bucket(24) → 15/17 intact
+ 71.0 | post     | 17.6/25 intact   | post(17), catch(15), bucket(27)            → 15.4/17 intact
+ 71.4 | post     | 18/25 intact     | post(16), catch(15), bucket(27)            → 15.4/17 intact
+ 71.6 | post     | 21.3/25 intact   | post(16), catch(15), lip(11), bucket(27)   → 15.1/17 intact
+ 72.0 | post     | 21.4/25 intact   | post(16), catch(15), bucket(28)            → 15/17 intact
+ 72.4 | post     | 19.6/25 intact   | post(15), catch(15), bucket(27)            → 15/17 intact
+ 72.6 | post     | 21.1/25 intact   | post(15), catch(15), bucket(28)            → 14.6/17 intact
+ 73.0 | post     | 20.1/25 intact   | post(15), catch(15), bucket(27)            → 14.6/17 intact
+ 73.4 | post     | 20.5/25 intact   | post(15), catch(14), bucket(27)            → 13.9/17 intact
+ 74.6 | catch    | 26.3/25 BROKE    | catch(19), post(glancing 12), weight(15), trapdoor(9), lip(9), bucket(glancing 3) → 19.2/17 BROKE
+ 75.0 | catch    | 27/25 BROKE      | catch(23), post(glancing 10), weight(16), trapdoor(9), lip(9), bucket(10) → 23.5/17 BROKE
+ 75.4 | catch    | 10.1/25 intact   | catch(13), weight(22), lip(10), trapdoor(9), bucket(20) → 13.2/17 intact

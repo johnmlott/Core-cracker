@@ -16,7 +16,7 @@ let g, angle = 30, k = 20, dpr = 1;
 const power = H.FIXED_POWER;                                 // fixed launch speed; the player only chooses direction
 let lastDragEnd = 0;
 let evIdx = 0, acc = 0, last = 0, still = 0, sinceFire = 0, busy = false, winShown = false, wonT = 0;
-let rings = [], chips = [], particles = [], shake = 0, flash = [], drag = null, prevTrail = [];
+let rings = [], chips = [], jolt = {}, hitFlash = {}, dents = {}, particles = [], shake = 0, flash = [], drag = null, prevTrail = [];
 let previewCache = null, previewKey = '', bg = null, muted = false, gateV = 0, lastCreak = 0, gemTrail = [], wheelTurn = 0, gate0 = null;
 
 const P = {
@@ -44,7 +44,7 @@ function fit() {
 /* ---------- game state ---------- */
 function reset() {
   g = new H.Game(); evIdx = 0; acc = 0; still = 0; sinceFire = 99; busy = false; winShown = false; wonT = 0;
-  particles = []; flash = []; prevTrail = []; previewKey = ''; rings = []; chips = []; gate0 = null;
+  particles = []; flash = []; prevTrail = []; previewKey = ''; rings = []; chips = []; gate0 = null; jolt = {}; hitFlash = {}; dents = {};
   $('win').hidden = true;
   refresh();
   status('Touch where you want to shoot, then press FIRE.');
@@ -144,6 +144,8 @@ function tick(now) {
   if (gv > 1.5) { gemTrail.push({ x: gm.getPosition().x, y: gm.getPosition().y, t: .35 }); }
   for (const q of gemTrail) q.t -= dt; gemTrail = gemTrail.filter(q => q.t > 0);
   for (const r of rings) r.t += dt; rings = rings.filter(r => r.t < 1.2);
+  for (const k in jolt) { jolt[k].t -= dt; if (jolt[k].t <= 0) delete jolt[k]; }
+  for (const k in hitFlash) { hitFlash[k] -= dt; if (hitFlash[k] <= 0) delete hitFlash[k]; }
   if (shake) shake = Math.max(0, shake - dt * 0.6);
   for (const f of flash) f.t -= dt; flash = flash.filter(f => f.t > 0);
   if (g.won && !winShown) { wonT += dt; if (wonT > 1.3) showWin(); }
@@ -154,6 +156,7 @@ function tick(now) {
 function handleEvents() {
   for (; evIdx < g.events.length; evIdx++) {
     const e = g.events[evIdx];
+    if (e.type === 'hit') { onHit(e); continue; }
     if (e.type === 'impact' && e.p) {
       const names = e.a + ' ' + e.b, iron = /iron|counter|shot/.test(names), m = Math.min(1, e.n / 60);
       if (e.n > 10) { burst(e.p.x, e.p.y, iron ? '#ffd27a' : '#d9a066', Math.round(3 + 10 * m), 1.5 + 3 * m); flash.push({ x: e.p.x, y: e.p.y, t: .12, r: .3 + .6 * m }); }
@@ -176,6 +179,43 @@ function handleEvents() {
       status('The gem is free!'); refresh();
     }
   }
+}
+
+/* ---------- impact feedback (Milestone 18C) ----------
+   Every cannonball contact the engine reports gets a response scaled to the real blow (mass × closing speed):
+   material sound, chips/sparks/dust, a short knock-back of the part, a flash, and a lasting dent where it landed.
+   Parts that can break also show cracks that grow with the damage they have actually taken. */
+const WOODY = { gate: 1, catch: 1, trapdoor: 1, bucket: 1 };
+function onHit(e) {
+  const b = g.byName[e.target]; if (!b) return;
+  const u = b.getUserData(), strong = Math.min(1, e.blow / 25), p = e.p;
+  const wood = WOODY[u.kind], iron = u.mat === 'iron' || u.kind === 'post' || u.kind === 'weight' || u.kind === 'shackle', stone = !wood && !iron && u.mat === 'stone';
+  if (e.repeat && e.blow < 3) { sound(wood ? 'tap' : iron ? 'tink' : 'tock', .3); return; }   // a rebound tap: quiet acknowledgement only
+  // sound by material, loudness by blow
+  sound(wood ? (e.glancing ? 'scrape' : 'thunk') : iron ? 'clank' : stone ? 'tock' : 'hit', .25 + .75 * strong);
+  // particles by material
+  if (wood) { burst(p.x, p.y, '#d9a066', 3 + Math.round(9 * strong), 1.5 + 3 * strong); if (!e.glancing) chipsAt(p.x, p.y, e.dir, Math.round(1 + 4 * strong)); }
+  else if (iron) burst(p.x, p.y, '#ffd27a', 4 + Math.round(8 * strong), 2 + 3 * strong);
+  else burst(p.x, p.y, '#9a958e', 3 + Math.round(6 * strong), 1.2 + 2 * strong);
+  flash.push({ x: p.x, y: p.y, t: .12, r: .25 + .55 * strong });
+  // the part itself: knock-back, flash, and a dent at the spot that was hit
+  if (!b.isStatic() || u.hp) {
+    const kick = (e.glancing ? .05 : .12) * (.4 + strong);
+    jolt[u.name] = { x: e.dir.x * kick, y: e.dir.y * kick, t: .18 };
+    if (u.hp) hitFlash[u.name] = .14;
+  }
+  if (wood || u.hp) {
+    const lp = b.getLocalPoint(pl.Vec2(p.x, p.y));
+    (dents[u.name] = dents[u.name] || []).push({ x: lp.x, y: lp.y, r: .08 + .2 * strong, a: Math.random() * 6, glance: e.glancing });
+  }
+  if (e.damage && !e.breaks) {
+    if (!reduced) shake = Math.max(shake, .03 + .05 * strong);
+    sound('creak2', .6 + .4 * e.frac);   // the part groans: it's weakened
+  }
+  if (e.breaks && !reduced) shake = Math.max(shake, .14);
+}
+function chipsAt(x, y, dir, n) {
+  for (let i = 0; i < n; i++) chips.push({ x, y, vx: -dir.x * (2 + Math.random() * 3) + (Math.random() - .5) * 2, vy: -Math.abs(dir.y) * 2 - 1 - Math.random() * 3, a: Math.random() * 6, va: (Math.random() - .5) * 14, w: .12 + Math.random() * .2, life: 2 });
 }
 
 /* ---------- stars ---------- */
@@ -227,7 +267,36 @@ function stepParticles(dt) {
 let ac = null;
 function audio() { try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { ac = null; } }
 let lastSound = 0;
+let noiseBuf = null;
+function noise(dur, freq, q, vol) {   // a filtered noise burst: the body of a wooden or stone knock
+  if (!noiseBuf) { noiseBuf = ac.createBuffer(1, ac.sampleRate * .5, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const t = ac.currentTime, src = ac.createBufferSource(), f = ac.createBiquadFilter(), gn = ac.createGain();
+  src.buffer = noiseBuf; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+  gn.gain.setValueAtTime(vol, t); gn.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  src.connect(f).connect(gn).connect(ac.destination); src.start(t); src.stop(t + dur + .02);
+}
+const lastBy = {}, soundLog = [];
 function sound(kind, m = 1) {
+  soundLog.push(kind); if (soundLog.length > 200) soundLog.shift();
+  if (ac && !muted && ['thunk', 'scrape', 'tock', 'tap', 'tink', 'creak2'].includes(kind)) {
+    const t = ac.currentTime; if (t - (lastBy[kind] || 0) < .04) return; lastBy[kind] = t;
+    if (kind === 'thunk') { noise(.18, 380, 3, .25 * m); tone(150, 70, .16, 'sine', .22 * m); }
+    else if (kind === 'scrape') { noise(.22, 1600, 1.5, .09 * m); }
+    else if (kind === 'tock') { noise(.12, 700, 2, .18 * m); tone(220, 120, .08, 'sine', .08 * m); }
+    else if (kind === 'tap') { noise(.06, 900, 3, .06); }
+    else if (kind === 'tink') { tone(1500, 1200, .08, 'triangle', .04); }
+    else if (kind === 'creak2') { tone(140, 95, .3, 'sawtooth', .035 * m); }
+    return;
+  }
+  sound0(kind, m);
+}
+function tone(f0, f1, dur, type, vol) {
+  const t = ac.currentTime, o = ac.createOscillator(), gn = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + dur);
+  gn.gain.setValueAtTime(vol, t); gn.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(gn).connect(ac.destination); o.start(t); o.stop(t + dur + .02);
+}
+function sound0(kind, m = 1) {
   if (!ac || muted) return;
   const t = ac.currentTime; if ((kind === 'hit' || kind === 'clank') && t - lastSound < .05) return; lastSound = t;
   const spec = { hit: [260, 90, .12, 'triangle', .05 + .1 * m], clank: [900, 500, .1, 'triangle', .04 + .08 * m], boom: [120, 40, .35, 'sawtooth', .16], crack: [700, 90, .35, 'sawtooth', .08], creak: [95, 70, .22, 'triangle', .05], thud: [90, 40, .3, 'sine', .2], click: [1400, 1000, .05, 'square', .03], chime: [880, 1760, .6, 'sine', .12] }[kind];
@@ -249,7 +318,19 @@ function chain(a, b) {
     ctx.beginPath(); ctx.ellipse(x, y, i % 2 ? .08 : .04, .15, 0, 0, Math.PI * 2); ctx.stroke();
   }
 }
-function local(b, fn) { const p = b.getPosition(); ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(b.getAngle()); fn(b.getUserData()); ctx.restore(); }
+function local(b, fn) {
+  const p = b.getPosition(), u = b.getUserData(), j = jolt[u.name];
+  ctx.save(); ctx.translate(p.x, p.y);
+  if (j) { const f = j.t / .18; ctx.translate(j.x * f * Math.sin(f * Math.PI * 3), j.y * f * Math.sin(f * Math.PI * 3)); }
+  ctx.rotate(b.getAngle()); fn(u);
+  const d = dents[u.name];
+  if (d) for (const q of d) {   // dents and splintered marks where cannonballs landed
+    ctx.fillStyle = q.glance ? 'rgba(40,22,10,.45)' : 'rgba(30,15,5,.8)'; circle(q.x, q.y, q.r * (q.glance ? .6 : 1)); ctx.fill();
+    if (!q.glance) { ctx.strokeStyle = 'rgba(30,15,5,.8)'; ctx.lineWidth = .035; ctx.beginPath(); for (let i = 0; i < 4; i++) { const a = q.a + i * 1.6; ctx.moveTo(q.x, q.y); ctx.lineTo(q.x + Math.cos(a) * q.r * 2.2, q.y + Math.sin(a) * q.r * 2.2); } ctx.stroke(); }
+  }
+  if (hitFlash[u.name] && u.w) { ctx.fillStyle = 'rgba(255,240,210,' + (hitFlash[u.name] / .14 * .55) + ')'; ctx.fillRect(-u.w / 2, -u.h / 2, u.w, u.h); }
+  ctx.restore();
+}
 function plank(w, h, base, hi, dk, grain) {
   ctx.fillStyle = base; rr(-w / 2, -h / 2, w, h, Math.min(.08, h / 3)); ctx.fill();
   ctx.fillStyle = hi; ctx.fillRect(-w / 2 + .04, -h / 2, w - .08, Math.min(.07, h / 4));
@@ -359,9 +440,16 @@ function drawBody(b) {
   if (u.kind === 'trapdoor') return local(b, () => { plank(u.w, u.h, '#b98250', P.woodHi, P.woodDk, u.w > 1 ? [0] : null); });
   if (u.kind === 'catch') return local(b, () => {
     const dmg = Math.min(1, (u.damage || 0) / (u.hp || 1));
+    if (dmg > 0) { ctx.translate(.06 * dmg, .14 * dmg); ctx.rotate(-.5 * dmg); }   // a damaged catch visibly works loose and sags
     plank(u.w, u.h, '#e2b07a', '#f6d2a4', '#7a4f2b');
     ctx.strokeStyle = '#8a939e'; ctx.lineWidth = .07; circle(-u.w / 2 + .14, u.h / 2 - .05, .1); ctx.stroke();
-    if (dmg > 0) { ctx.strokeStyle = 'rgba(30,15,5,.9)'; ctx.lineWidth = .04; ctx.beginPath(); ctx.moveTo(-.2, -u.h / 2); ctx.lineTo(0, 0); ctx.lineTo(-.1, u.h / 2); ctx.stroke(); }
+    if (dmg > 0) {
+      ctx.fillStyle = 'rgba(30,15,5,' + (.2 + .45 * dmg) + ')'; ctx.fillRect(-u.w / 2, -u.h / 2, u.w, u.h);
+      ctx.strokeStyle = '#1a0d04'; ctx.lineWidth = .05 + .05 * dmg; ctx.beginPath();                        // a split that widens with damage
+      ctx.moveTo(-.05, -u.h / 2); ctx.lineTo(.08, -.05); ctx.lineTo(-.06, .08); ctx.lineTo(.04, u.h / 2);
+      if (dmg > .5) { ctx.moveTo(.08, -.05); ctx.lineTo(u.w / 2, -.12); }
+      ctx.stroke();
+    }
   });
   local(b, () => { ctx.fillStyle = '#888'; if (u.shape === 'box') ctx.fillRect(-u.w / 2, -u.h / 2, u.w, u.h); else if (u.shape === 'circle') { circle(0, 0, u.r); ctx.fill(); } });
 }
@@ -463,7 +551,8 @@ function draw() {
 }
 
 // test hooks (used by the automated browser tests; not part of play)
-window.HybridPlay = { game: () => g, aim: setAim, fire, reset, state: () => ({ angle, power, busy, shots: g.shots, won: g.won, winShown, dragging: !!drag }), preview: () => aimPreview() };
+window.HybridPlay = { game: () => g, aim: setAim, fire, reset, state: () => ({ angle, power, busy, shots: g.shots, won: g.won, winShown, dragging: !!drag }), preview: () => aimPreview(),
+  fx: () => ({ particles: particles.length, chips: chips.length, flashes: flash.length, jolts: Object.keys(jolt).length, dents: Object.fromEntries(Object.entries(dents).map(([k, v]) => [k, v.length])), sounds: soundLog.slice(), audio: ac ? ac.state : 'none' }) };
 
 window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => setTimeout(fit, 250));
 if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);

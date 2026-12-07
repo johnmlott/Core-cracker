@@ -145,3 +145,78 @@ The aiming code is the same, byte for byte, as Milestone 18A (checked with `diff
 - **`counterweight-dev/`:**
   - `tests.js`, `e2e.py`, `sweep1.js`, `sweep2.js`, the sweep outputs, `debug.html`
   - this report
+
+---
+
+## Milestone 18C update: impact physics and damage feedback
+
+### What the owner's recording shows
+The recording runs 120 s and was captured in landscape.
+- The owner aimed at the wooden **catch** many times:
+  - most often at 57–62°;
+  - also with high shots at 64–75°.
+- Most shots changed nothing visible. One finally broke it at about 111 s.
+- Replaying those angles (`owner-shots.js`, output in `owner-shots.txt`) shows three kinds of shot:
+
+| Kind of shot | Angles | What really happened | What the player saw in 18B |
+|---|---|---|---|
+| Glancing hits on the catch's lower corner | about 60–60.5° | The ball arrives near the top of its arc at about 10 m/s and skims the corner. 18B counted 2–10 damage of 25. | A hairline crack at most. |
+| Hits on the iron post just above the catch | 64–73° | The ball strikes the post first, then drops onto the catch. 18B counted 15–25, mostly from the ball resting and sliding on the catch for several steps. It broke or not almost at random. | Nothing visible, or a sudden break. |
+| Hits on the iron weight or the trapdoor's end | 56–59° | Real misses of the catch, which the dotted ring showed correctly. | No reaction at all from the weight or trapdoor. |
+
+### Root cause
+**Damage was measured wrongly.** 18B added up the contact force Box2D used to hold the ball against a part at every step (`post-solve`). That mixed the real blow with the ball resting, rolling and sliding afterwards, and treated a corner skim much like a square hit.
+
+**The catch's strength sat on the edge.** Its strength was set to 25 N·s, which equals the hardest blow a 2.54 kg ball arriving at about 10 m/s can deliver. So only near-perfect hits broke it, the noisy measurement decided many outcomes, and damage carried over invisibly between shots.
+
+**Feedback only appeared for large forces.** Sound and particles fired only when the contact force passed a threshold. Damage on the catch was drawn as one hairline. A hit that was counted, but fell short of breaking the catch, looked like a miss.
+
+The preview was **not** at fault: the arc matched the flight exactly (0 m deviation), and the ring marked the true first contact.
+
+### Corrections
+- **Impact measurement:** when a cannonball first touches a part, the engine measures the blow directly: ball mass × the speed at which it closes in along the contact normal (velocities taken before the collision is solved). That is the physical impulse of a dead stop.
+  - Square hits are strong and glancing ones weak; "glancing" means less than half the speed goes into the surface.
+  - Each ball's first strike on a part is counted once. Rebounds, resting and sliding are felt (sound, chips) but add no damage.
+- **Damage tuning:** the catch's strength is now 17. Every square hit, at 18–26 N·s, breaks it in one.
+  - Glancing hits (about 8 N·s) do 45% each and break it on the third.
+  - The post-then-catch shots (about 15 N·s) do 85–90% and break it on the second.
+  - The gate sections are unchanged at 100. A square hit does about 42, so the bottom section still takes three hits.
+- **Feedback for every registered hit,** scaled to the measured blow:
+  - a material sound (a wooden thunk, a scrape for glancing hits, an iron clank, a stone tock);
+  - wood chips, sparks or dust, and an impact flash;
+  - a short knock-back of the part struck;
+  - a lasting dent or splinter mark exactly where the ball landed;
+  - a groan when a part is weakened.
+- **Damage you can see:** a damaged catch sags, tilts, darkens and shows a widening split. Gate sections show cracks and dents that grow with damage, plus a brief flash when hit. Breaking gives a large splinter burst, flying chips and a crack sound.
+
+### Effect on the solutions
+- All three routes still work, with the same example shots: 62.5° for ★★★; 79°, 79° for ★★; 34° ×3 for ★.
+- The ★★★ one-shot window is now 60.6–63.2° and 74.1–75.3°: 4.0° in total, up from 3.4°.
+  - It covers every square hit on the catch.
+  - Glancing hits and post-first hits no longer win at random; they visibly weaken the catch.
+  - Every one-shot win still comes from the catch (all 861 angles checked).
+- Weakening the catch first still helps. After one glancing hit, about 22° of second shots win (`sweep2-results.txt`). It counts as ★★, and it is visible progress rather than wasted effort.
+
+### 18C tests
+- **`node counterweight-dev/tests-impact.js`:** 15 passed, 0 failed.
+  - a direct gate hit registers 42 N·s and 42% damage;
+  - a glancing catch hit is flagged and does 45% without breaking;
+  - repeated hits grow 42% → 84% → breaks, and three glancing hits break the catch;
+  - a square hit breaks the catch and releases the trapdoor;
+  - momentum: the bucket takes up the 15.4 N·s the ball lost sideways, and the iron weight is shoved;
+  - the preview still has 0 m deviation;
+  - reset is clean, and replays are identical down to each blow;
+  - every one of 173 sampled angles that touches anything produces a reportable hit;
+  - the owner's catch shots now show 42–90% damage, and two high post-first shots break it;
+  - not trivial: two gate hits do not free the gem;
+  - ★★★ still needs the catch.
+- **`node counterweight-dev/tests.js`:** 33 passed, 0 failed (all earlier puzzle tests).
+- **`python3 counterweight-dev/e2e.py`:** ALL PASS at 667×375, 740×360, 844×390, 852×393, 932×430 and portrait 390×844. On top of the 18B checks, at every size a glancing catch hit fired by touch + FIRE:
+  - throws 18 particles;
+  - leaves two marks;
+  - plays wood sounds (audio unlocked by the touch);
+  - visibly changes 21–22% of the pixels around the catch.
+
+  The routes still score 3 / 2 / 1 stars, and the page runs at 60 fps (about 50 fps with the CPU throttled 4–6×).
+- **Controls:** the aiming code is still byte-for-byte identical to Milestone 18A, with the same fixed power and FIRE button.
+- **Not done:** real-device testing.

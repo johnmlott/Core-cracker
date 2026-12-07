@@ -37,13 +37,42 @@ function Game(level) {
   this.settleSteps = 0;
   while (this.settleSteps < 900 && this.parts.some(b => b.isActive() && !b.isStatic() && b.isAwake())) { this.step(); this.settleSteps++; }
   this.t = 0; this.steps = 0; this.events.length = 0; this.won = false;
+  // ---- impacts (Milestone 18C) ----
+  // Every time a cannonball starts touching something we measure the impact itself: the speed at which the ball
+  // closes in along the contact normal, times its mass (the impulse of a dead stop). That is what makes a square
+  // hit strong and a glancing one weak. Damage is counted once per impact, never for a ball that merely rests,
+  // rolls or slides against a part afterwards (18B counted those and missed part of the real blow).
+  this.world.on('begin-contact', c => {
+    const fa = c.getFixtureA(), fb = c.getFixtureB(), A = fa.getBody(), B = fb.getBody();
+    const ua = A.getUserData(), ub = B.getUserData();
+    const shotIsA = ua.kind === 'shot', shotIsB = ub.kind === 'shot';
+    if (shotIsA === shotIsB) return;                       // only cannonball contacts here
+    const S = shotIsA ? A : B, T = shotIsA ? B : A, ut = T.getUserData();
+    const wm = c.getWorldManifold(null); if (!wm || !wm.points.length) return;
+    const p = wm.points[0], nrm = wm.normal;               // normal points from fixture A to fixture B
+    const vAt = (body) => { const v = body.getLinearVelocity(), w = body.getAngularVelocity(), r = pl.Vec2.sub(p, body.getWorldCenter()); return V(v.x - w * r.y, v.y + w * r.x); };
+    const rel = pl.Vec2.sub(vAt(S), vAt(T));               // ball velocity relative to the target at the contact point
+    const toward = shotIsA ? nrm : V(-nrm.x, -nrm.y);      // from the ball into the target
+    const vn = Math.max(0, rel.x * toward.x + rel.y * toward.y), speed = rel.length();
+    if (speed < 1) return;                                  // a ball settling or rolling: not an impact
+    const blow = S.getMass() * vn;                          // N·s
+    const ev = { step: this.steps, type: 'hit', target: ut.name, mat: ut.mat, kind: ut.kind, p: { x: p.x, y: p.y }, vn, speed, blow,
+                 glancing: vn < 0.5 * speed, dir: { x: toward.x, y: toward.y } };
+    const us = S.getUserData(); us.struck = us.struck || {};
+    const repeat = us.struck[ut.name]; us.struck[ut.name] = true;   // a ball's rebound against the same part is felt, not counted again
+    ev.repeat = !!repeat;
+    if (ut.hp && !ut.broken && !repeat) {
+      ut.damage = (ut.damage || 0) + blow; ut.hits = (ut.hits || 0) + 1;
+      ev.damage = blow; ev.frac = Math.min(1, ut.damage / ut.hp);
+      if (ut.damage >= ut.hp) { ut.broken = true; this.toBreak.push(ut.name); ev.breaks = true; }
+    }
+    this.events.push(ev);
+  });
   this.world.on('post-solve', (c, imp) => {
     const a = c.getFixtureA().getBody(), b = c.getFixtureB().getBody();
     const n = imp.normalImpulses[0] + (imp.normalImpulses[1] || 0);
-    // wooden gate sections take damage from cannonball hits; enough damage and the section splinters
-    const ua = a.getUserData(), ub = b.getUserData();
-    for (const [x, o] of [[ua, ub], [ub, ua]]) if (x.hp && o.kind === 'shot') { x.damage = (x.damage || 0) + n; if (x.damage >= x.hp && !x.broken) { x.broken = true; this.toBreak.push(x.name); } }
-    if (n > 6) this.events.push({ step: this.steps, type: 'impact', n, a: a.getUserData().name, b: b.getUserData().name, p: c.getWorldManifold(null).points[0] });
+    if (n > 6 && a.getUserData().kind !== 'shot' && b.getUserData().kind !== 'shot')   // non-cannonball knocks, for sound/dust
+      this.events.push({ step: this.steps, type: 'impact', n, a: a.getUserData().name, b: b.getUserData().name, p: c.getWorldManifold(null).points[0] });
   });
 }
 Game.prototype.add = function (name, opts, shapes) {
@@ -162,7 +191,7 @@ Game.prototype.preview = function (angleDeg, power, maxSteps = 240) {
 const VAULT = { plinthX: 27.0, plinthTop: 13.5, gateX: 28.3, gateW: 0.6, gateTop: 8.3, roofX: 28.7, roofY: 7.5, backX: 36, rise: 2.6,
                 sections: 3, gateDensity: 2.5, sectionHP: 100, shackleBreak: 1e9, damping: 2.0 };
 const BUCKET = { x: 14.3, top: 6.9, w: 3.5, h: 1.6, wall: 0.24, density: 3.3, ropeY: -0.3 };
-const DROP = { postX: 17.0, postW: 0.6, doorY: 5.5, doorLen: 1.75, ballR: 0.62, catchHP: 25, catchY: 2.4 };
+const DROP = { postX: 17.0, postW: 0.6, doorY: 5.5, doorLen: 1.75, ballR: 0.62, catchHP: 17, catchY: 2.4 };
 const GEMV = { r: 0.72 };
 const LEVEL = {
   id: 'counterweight', title: 'The Counterweight Gate',

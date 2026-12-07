@@ -19,7 +19,8 @@ async def main():
             await pg.goto(URL); await pg.wait_for_timeout(500)
             cdp = await ctx.new_cdp_session(pg)
             geo = await pg.evaluate('''() => { const r = document.getElementById('board').getBoundingClientRect(); const f = document.getElementById('fire').getBoundingClientRect();
-                const W = Hybrid.W, k = r.width / W, VT = Hybrid.VIEW_TOP; return { x: r.x, y: r.y, w: r.width, h: r.height, k, VT, cx: Hybrid.CANNON.x, cy: Hybrid.CANNON.y, fire: [f.x + f.width / 2, f.y + f.height / 2, f.width, f.height, f.bottom] }; }''')
+                const W = Hybrid.W, k = r.width / W, VT = Hybrid.VIEW_TOP; const c = HybridPlay.game().byName.catch.getPosition(); return { cat: [c.x, c.y], x: r.x, y: r.y, w: r.width, h: r.height, k, VT, cx: Hybrid.CANNON.x, cy: Hybrid.CANNON.y, fire: [f.x + f.width / 2, f.y + f.height / 2, f.width, f.height, f.bottom] }; }''')
+            H_CATCH = geo['cat']
             def px(mx, my): return geo['x'] + mx * geo['k'], geo['y'] + (my - geo['VT']) * geo['k']
             def toward(deg, dist):   # a screen point at `dist` metres from the cannon along `deg`
                 r = math.radians(deg); return px(geo['cx'] + math.cos(r) * dist, geo['cy'] - math.sin(r) * dist)
@@ -72,6 +73,24 @@ async def main():
             # 4. reset
             await pg.click('#reset'); s3 = await st()
             res['reset'] = s3['shots'] == 0 and not s3['busy'] and not s3['won']
+            # 4b. impact feedback (18C): a glancing hit on the catch must visibly and audibly register on this screen size
+            await pg.evaluate('HybridPlay.reset()'); await tap_aim(60.2)
+            cx, cy = px(H_CATCH[0], H_CATCH[1])
+            hs = 0.75 * geo['k']; clip = {'x': cx - hs, 'y': cy - hs, 'width': 2 * hs, 'height': 2 * hs}
+            before = await pg.screenshot(clip=clip)
+            big = {'x': cx - 3.5 * geo['k'], 'y': cy - 2 * geo['k'], 'width': 7 * geo['k'], 'height': 6 * geo['k']}; await pg.screenshot(path=f'/home/claude/riglab/shots/catch_before_{w}x{h}.png', clip=big)
+            await touch('touchStart', [(geo['fire'][0], geo['fire'][1])]); await touch('touchEnd', [])
+            mid = None
+            for _ in range(40):
+                await pg.wait_for_timeout(50); fx = await pg.evaluate('HybridPlay.fx()')
+                if fx['particles'] or fx['flashes']: mid = fx; break
+            await pg.wait_for_function('!HybridPlay.state().busy', timeout=20000)
+            fx = await pg.evaluate('HybridPlay.fx()'); after = await pg.screenshot(clip=clip); await pg.screenshot(path=f'/home/claude/riglab/shots/catch_after_{w}x{h}.png', clip=big)
+            from PIL import Image, ImageChops; import io
+            diff = ImageChops.difference(Image.open(io.BytesIO(before)).convert('RGB'), Image.open(io.BytesIO(after)).convert('RGB'))
+            changed = sum(1 for v in diff.convert('L').getdata() if v > 40) / (diff.size[0] * diff.size[1])
+            res['impactFx'] = {'particlesDuringHit': (mid or {}).get('particles', 0), 'dentsOnCatch': fx['dents'].get('catch', 0), 'sounds': sorted(set(fx['sounds'])), 'audio': fx['audio'], 'catchPixelsChanged': round(changed, 2)}
+            fxok = bool(mid) and fx['dents'].get('catch', 0) >= 1 and any(k in fx['sounds'] for k in ('thunk', 'scrape')) and changed > 0.15
             # 5. star routes, played with touch-aim + FIRE only (angles from the technical report)
             async def session(angles):
                 await pg.evaluate('HybridPlay.reset()'); await pg.wait_for_timeout(100)
@@ -88,7 +107,7 @@ async def main():
             fps = await pg.evaluate('() => { HybridPlay.aim(62.5); HybridPlay.fire(); return new Promise(r => { let n = 0; const t0 = performance.now(); function f(t) { n++; if (t - t0 < 2000) requestAnimationFrame(f); else r(n / ((t - t0) / 1000)); } requestAnimationFrame(f); }); }')
             res['fps'] = round(fps, 1); res['errors'] = errs
             await pg.screenshot(path=f'/home/claude/riglab/shots/e2e_{w}x{h}.png')
-            ok = (res['fits'] and res['aim']['maxErrDeg'] < 0.6 and res['aim']['monotonic'] and res['aim']['keptAfterLift'] and res['noStrayShots'] and res['noScrollZoom']
+            ok = (fxok and res['fits'] and res['aim']['maxErrDeg'] < 0.6 and res['aim']['monotonic'] and res['aim']['keptAfterLift'] and res['noStrayShots'] and res['noScrollZoom']
                   and s2['shots'] == 1 and dev['n'] > 20 and dev['worst'] < 1e-6 and res['busyGuard'] and res['reset'] and res['retry']
                   and r3 == [1, True, 3] and r2 == [2, True, 2] and r1 == [3, True, 1] and not errs)
             res['pass'] = ok; allok = allok and ok; print(json.dumps(res))
