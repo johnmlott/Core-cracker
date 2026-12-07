@@ -1,0 +1,39 @@
+<!doctype html><html><body style="margin:0;background:#222"><canvas id="c" width="1200" height="660"></canvas>
+<script src="../m20/planck.min.js"></script><script src="../m20/engine.js"></script><script src="../m20/level.js"></script>
+<script>
+// Plain debug renderer. Params: shots=a,p;a,p  t=secs&fire=a,p  wait=secs  aim=a,p  ev=catch|balls2
+const q = new URLSearchParams(location.search); const H = window.CC, S = 30, OY = 1.8; const LV = H.levels[q.get('level') || 'M20'];
+const g = new H.Game(LV); const ctx = document.getElementById('c').getContext('2d');
+const ev = q.get('ev') || '';
+if (ev === 'catch') { for (const w of g.welds) if (w.name === 'catch') { g.world.destroyJoint(w.j); w.broken = true; } for (const b of g.parts) b.setAwake(true); }
+if (ev.startsWith('balls')) for (let i = 0; i < +ev.slice(5); i++) g.ball('tb' + i, H.BUCKET.x - 0.6 + i * 0.7, H.BUCKET.top + 0.6, 0.3, { mat: 'shot', kind: 'shot' });
+const shots = (q.get('shots') || '').split(';').filter(Boolean).map(s => s.split(',').map(Number));
+const t = +(q.get('t') || 0);
+const col = { wood: '#c98f55', iron: '#555c66', gem: '#55f0cf', shot: '#e8d9a8', stone: '#7b7f86', rock: '#9a958e' };
+function draw() {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#2b2421'; ctx.fillRect(0, 0, 1200, 660); ctx.translate(0, OY * S);
+  for (const b of g.parts) {
+    if (!b.isActive()) continue; const u = b.getUserData(); if (u.kind === 'hidden') continue;
+    const p = b.getPosition(), a = b.getAngle(); ctx.save(); ctx.translate(p.x * S, p.y * S); ctx.rotate(a);
+    ctx.fillStyle = col[u.mat] || '#999'; ctx.strokeStyle = '#000';
+    if (u.shape === 'box') { ctx.fillRect(-u.w * S / 2, -u.h * S / 2, u.w * S, u.h * S); ctx.strokeRect(-u.w * S / 2, -u.h * S / 2, u.w * S, u.h * S); }
+    else if (u.shape === 'circle') { ctx.beginPath(); ctx.arc(0, 0, u.r * S, 0, 7); ctx.fill(); }
+    else if (u.shape === 'compound') { for (const r of u.parts) { ctx.save(); ctx.translate(r[2] * S, r[3] * S); ctx.rotate(r[4] || 0); ctx.fillRect(-r[0] / 2 * S, -r[1] / 2 * S, r[0] * S, r[1] * S); ctx.restore(); } }
+    else { ctx.beginPath(); u.pts.forEach((r, i) => i ? ctx.lineTo(r[0] * S, r[1] * S) : ctx.moveTo(r[0] * S, r[1] * S)); ctx.fill(); }
+    ctx.restore();
+  }
+  ctx.strokeStyle = '#ddd'; ctx.lineWidth = 1;
+  for (const j of g.ropes.concat(g.pulleys)) { const a = j.getAnchorA(), b = j.getAnchorB(); ctx.beginPath();
+    if (j.getGroundAnchorA) { const ga = j.getGroundAnchorA(), gb = j.getGroundAnchorB(); ctx.moveTo(a.x * S, a.y * S); ctx.lineTo(ga.x * S, ga.y * S); ctx.lineTo(gb.x * S, gb.y * S); ctx.lineTo(b.x * S, b.y * S); }
+    else { ctx.moveTo(a.x * S, a.y * S); ctx.lineTo(b.x * S, b.y * S); } ctx.stroke(); }
+  if (q.get('aim')) { const [a, p] = q.get('aim').split(',').map(Number); const pv = g.preview(a, p, 400); ctx.fillStyle = '#ffe'; for (const pt of pv.pts) ctx.fillRect(pt.x * S - 1, pt.y * S - 1, 2, 2); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#fff'; ctx.font = '14px sans-serif'; ctx.fillText('hit ' + pv.hit, 10, 20); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#fff'; ctx.font = '14px sans-serif'; ctx.fillText('won ' + g.won + ' shots ' + g.shots + ' t ' + g.t.toFixed(1) + ' broken ' + g.welds.filter(w => w.broken).map(w => w.name).join(','), 10, 40);
+}
+if (q.get('spin')) { const [k, v] = q.get('spin').split(','); g.byName[k].applyAngularImpulse(+v, true); for (let i = 0; i < 240; i++) g.step(); }
+if (q.get('kill')) { for (const k of q.get('kill').split(',')) g.byName[k].setActive(false); for (const b of g.parts) b.setAwake(true); }
+for (const s of shots) g.shootAndSettle(s[0], s[1]);
+if (t) { g.fire(...(q.get('fire') || '45,20').split(',').map(Number)); for (let i = 0; i < t * 60; i++) g.step(); }
+else if (q.get('wait')) { for (let i = 0; i < +q.get('wait') * 60; i++) g.step(); }
+else for (let i = 0; i < 180; i++) g.step();
+draw(); document.title = 'done';
+</script></body></html>
