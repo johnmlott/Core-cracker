@@ -1,0 +1,472 @@
+/* The Counterweight Gate (Milestone 18B): player page.
+   All physics lives in sim.js (Planck.js / Box2D). This file only aims (the approved Milestone 18A point-to-aim
+   controls, fixed power, separate FIRE button), steps the world at a fixed 60 Hz, draws every body where the
+   engine says it is, adds cosmetic feedback, and keeps score. It knows no solutions. */
+(function () {
+'use strict';
+const H = window.Hybrid, pl = H.pl;
+const $ = id => document.getElementById(id);
+const canvas = $('board'); let ctx = canvas.getContext('2d');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const params = new URLSearchParams(location.search);
+const VT = H.VIEW_TOP, VB = H.FLOOR + 1.1, VW = H.W, VH = VB - VT;   // visible board in metres (landscape)
+const KEY = 'counterweight.best', LEVEL_ID = H.LEVEL.id;
+
+let g, angle = 30, k = 20, dpr = 1;
+const power = H.FIXED_POWER;                                 // fixed launch speed; the player only chooses direction
+let lastDragEnd = 0;
+let evIdx = 0, acc = 0, last = 0, still = 0, sinceFire = 0, busy = false, winShown = false, wonT = 0;
+let rings = [], chips = [], particles = [], shake = 0, flash = [], drag = null, prevTrail = [];
+let previewCache = null, previewKey = '', bg = null, muted = false, gateV = 0, lastCreak = 0, gemTrail = [], wheelTurn = 0, gate0 = null;
+
+const P = {
+  wallTop: '#2f2724', wallBot: '#1e1a19', peg: 'rgba(255,255,255,0.035)',
+  tableTop: '#9a6a3e', tableEdge: '#c98f55', tableDark: '#6e4a2a',
+  wood: '#c98f55', woodHi: '#ebb880', woodDk: '#7a4f2b', woodMid: '#a8733f',
+  iron: '#3d434b', ironHi: '#8a939e', ironDk: '#23272c',
+  brass: '#d8a94a', brassHi: '#ffe2a0', brassDk: '#8a6522', gem: '#55f0cf', gemHi: '#dcfff6', gemDk: '#1e9e86',
+  chain: '#a8a29a', aim: 'rgba(255,232,170,.9)'
+};
+
+/* ---------- sizing: the table fills the stage, keeping its shape ---------- */
+function fit() {
+  const st = $('stage'), r = st.getBoundingClientRect();
+  const portrait = window.innerHeight > window.innerWidth;
+  const w = Math.floor(Math.max(200, portrait ? r.width : Math.min(r.width, r.height * VW / VH)));
+  canvas.style.width = w + 'px'; canvas.style.height = Math.round(w * VH / VW) + 'px';
+  dpr = Math.min(3, window.devicePixelRatio || 1);
+  canvas.width = Math.round(w * dpr); canvas.height = Math.round(w * VH / VW * dpr);
+  k = w / VW;
+  bg = null;   // rebuild the cached backdrop at the new size
+  draw();
+}
+
+/* ---------- game state ---------- */
+function reset() {
+  g = new H.Game(); evIdx = 0; acc = 0; still = 0; sinceFire = 99; busy = false; winShown = false; wonT = 0;
+  particles = []; flash = []; prevTrail = []; previewKey = ''; rings = []; chips = []; gate0 = null;
+  $('win').hidden = true;
+  refresh();
+  status('Touch where you want to shoot, then press FIRE.');
+  gateV = 0; lastCreak = 0; gemTrail = [];
+}
+function refresh() {
+  $('shots').textContent = 'Shots: ' + g.shots;
+  $('aimInfo').textContent = 'Cannon aimed at ' + angle.toFixed(1) + ' degrees';
+  const f = $('fire'); f.disabled = busy || g.won; f.classList.toggle('wait', busy && !g.won); f.textContent = g.won ? 'FIRE' : busy ? 'Wait…' : 'FIRE';
+  showBest();
+}
+function status(t) { $('status').textContent = t; }
+function setAim(a) {
+  angle = Math.round(Math.max(2, Math.min(88, a)) * 10) / 10;
+  refresh();
+}
+
+/* ---------- aiming: point where you want the shot to go ----------
+   Touch or drag anywhere on the table. The barrel turns to point from the cannon toward your finger, so a finger
+   held far out (for example in the open air above the scene) gives fine control and never covers the puzzle.
+   Lifting the finger keeps the aim. Only the FIRE button fires. */
+function toBoard(e) { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) / k, y: VT + (e.clientY - r.top) / k }; }
+function aimAt(q) {
+  const dx = q.x - H.CANNON.x, dy = H.CANNON.y - q.y;      // dy > 0 when the finger is above the cannon
+  if (Math.hypot(dx, dy) < 0.6) return;                    // right on the cannon: direction is meaningless, keep the aim
+  setAim(dx <= 0.05 ? (dy > 0 ? 88 : 2) : Math.atan2(dy, dx) * 180 / Math.PI);
+}
+canvas.addEventListener('pointerdown', e => {
+  audio(); e.preventDefault();
+  if (g.won || (drag && drag.id !== e.pointerId)) return;  // ignore a second finger
+  drag = { id: e.pointerId, cur: toBoard(e) };
+  canvas.setPointerCapture(e.pointerId); aimAt(drag.cur);
+});
+canvas.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  e.preventDefault(); drag.cur = toBoard(e); aimAt(drag.cur);
+});
+function endDrag(e) { if (drag && e.pointerId === drag.id) { drag = null; lastDragEnd = performance.now(); draw(); } }
+canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
+// no page scrolling, pinch-zoom or double-tap zoom from gestures on the game
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
+document.addEventListener('touchmove', e => { if (e.target === canvas || e.touches.length > 1) e.preventDefault(); }, { passive: false });
+const fireBtn = $('fire');
+fireBtn.addEventListener('click', e => {
+  audio(); fire();                                           // fires only on a completed tap of the button itself
+});
+$('reset').addEventListener('click', () => { audio(); reset(); });
+$('again').addEventListener('click', () => { reset(); });
+$('close').addEventListener('click', () => { $('win').hidden = true; status('Tap ↺ to play again.'); });
+$('helpBtn').addEventListener('click', () => { $('help').hidden = false; });
+$('helpClose').addEventListener('click', () => { $('help').hidden = true; });
+$('mute').addEventListener('click', () => { muted = !muted; $('mute').textContent = muted ? '✕' : '♪'; $('mute').setAttribute('aria-pressed', String(muted)); $('mute').setAttribute('aria-label', muted ? 'Sound off' : 'Sound on'); });
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const m = { ArrowUp: .5, ArrowRight: .5, ArrowDown: -.5, ArrowLeft: -.5 }[e.key];
+  if (m) { e.preventDefault(); setAim(angle + m); }
+  if ((e.key === ' ' || e.key === 'Enter') && document.activeElement === document.body) { e.preventDefault(); fire(); }
+});
+
+function fire() {
+  if (busy || g.won) return;
+  g.fire(angle, power); busy = true; still = 0; sinceFire = 0; prevTrail = [];
+  shake = reduced ? 0 : 0.12; sound('boom');
+  const a = angle * Math.PI / 180, m = { x: H.CANNON.x + Math.cos(a) * H.CANNON.muzzle, y: H.CANNON.y - Math.sin(a) * H.CANNON.muzzle };
+  burst(m.x, m.y, '#fff1c8', 10, 3); burst(m.x, m.y, '#8a8580', 8, 2);
+  status(''); refresh();
+}
+
+/* ---------- fixed-step loop ---------- */
+// ready for the next shot when nothing that matters is moving (a spent cannonball rolling along the table doesn't count)
+function settled() {
+  for (const b of g.parts) {
+    if (!b.isActive() || b.isStatic() || !b.isAwake()) continue;
+    const u = b.getUserData(), p = b.getPosition(), v = b.getLinearVelocity().length();
+    if (u.kind === 'shot' && p.y > H.FLOOR - 0.6 && p.x < H.VAULT.plinthX - 0.5 && v < 4) continue;
+    if (v > 0.05 || Math.abs(b.getAngularVelocity()) > 0.05) return false;
+  }
+  return true;
+}
+function tick(now) {
+  const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now;
+  acc += dt; let n = 0;
+  while (acc >= H.DT && n < 5) {
+    g.step(); acc -= H.DT; n++; sinceFire += H.DT;
+    if (busy) {
+      if (g.steps % 3 === 0) { still = settled() ? still + 3 : 0; }
+      if (still >= 24 || sinceFire > 8) { busy = false; refresh(); }
+    }
+  }
+  if (n === 5) acc = 0;
+  handleEvents();
+  stepParticles(dt);
+  const gy = g.byName.gate1.getPosition().y; if (gate0 === null) gate0 = gy;
+  gateV = g.byName.gate1.getLinearVelocity().y; wheelTurn = (gate0 - gy) / 0.45;
+  if (Math.abs(gateV) > .35 && now - lastCreak > 260) { sound('creak'); lastCreak = now; }
+  const gm = g.byName.gem, gv = gm.getLinearVelocity().length();
+  if (gv > 1.5) { gemTrail.push({ x: gm.getPosition().x, y: gm.getPosition().y, t: .35 }); }
+  for (const q of gemTrail) q.t -= dt; gemTrail = gemTrail.filter(q => q.t > 0);
+  for (const r of rings) r.t += dt; rings = rings.filter(r => r.t < 1.2);
+  if (shake) shake = Math.max(0, shake - dt * 0.6);
+  for (const f of flash) f.t -= dt; flash = flash.filter(f => f.t > 0);
+  if (g.won && !winShown) { wonT += dt; if (wonT > 1.3) showWin(); }
+  draw();
+  requestAnimationFrame(tick);
+}
+
+function handleEvents() {
+  for (; evIdx < g.events.length; evIdx++) {
+    const e = g.events[evIdx];
+    if (e.type === 'impact' && e.p) {
+      const names = e.a + ' ' + e.b, iron = /iron|counter|shot/.test(names), m = Math.min(1, e.n / 60);
+      if (e.n > 10) { burst(e.p.x, e.p.y, iron ? '#ffd27a' : '#d9a066', Math.round(3 + 10 * m), 1.5 + 3 * m); flash.push({ x: e.p.x, y: e.p.y, t: .12, r: .3 + .6 * m }); }
+      sound(iron ? 'clank' : 'hit', m);
+      if (e.n > 40 && !reduced) shake = Math.max(shake, .08 * m);
+    } else if (e.type === 'snap') {
+      const w = g.welds.find(x => x.name === e.name); const at = w && w.at;
+      if (at) burst(at.x, at.y, '#e8b47c', 14, 3);
+      sound('crack', 1);
+    } else if (e.type === 'shatter') {   // a gate section or the catch gives way
+      for (let i = 0; i < 3; i++) burst(e.p.x, e.p.y - .6 + i * .6, '#d9a066', 12, 4);
+      burst(e.p.x, e.p.y, '#7a4f2b', 10, 3); sound('crack', 1); if (!reduced) shake = Math.max(shake, .12);
+      splinters(e.p.x, e.p.y);
+    } else if (e.type === 'crack') {
+      const p = g.byName.gem.getPosition(); burst(p.x, p.y, P.gem, 26, 4); burst(p.x, p.y, '#ffffff', 8, 3); sound('chime');
+    } else if (e.type === 'win') {
+      const p = g.byName.gem.getPosition(); burst(p.x, p.y, P.gem, 30, 5); burst(p.x, p.y, '#ffffff', 12, 4); if (!reduced) shake = Math.max(shake, .14);
+      sound('thud'); setTimeout(() => sound('chime'), 120);
+      rings.push({ x: p.x, y: p.y, t: 0 });
+      status('The gem is free!'); refresh();
+    }
+  }
+}
+
+/* ---------- stars ---------- */
+function starsFor(shots) { const s = H.LEVEL.stars; return shots <= s.three ? 3 : shots <= s.two ? 2 : 1; }
+function bestAll() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+function saveBest(stars, shots) {
+  const all = bestAll(), b = all[LEVEL_ID];
+  const better = !b || stars > b.stars || (stars === b.stars && shots < b.shots);
+  if (better) { all[LEVEL_ID] = { stars, shots }; try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {} }
+  return { better, first: !b, prev: b };
+}
+function starHTML(n, cls = '') { let h = ''; for (let i = 0; i < 3; i++) h += '<span class="st ' + (i < n ? 'on' : '') + ' ' + cls + '" style="--i:' + i + '">★</span>'; return h; }
+function showBest() { const b = bestAll()[LEVEL_ID]; $('best').innerHTML = b ? 'Best ' + starHTML(b.stars, 'sm') : ''; }
+function showWin() {
+  winShown = true; busy = false;
+  const stars = starsFor(g.shots), rec = saveBest(stars, g.shots);
+  $('winStars').innerHTML = starHTML(stars, 'big');
+  $('winShots').textContent = 'Freed in ' + g.shots + ' shot' + (g.shots === 1 ? '' : 's') + '.';
+  const notes = [];
+  if (rec.first) notes.push(stars === 3 ? 'A perfect first solve!' : 'Could it be done in fewer shots?');
+  else if (rec.better) notes.push('New best!');
+  else notes.push('Your best is ' + rec.prev.stars + '★ in ' + rec.prev.shots + '.');
+  notes.push('★★★ 1 shot · ★★ 2 shots · ★ any more');
+  $('winNote').innerHTML = notes.map(n => '<span>' + n + '</span>').join('');
+  $('again').textContent = stars < 3 ? 'Retry for ★★★' : 'Play again';
+  $('win').hidden = false;
+  if (!reduced) for (let i = 0; i < stars; i++) setTimeout(() => sound('click'), 250 + i * 220);
+  refresh();
+}
+
+/* ---------- particles (cosmetic only, never touch the physics) ---------- */
+function burst(x, y, color, n, sp) {
+  if (reduced) n = Math.ceil(n / 3);
+  for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = sp * (0.3 + Math.random()); particles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - sp * .5, life: .4 + Math.random() * .5, color, r: .05 + Math.random() * .09 }); }
+}
+function splinters(x, y) {   // cosmetic wood chips that tumble to the table (never touch the physics)
+  const n = reduced ? 4 : 10;
+  for (let i = 0; i < n; i++) chips.push({ x, y: y + (Math.random() - .5) * 1.2, vx: -2 - Math.random() * 4, vy: -2 - Math.random() * 3, a: Math.random() * 6, va: (Math.random() - .5) * 14, w: .25 + Math.random() * .35, life: 2.5 });
+}
+function stepParticles(dt) {
+  for (const c of chips) { c.vy += 14 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.a += c.va * dt; c.life -= dt; if (c.y > H.FLOOR - .06) { c.y = H.FLOOR - .06; c.vy *= -.25; c.vx *= .5; c.va *= .5; } }
+  chips = chips.filter(c => c.life > 0);
+  for (const p of particles) { p.vy += 14 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; if (p.y > H.FLOOR - .05 && p.vy > 0) { p.vy *= -.3; p.vx *= .6; p.y = H.FLOOR - .05; } }
+  if (particles.length > 400) particles.splice(0, particles.length - 400);
+  particles = particles.filter(p => p.life > 0);
+}
+
+/* ---------- sound (synthesised) ---------- */
+let ac = null;
+function audio() { try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { ac = null; } }
+let lastSound = 0;
+function sound(kind, m = 1) {
+  if (!ac || muted) return;
+  const t = ac.currentTime; if ((kind === 'hit' || kind === 'clank') && t - lastSound < .05) return; lastSound = t;
+  const spec = { hit: [260, 90, .12, 'triangle', .05 + .1 * m], clank: [900, 500, .1, 'triangle', .04 + .08 * m], boom: [120, 40, .35, 'sawtooth', .16], crack: [700, 90, .35, 'sawtooth', .08], creak: [95, 70, .22, 'triangle', .05], thud: [90, 40, .3, 'sine', .2], click: [1400, 1000, .05, 'square', .03], chime: [880, 1760, .6, 'sine', .12] }[kind];
+  if (!spec) return;
+  const o = ac.createOscillator(), gn = ac.createGain();
+  o.type = spec[3]; o.frequency.setValueAtTime(spec[0], t); o.frequency.exponentialRampToValueAtTime(Math.max(30, spec[1]), t + spec[2]);
+  gn.gain.setValueAtTime(spec[4], t); gn.gain.exponentialRampToValueAtTime(.0001, t + spec[2]);
+  o.connect(gn).connect(ac.destination); o.start(t); o.stop(t + spec[2] + .02);
+}
+
+/* ---------- drawing (units: metres) ---------- */
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+function circle(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); }
+function chain(a, b) {
+  const L = Math.hypot(b.x - a.x, b.y - a.y), n = Math.max(2, Math.floor(L / .28));
+  ctx.strokeStyle = P.chain; ctx.lineWidth = .06;
+  for (let i = 0; i < n; i++) {
+    const t = (i + .5) / n, x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
+    ctx.beginPath(); ctx.ellipse(x, y, i % 2 ? .08 : .04, .15, 0, 0, Math.PI * 2); ctx.stroke();
+  }
+}
+function local(b, fn) { const p = b.getPosition(); ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(b.getAngle()); fn(b.getUserData()); ctx.restore(); }
+function plank(w, h, base, hi, dk, grain) {
+  ctx.fillStyle = base; rr(-w / 2, -h / 2, w, h, Math.min(.08, h / 3)); ctx.fill();
+  ctx.fillStyle = hi; ctx.fillRect(-w / 2 + .04, -h / 2, w - .08, Math.min(.07, h / 4));
+  ctx.strokeStyle = dk; ctx.lineWidth = .035; rr(-w / 2, -h / 2, w, h, Math.min(.08, h / 3)); ctx.stroke();
+  if (grain) { ctx.strokeStyle = 'rgba(90,50,20,.35)'; ctx.lineWidth = .025; for (const f of grain) { ctx.beginPath(); ctx.moveTo(-w / 2 + .1, f * h); ctx.bezierCurveTo(-w / 6, f * h + .04, w / 6, f * h - .04, w / 2 - .1, f * h); ctx.stroke(); } }
+}
+function nail(x, y) { ctx.fillStyle = '#4a4440'; circle(x, y, .055); ctx.fill(); ctx.fillStyle = '#b9b2a8'; circle(x - .015, y - .015, .022); ctx.fill(); }
+
+function stoneFill(x, y, w, h, base) {   // dressed stone blocks with mortar lines
+  ctx.fillStyle = base || '#7d7a76'; ctx.fillRect(x, y, w, h);
+  const g2 = ctx.createLinearGradient(0, y, 0, y + h); g2.addColorStop(0, 'rgba(255,255,255,.08)'); g2.addColorStop(1, 'rgba(0,0,0,.18)');
+  ctx.fillStyle = g2; ctx.fillRect(x, y, w, h);
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.strokeStyle = 'rgba(40,36,34,.55)'; ctx.lineWidth = .05;
+  const bh = 0.9, bw = 1.8;
+  for (let r = 0, yy = y; yy < y + h; r++, yy += bh) {
+    ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke();
+    for (let xx = x + (r % 2 ? bw / 2 : 0); xx < x + w; xx += bw) { ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx, Math.min(y + h, yy + bh)); ctx.stroke(); }
+  }
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(20,18,16,.7)'; ctx.lineWidth = .06; ctx.strokeRect(x, y, w, h);
+}
+function drawBackground() {
+  const gr = ctx.createLinearGradient(0, VT, 0, VB);
+  gr.addColorStop(0, P.wallTop); gr.addColorStop(1, P.wallBot);
+  ctx.fillStyle = gr; ctx.fillRect(-1, VT - 1, VW + 2, VH + 2);
+  ctx.fillStyle = P.peg;
+  for (let x = .75; x < VW; x += 1.5) for (let y = VT + .75; y < H.FLOOR; y += 1.5) { circle(x, y, .07); ctx.fill(); }
+  // overhead beam that carries the pulley wheels and the hanging post (decor; the wheels are drawn live)
+  const V0 = H.VAULT, B = H.BUCKET;
+  const bx0 = B.x - 1.2, bx1 = V0.gateX + 1.4;
+  plank2(bx0, VT, bx1 - bx0, .55, '#6e4a2a');
+  for (const x of [B.x, V0.gateX]) { ctx.fillStyle = '#2a2d31'; ctx.fillRect(x - .12, VT + .5, .24, B.ropeY - VT - .5); }
+  // vault interior: a dark recess behind the gate
+  ctx.fillStyle = '#141110'; ctx.fillRect(V0.gateX, V0.roofY + .8, V0.backX - V0.gateX, V0.plinthTop - V0.roofY - .8);
+  const ig = ctx.createRadialGradient(V0.gateX + 2, V0.plinthTop - 1.2, .2, V0.gateX + 2, V0.plinthTop - 1.2, 4);
+  ig.addColorStop(0, 'rgba(85,240,207,.16)'); ig.addColorStop(1, 'rgba(85,240,207,0)'); ctx.fillStyle = ig; ctx.fillRect(V0.gateX, V0.roofY + .8, V0.backX - V0.gateX, V0.plinthTop - V0.roofY - .8);
+  // static stone and iron parts
+  for (const b of g.parts) { if (b.isStatic()) drawStatic(b); }
+  // tabletop
+  ctx.fillStyle = P.tableTop; ctx.fillRect(-1, H.FLOOR, VW + 2, VB - H.FLOOR + 1);
+  ctx.fillStyle = P.tableEdge; ctx.fillRect(-1, H.FLOOR, VW + 2, .12);
+  ctx.fillStyle = P.tableDark; for (let x = .8; x < VW; x += 3.1) ctx.fillRect(x, H.FLOOR + .45, 1.8, .05);
+}
+function plank2(x, y, w, h, base) { ctx.save(); ctx.translate(x + w / 2, y + h / 2); plank(w, h, base, P.woodMid, '#3e2814', [0]); ctx.restore(); }
+function drawStatic(b) {
+  const u = b.getUserData(), p = b.getPosition();
+  if (u.kind === 'hidden' || u.kind === 'table') return;
+  if (u.name === 'post') {   // a dark iron hanger bolted to the beam
+    ctx.fillStyle = '#2f3338'; ctx.fillRect(p.x - u.w / 2, VT + .4, u.w, p.y + u.h / 2 - VT - .4);
+    ctx.fillStyle = '#4b5158'; ctx.fillRect(p.x - u.w / 2, VT + .4, .1, p.y + u.h / 2 - VT - .4);
+    for (let y = VT + 1.2; y < p.y + u.h / 2 - .2; y += 1.4) { ctx.fillStyle = '#6b737c'; circle(p.x, y, .07); ctx.fill(); }
+    return;
+  }
+  if (u.shape === 'box') { stoneFill(p.x - u.w / 2, p.y - u.h / 2, u.w, u.h, u.name === 'plinth' ? '#77736e' : '#827e78'); return; }
+  if (u.shape === 'poly') {
+    ctx.save(); ctx.beginPath(); u.pts.forEach((q, i) => i ? ctx.lineTo(p.x + q[0], p.y + q[1]) : ctx.moveTo(p.x + q[0], p.y + q[1])); ctx.closePath(); ctx.clip();
+    stoneFill(Math.min(...u.pts.map(q => q[0])) + p.x, Math.min(...u.pts.map(q => q[1])) + p.y, 20, 4, '#6f6b66'); ctx.restore();
+  }
+}
+
+function drawBody(b) {
+  const u = b.getUserData();
+  if (!b.isActive() || b.isStatic()) return;
+  if (u.kind === 'shot') return local(b, () => { const gr = ctx.createRadialGradient(-.1, -.1, .02, 0, 0, u.r); gr.addColorStop(0, '#9aa3ad'); gr.addColorStop(.6, '#4a5058'); gr.addColorStop(1, '#22262b'); ctx.fillStyle = gr; circle(0, 0, u.r); ctx.fill(); });
+  if (u.kind === 'weight') return local(b, () => {
+    const gr = ctx.createRadialGradient(-.22, -.25, .05, 0, 0, u.r); gr.addColorStop(0, '#a3acb6'); gr.addColorStop(.55, '#4b525b'); gr.addColorStop(1, '#1f2327');
+    ctx.fillStyle = gr; circle(0, 0, u.r); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = .05; ctx.beginPath(); ctx.arc(0, 0, u.r * .72, -2.4, -1.1); ctx.stroke();
+    ctx.strokeStyle = '#1b1e21'; ctx.lineWidth = .07; circle(0, 0, u.r * .35); ctx.stroke();
+  });
+  if (u.kind === 'gem') return local(b, () => {
+    const r = u.r, gr = ctx.createRadialGradient(-r * .3, -r * .35, r * .1, 0, 0, r);
+    gr.addColorStop(0, '#e6fffa'); gr.addColorStop(.45, P.gem); gr.addColorStop(1, '#138f78');
+    ctx.fillStyle = gr; circle(0, 0, r); ctx.fill();
+    ctx.strokeStyle = 'rgba(230,255,250,.75)'; ctx.lineWidth = .045;
+    const n = 8; ctx.beginPath(); for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2; const x = Math.cos(a) * r * .55, y = Math.sin(a) * r * .55; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r * .55, Math.sin(a) * r * .55); ctx.lineTo(Math.cos(a + .39) * r * .98, Math.sin(a + .39) * r * .98); ctx.stroke(); }
+    ctx.strokeStyle = '#0d6b5a'; ctx.lineWidth = .05; circle(0, 0, r); ctx.stroke();
+    if (!reduced) { const tw = (Math.sin(performance.now() / 380) + 1) / 2; ctx.fillStyle = 'rgba(255,255,255,' + (.4 + .5 * tw) + ')'; circle(-r * .35, -r * .38, .06 + .04 * tw); ctx.fill(); }
+  });
+  if (u.kind === 'gate') return local(b, () => {   // one section of the oak portcullis: two uprights, a cross rail, iron straps
+    const w = u.w, h = u.h, dmg = Math.min(1, (u.damage || 0) / (u.hp || 1));
+    for (const x of [-w / 2, w / 2 - .2]) { ctx.save(); ctx.translate(x + .1, 0); plank(.2, h, P.wood, P.woodHi, P.woodDk); ctx.restore(); }
+    ctx.save(); ctx.translate(0, 0); plank(w + .1, .3, P.woodMid, P.woodHi, P.woodDk); ctx.restore();
+    ctx.fillStyle = '#3a3f45'; ctx.fillRect(-w / 2 - .05, -h / 2 + .08, w + .1, .1); ctx.fillRect(-w / 2 - .05, h / 2 - .18, w + .1, .1);
+    nail(-w / 2 + .1, -h / 2 + .13); nail(w / 2 - .1, -h / 2 + .13); nail(-w / 2 + .1, h / 2 - .13); nail(w / 2 - .1, h / 2 - .13);
+    if (dmg > 0) {   // cracks grow with damage
+      ctx.strokeStyle = 'rgba(30,15,5,.9)'; ctx.lineWidth = .045; ctx.beginPath();
+      const n = Math.ceil(dmg * 5);
+      for (let i = 0; i < n; i++) { const y0 = -h / 2 + (i + .5) * h / 5; ctx.moveTo(-w / 2, y0); ctx.lineTo(-w / 2 + .18, y0 + .12); ctx.lineTo(-w / 2 + .1, y0 + .3); }
+      ctx.stroke();
+      if (dmg > .6) { ctx.fillStyle = 'rgba(20,10,5,.35)'; ctx.fillRect(-w / 2, -h / 2, w, h); }
+    }
+  });
+  if (u.kind === 'shackle') return local(b, () => { ctx.fillStyle = '#3d434b'; rr(-u.w / 2, -u.h / 2, u.w, u.h, .08); ctx.fill(); ctx.strokeStyle = '#8a939e'; ctx.lineWidth = .07; ctx.beginPath(); ctx.arc(0, -u.h / 2, .16, Math.PI, 0); ctx.stroke(); });
+  if (u.kind === 'bucket') return local(b, () => {
+    const [bot, l, r] = u.parts, w = bot[0], h = l[1];
+    ctx.fillStyle = '#9c6a3c'; ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(w / 2, -h / 2); ctx.lineTo(w / 2 - .05, h / 2); ctx.lineTo(-w / 2 + .05, h / 2); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#3b2716'; ctx.fillRect(-w / 2 + l[0], -h / 2, w - 2 * l[0], h - bot[1]);   // the inside
+    ctx.strokeStyle = 'rgba(60,35,15,.6)'; ctx.lineWidth = .03; for (let x = -w / 2 + .35; x < w / 2; x += .35) { ctx.beginPath(); ctx.moveTo(x, h / 2 - bot[1]); ctx.lineTo(x, h / 2); ctx.stroke(); }
+    for (const [x, ww] of [[-w / 2, l[0]], [w / 2 - r[0], r[0]]]) { ctx.fillStyle = P.wood; ctx.fillRect(x, -h / 2, ww, h); }
+    ctx.fillStyle = P.wood; ctx.fillRect(-w / 2, h / 2 - bot[1], w, bot[1]);
+    ctx.fillStyle = '#3d434b'; for (const y of [-h / 2 + .2, h / 2 - .3]) ctx.fillRect(-w / 2 - .04, y, w + .08, .12);
+    ctx.strokeStyle = '#5b636d'; ctx.lineWidth = .08; ctx.beginPath(); ctx.moveTo(-w / 2 + .1, -h / 2 + .25); ctx.quadraticCurveTo(0, -h / 2 - 1.5, w / 2 - .1, -h / 2 + .25); ctx.stroke();   // bail
+  });
+  if (u.kind === 'trapdoor') return local(b, () => { plank(u.w, u.h, '#b98250', P.woodHi, P.woodDk, u.w > 1 ? [0] : null); });
+  if (u.kind === 'catch') return local(b, () => {
+    const dmg = Math.min(1, (u.damage || 0) / (u.hp || 1));
+    plank(u.w, u.h, '#e2b07a', '#f6d2a4', '#7a4f2b');
+    ctx.strokeStyle = '#8a939e'; ctx.lineWidth = .07; circle(-u.w / 2 + .14, u.h / 2 - .05, .1); ctx.stroke();
+    if (dmg > 0) { ctx.strokeStyle = 'rgba(30,15,5,.9)'; ctx.lineWidth = .04; ctx.beginPath(); ctx.moveTo(-.2, -u.h / 2); ctx.lineTo(0, 0); ctx.lineTo(-.1, u.h / 2); ctx.stroke(); }
+  });
+  local(b, () => { ctx.fillStyle = '#888'; if (u.shape === 'box') ctx.fillRect(-u.w / 2, -u.h / 2, u.w, u.h); else if (u.shape === 'circle') { circle(0, 0, u.r); ctx.fill(); } });
+}
+
+function wheel(x, y, turn) {
+  ctx.fillStyle = P.brassDk; circle(x, y, .5); ctx.fill(); ctx.fillStyle = P.brass; circle(x, y, .4); ctx.fill();
+  ctx.strokeStyle = P.brassDk; ctx.lineWidth = .07;
+  for (let i = 0; i < 4; i++) { const a = turn + i * Math.PI / 4; ctx.beginPath(); ctx.moveTo(x - Math.cos(a) * .36, y - Math.sin(a) * .36); ctx.lineTo(x + Math.cos(a) * .36, y + Math.sin(a) * .36); ctx.stroke(); }
+  ctx.fillStyle = P.brassHi; circle(x, y, .09); ctx.fill();
+}
+function rope(pts) {
+  ctx.strokeStyle = '#c9ae7d'; ctx.lineWidth = .11; ctx.lineJoin = 'round'; ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.stroke();
+  ctx.strokeStyle = 'rgba(90,60,30,.55)'; ctx.lineWidth = .04; ctx.setLineDash([.09, .09]); ctx.stroke(); ctx.setLineDash([]);
+}
+function drawJoints() {
+  // the gate's rope: shackle → wheel → across the beam → wheel → bucket
+  for (const pj of g.pulleys) {
+    const a = pj.getAnchorA(), b = pj.getAnchorB(), ga = pj.getGroundAnchorA(), gb = pj.getGroundAnchorB(), R = .5;
+    if (!pj.getBodyA().isActive()) continue;
+    rope([{ x: a.x, y: a.y }, { x: ga.x - R * 0, y: ga.y }]);
+    rope([{ x: ga.x, y: ga.y - R }, { x: gb.x, y: gb.y - R }]);
+    rope([{ x: gb.x, y: gb.y }, { x: b.x, y: b.y }]);
+    wheel(ga.x, ga.y, -wheelTurn); wheel(gb.x, gb.y, wheelTurn);
+  }
+  // the trapdoor chain
+  for (const r of g.ropes) { if (!r.getBodyA().isActive() || !r.getBodyB().isActive()) continue; const a = r.getAnchorA(), b = r.getAnchorB(); chain(a, b); }
+  // hinges: brass bolts
+  for (let j = g.world.getJointList(); j; j = j.getNext()) {
+    if (j.getType() !== 'revolute-joint') continue;
+    const a = j.getAnchorA(); ctx.fillStyle = P.brassDk; circle(a.x, a.y, .2); ctx.fill(); ctx.fillStyle = P.brass; circle(a.x, a.y, .13); ctx.fill(); ctx.fillStyle = P.brassHi; circle(a.x - .04, a.y - .04, .04); ctx.fill();
+  }
+}
+function drawCannon() {
+  const c = H.CANNON, a = angle * Math.PI / 180;
+  ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(-a);
+  const gr = ctx.createLinearGradient(0, -.32, 0, .32); gr.addColorStop(0, P.brassHi); gr.addColorStop(.5, P.brass); gr.addColorStop(1, P.brassDk);
+  ctx.fillStyle = gr; rr(-.35, -.3, c.muzzle + .35, .6, .25); ctx.fill(); ctx.fillStyle = P.brassDk; ctx.fillRect(c.muzzle - .18, -.33, .18, .66);
+  ctx.fillStyle = '#2a1d10'; circle(c.muzzle, 0, .17); ctx.fill();
+  ctx.restore();
+  ctx.fillStyle = P.woodDk; rr(c.x - .75, c.y + .1, 1.5, .42, .12); ctx.fill();
+  for (const dx of [-.4, .45]) { ctx.fillStyle = '#4a3220'; circle(c.x + dx, c.y + .55, .3); ctx.fill(); ctx.fillStyle = P.brass; circle(c.x + dx, c.y + .55, .08); ctx.fill(); }
+}
+
+function aimPreview() {
+  const key = angle.toFixed(2) + ':' + power.toFixed(2) + ':' + g.steps;
+  if (key !== previewKey) { previewCache = g.preview(angle, power, 420); previewKey = key; }
+  return previewCache;
+}
+function drawPreview() {
+  const pv = aimPreview(); if (!pv) return;
+  ctx.fillStyle = P.aim;
+  let offTop = null;
+  for (let i = 4; i < pv.pts.length; i += 4) {
+    const q = pv.pts[i];
+    if (q.y < VT) { if (!offTop) offTop = q; continue; }
+    circle(q.x, q.y, .085); ctx.fill();
+  }
+  if (offTop) { ctx.fillStyle = 'rgba(255,232,170,.7)'; ctx.beginPath(); ctx.moveTo(offTop.x, VT + .15); ctx.lineTo(offTop.x - .22, VT + .5); ctx.lineTo(offTop.x + .22, VT + .5); ctx.closePath(); ctx.fill(); }
+  if (pv.at) { ctx.strokeStyle = P.aim; ctx.lineWidth = .06; ctx.setLineDash([.12, .1]); circle(pv.at.x, pv.at.y, H.SHOT_R + .06); ctx.stroke(); ctx.setLineDash([]); }
+}
+function drawDrag() {   // while aiming: a faint guide from the barrel toward the finger, and the angle near the cannon
+  const c = H.CANNON, r = angle * Math.PI / 180;
+  if (drag && drag.cur) {
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = .05; ctx.setLineDash([.2, .25]);
+    ctx.beginPath(); ctx.moveTo(c.x + Math.cos(r) * c.muzzle, c.y - Math.sin(r) * c.muzzle); ctx.lineTo(drag.cur.x, drag.cur.y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(255,255,255,.22)'; circle(drag.cur.x, drag.cur.y, .45); ctx.fill();
+  }
+  if (!busy && !g.won) { ctx.fillStyle = 'rgba(255,232,170,.85)'; ctx.font = '600 0.62px system-ui, sans-serif'; ctx.fillText(Math.round(angle) + '°', c.x - .55, c.y - 1.35); }
+}
+function draw() {
+  if (!g) return;
+  ctx.setTransform(dpr * k, 0, 0, dpr * k, 0, -VT * dpr * k);
+  if (!bg) {   // wall, beam, stone vault and tabletop never move: draw them once into an offscreen canvas
+    bg = document.createElement('canvas'); bg.width = canvas.width; bg.height = canvas.height;
+    const real = ctx; ctx = bg.getContext('2d'); ctx.setTransform(dpr * k, 0, 0, dpr * k, 0, -VT * dpr * k);
+    drawBackground(); ctx = real;
+  }
+  ctx.save();
+  const sx = shake ? (Math.random() - .5) * shake * 2 : 0, sy = shake ? (Math.random() - .5) * shake * 2 : 0;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bg, sx * k * dpr, sy * k * dpr); ctx.restore();
+  ctx.translate(sx, sy);
+  const order = b => { const n = b.getUserData().kind; return n === 'shot' ? 3 : n === 'gem' ? 2 : n === 'weight' ? 1 : 0; };
+  const bodies = g.parts.slice().sort((a, b) => order(a) - order(b));
+  drawJoints();
+  for (const b of bodies) drawBody(b);
+  for (const q of gemTrail) { ctx.fillStyle = 'rgba(85,240,207,' + (q.t / .35 * .35) + ')'; circle(q.x, q.y, .5 * q.t / .35 + .1); ctx.fill(); }
+  // vault roof lip drawn over the top of the gate so it reads as sliding up behind the stone
+  const live = g.parts.filter(b => b.getUserData().kind === 'shot' && b.isActive() && b.getLinearVelocity().length() > 4);
+  for (const b of live) { const p = b.getPosition(), v = b.getLinearVelocity(); ctx.strokeStyle = 'rgba(255,240,200,.35)'; ctx.lineWidth = .14; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - v.x * .05, p.y - v.y * .05); ctx.stroke(); }
+  drawCannon();
+  if (!busy && !g.won) drawPreview();
+  drawDrag();
+  for (const f of flash) { ctx.fillStyle = 'rgba(255,245,210,' + (f.t / .12 * .6) + ')'; circle(f.x, f.y, f.r); ctx.fill(); }
+  for (const c of chips) { ctx.save(); ctx.globalAlpha = Math.min(1, c.life); ctx.translate(c.x, c.y); ctx.rotate(c.a); ctx.fillStyle = '#c98f55'; ctx.fillRect(-c.w / 2, -.06, c.w, .12); ctx.restore(); }
+  for (const p of particles) { ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 2)); ctx.fillStyle = p.color; circle(p.x, p.y, p.r); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  for (const r of rings) { ctx.strokeStyle = 'rgba(85,240,207,' + (1 - r.t / 1.2) + ')'; ctx.lineWidth = .12; circle(r.x, r.y, .6 + r.t * 4); ctx.stroke(); }
+  ctx.restore();
+}
+
+// test hooks (used by the automated browser tests; not part of play)
+window.HybridPlay = { game: () => g, aim: setAim, fire, reset, state: () => ({ angle, power, busy, shots: g.shots, won: g.won, winShown, dragging: !!drag }), preview: () => aimPreview() };
+
+window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => setTimeout(fit, 250));
+if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+reset(); fit();
+requestAnimationFrame(t => { last = t; requestAnimationFrame(tick); });
+})();
