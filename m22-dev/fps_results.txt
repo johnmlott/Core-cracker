@@ -1,0 +1,3 @@
+{"level": "M22", "cpuSlowdown": 1, "fps": 59.8, "p95ms": 16.7}
+{"level": "M22", "cpuSlowdown": 4, "fps": 45.8, "p95ms": 33.4}
+{"level": "M22", "cpuSlowdown": 6, "fps": 32.1, "p95ms": 50}

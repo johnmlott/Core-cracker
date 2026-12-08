@@ -1,0 +1,44 @@
+
+== stability, preview, replay, cost
+PASS Stands still for 30 s untouched  largest drift 5.6e-17 crate2
+PASS At rest the crates hold the short arm up against the chain (seesaw resting, gem end low)  {"lever":-16}
+PASS Aim preview matches the real flight to the first contact  {"steps":1218,"worst":0}
+PASS Replays identically [43,50]
+PASS Replays identically [36,35,50]
+PASS Replays identically [50]
+PASS Physics step is cheap through the whole chain  0.022 ms per 1/60 s step (Node)
+
+== attempt 1: plausible first strategies and what they teach
+PASS Most obvious first shot (the chock): the boulder lands in the cradle, but the short arm is already held up by the crates, so nothing is thrown; the boulder rolls down the seesaw toward the gem  {"boulder":[12.42,15.51],"lever":-36.2}
+PASS …and that is a dead end: no next shot wins (reset needed)  no winning follow-up
+PASS One crate is not enough: with one crate left the seesaw does not tip  {"lever":-16}
+PASS One crate + boulder does not win (the remaining crate still holds the short arm up)
+PASS Cutting the chain: the crates' own weight swings the short arm down, the crates slide off its tip, and the seesaw settles back gem-end-down with the gem still in its cup  {"lever":-36.1,"gem":[13.84,16.56],"crates":[[26.65,19.04],[24.8,19.03]]}
+
+== attempt 2: the accessible win (break both crates, then drop the boulder)
+PASS With both crates gone the gem end sinks and the empty cradle rises under the balcony  {"lever":-36.1}
+PASS Chain reaction in physical order  ["chock broken","boulder falls into the cradle","seesaw slams to its stop","gem thrown high","gem outside"]
+PASS The slam throws the gem over the outer wall (lands left of the wall)  {"gem":[0.61,18.9]}
+
+== attempts 3–4: the mastery route (let the counterweight dump itself)
+PASS 3★ chain, then chock: the dumped seesaw is light and the boulder slam carries the gem over the keep  {"gem":[32.21,18.89],"shots":2}
+PASS The two routes are physically different: the first win throws the gem left over the wall, the mastery route throws it right over the keep
+
+== stars
+PASS 3★ chain + chock [43,50]  {"won":true,"shots":2,"stars":3}
+PASS 2★ crate + crate + chock [36,35,50]  {"won":true,"shots":3,"stars":2}
+PASS 1★ the 2★ plan with one wasted shot [10,36,35,50]  {"won":true,"shots":4,"stars":1}
+
+== aiming windows (0.5° steps)
+PASS Chain: clean dump window ≥ 3°  {"cleanDump":"41–43 44–45","anyCut":"40.5–45 71"}
+PASS Boulder release after the dump wins over ≥ 4°  48–50 51–52.5 53.5 67–68
+PASS Boulder release after breaking both crates wins over ≥ 4°  48–53.5 67–68
+PASS Crates: first ≥ 2°, second ≥ 2°  {"first":"30.5 34.5–35 36–36.5 40.5 45.5 51 69 70–72.5","second":"34.5–35.5 45.5 48–49.5 51–52 53–53.5 67.5 69 70–70.5 71.5–72.5"}
+
+== shortcut search
+PASS No one-shot win wider than a pinhole (< 0.5° total)  none (0.1° census)
+PASS Shooting the obvious things in the obvious order (boulder first) never wins; only the chain-first idea gives 3★  {"chock, crate, crate":"no win","crate, chock":"no win","chock, chain":"no win","crate, crate, chock":"3 shots","chain, chock":"2 shots","chock, chock":"no win"}
+PASS Random shooting rarely wins (< 5% of random 2-shot plans)  300 random 2-shot plans win 2× [[80.1,67.9],[81.4,48]], 300 random 3-shot plans win 9×
+PASS Brute force: lobbing balls at the gem's cup does not throw it out
+
+28 passed, 0 failed  (83 s)
