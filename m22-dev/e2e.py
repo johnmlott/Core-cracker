@@ -10,7 +10,7 @@ from PIL import Image, ImageChops
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8766/m22/'
 SIZES = [(844, 390), (667, 375), (852, 393), (932, 430), (740, 360), (390, 844)]   # landscape iPhones + one portrait
 if len(sys.argv) > 2: SIZES = SIZES[:int(sys.argv[2])]   # e.g. `e2e.py URL 1`: the full run at 844x390 only
-ROUTES = {'M22': [[43, 50], [36, 35, 50], [10, 36, 35, 50]]}
+ROUTES = {'M22': [[43, 50], [36, 35, 50], [60, 70, 85, 72, 50]]}
 FXPART = {'M22': ('lever', 31)}
 
 def aim_block_identical():
@@ -125,6 +125,16 @@ async def main():
                     res['winCard'] = card.replace('\n', ' | ')
                     await pg.click('#again'); s4 = await st(); res['retry'] = s4['shots'] == 0 and not s4['won']
                     ok = ok and res['retry']
+                    # failure feedback: release the boulder first, the page must say it's stuck and offer Retry; a recoverable state must not
+                    await pg.evaluate('HybridPlay.reset(); HybridPlay.aim(70); HybridPlay.fire()')
+                    await pg.wait_for_function('!HybridPlay.state().busy', timeout=60000); await pg.wait_for_timeout(300)
+                    early = await pg.evaluate("!document.getElementById('fail').hidden")
+                    await pg.evaluate('HybridPlay.aim(50); HybridPlay.fire()')
+                    await pg.wait_for_function('HybridPlay.state().failShown', timeout=60000)
+                    why = await pg.evaluate("document.getElementById('failWhy').innerText")
+                    await pg.click('#failRetry'); s5 = await st()
+                    res['failure'] = {'notShownWhileRecoverable': not early, 'message': why, 'retryResets': s5['shots'] == 0 and not s5['failShown']}
+                    ok = ok and not early and bool(why) and res['failure']['retryResets']
                 fps = await pg.evaluate('() => { HybridPlay.aim(' + str(ROUTES[lv][0][0]) + '); HybridPlay.fire(); return new Promise(r => { let n = 0; const t0 = performance.now(); function f(t) { n++; if (t - t0 < 2000) requestAnimationFrame(f); else r(n / ((t - t0) / 1000)); } requestAnimationFrame(f); }); }')
                 res['fps'] = round(fps, 1); res['errors'] = errs
                 await pg.screenshot(path=f'/home/claude/riglab/shots/m22_{w}x{h}.png')

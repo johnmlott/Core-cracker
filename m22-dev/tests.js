@@ -18,7 +18,7 @@ function FLOOR() { return CC.FLOOR; }
 const sweep = (pre, a0, a1, step, test) => { const hits = []; for (let a = a0; a <= a1 + 1e-9; a = Math.round((a + step) * 10) / 10) { const g = new CC.Game(L); for (const x of pre) g.shootAndSettle(x, P, 25); g.shootAndSettle(a, P, 25); if (test(g)) hits.push(a); } return hits; };
 const w = (xs, s) => +(xs.length * s).toFixed(1);
 const t0 = Date.now();
-const MASTER = [43, 50], FIRST = [36, 35, 50];
+const MASTER = [43, 50], FIRST = [36, 35, 50], FIRST2 = [70, 72, 50];
 
 head('stability, preview, replay, cost');
 { const g = new CC.Game(L); const p0 = g.parts.map(b => [b.getPosition().x, b.getPosition().y, b.getAngle()]);
@@ -57,19 +57,47 @@ head('attempts 3–4: the mastery route (let the counterweight dump itself)');
 { const g = play(MASTER); ok('3★ chain, then chock: the dumped seesaw is light and the boulder slam carries the gem over the keep', g.won && g.shots === 2 && g.byName.gem.getPosition().x > L.P.keep.x1, { gem: pos(g, 'gem'), shots: g.shots }); }
 ok('The two routes are physically different: the first win throws the gem left over the wall, the mastery route throws it right over the keep', play(FIRST).byName.gem.getPosition().x < L.P.wall.x0 && play(MASTER).byName.gem.getPosition().x > L.P.keep.x1);
 
-head('stars');
-for (const [name, seq, want] of [['3★ chain + chock', MASTER, 3], ['2★ crate + crate + chock', FIRST, 2], ['1★ the 2★ plan with one wasted shot', [10, 36, 35, 50], 1]]) {
+head('stars (three ≤ ' + L.stars.three + ', two ≤ ' + L.stars.two + ', one: any win)');
+for (const [name, seq, want] of [['3★ chain + chock', MASTER, 3], ['2★ crate + crate + chock (low shots)', FIRST, 2], ['2★ crate + crate + chock (high lobs)', FIRST2, 2],
+  ['2★ with one stray shot on the way', [60, 70, 72, 50], 2], ['1★ crate route with two stray shots', [60, 70, 85, 72, 50], 1], ['1★ hammering away: misses, crates, misses, boulder', [25, 70, 58, 35, 76, 64, 49], 1]]) {
   const g = play(seq); ok(name + ' ' + JSON.stringify(seq), g.won && stars(g.shots) === want, { won: g.won, shots: g.shots, stars: stars(g.shots) }); }
+
+head('plausible-player simulation of the crate route');
+{ // a player who aims at the crates (anywhere they can be hit), then at the chock, with 0-2 stray shots mixed in
+  const cr = [34.5, 35, 36, 36.5, 70, 70.5, 71, 71.5, 72, 72.5], ck = [48, 49, 50, 51, 52, 53, 67, 67.5], miss = [15, 25, 30, 56, 60, 64, 76, 85];
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = xs => xs[Math.floor(rnd() * xs.length)];
+  let won = 0, n = QUICK ? 40 : 150, tally = { 1: 0, 2: 0, 3: 0 };
+  for (let i = 0; i < n; i++) {
+    const g = new CC.Game(L); const misses = Math.floor(rnd() * 3); let k = 0, guard = 0;
+    while (!g.won && guard++ < 12) {
+      const crates = ['crate1', 'crate2'].filter(c => g.byName[c].isActive() && g.byName[c].getPosition().y < 17.5).length;
+      const a = k < misses && rnd() < 0.5 ? (k++, pick(miss)) : crates ? pick(cr) : pick(ck);
+      g.shootAndSettle(a, P, 25); if (L.lost(g)) break; }
+    if (g.won) { won++; tally[stars(g.shots)]++; } }
+  ok('A player who shoots at the crates until they are gone, then at the chock, wins ≥ 90% of games', won / n >= 0.9, won + '/' + n + ' won; stars ' + JSON.stringify(tally)); }
+
+head('failure detection');
+{ const g = play([50]); ok('Boulder released first: declared stuck (and nothing could still win)', !!L.lost(g), L.lost(g)); }
+{ const g = play([70, 50]); ok('One crate + boulder: declared stuck', !!L.lost(g), L.lost(g)); }
+{ const g = new CC.Game(L); g.byName.gem.setPosition(CC.V(18, FLOOR() - 0.6)); g.byName.gem.setAwake(true); for (let i = 0; i < 120; i++) g.step();
+  ok('Gem on the courtyard floor: declared stuck', !!L.lost(g), L.lost(g)); }
+for (const seq of [[], [43], [70], [70, 72], [36, 35], [60], [30], [81]]) { const g = play(seq); ok('Not declared stuck while a win is still possible ' + JSON.stringify(seq), !L.lost(g)); }
+{ // every state the census reaches that is declared stuck really is: no follow-up shot (0.5° steps) wins
+  let checked = 0, bad = [];
+  for (const pre of [[], [70], [36]]) for (let a = 2; a <= 88; a += QUICK ? 2 : 1) { const g = new CC.Game(L); for (const p of pre) g.shootAndSettle(p, P, 25); g.shootAndSettle(a, P, 25);
+    if (!L.lost(g) || g.won) continue; checked++;
+    for (let b = 2; b <= 88; b += 1) { const h = new CC.Game(L); for (const p of pre) h.shootAndSettle(p, P, 25); h.shootAndSettle(a, P, 25); h.shootAndSettle(b, P, 25); if (h.won) { bad.push([...pre, a, b]); break; } } }
+  ok('Never declares failure too early: no stuck state found by the census can still be won', bad.length === 0, checked + ' stuck states checked' + (bad.length ? ', counterexamples ' + JSON.stringify(bad) : '')); }
 
 head('aiming windows (0.5° steps)');
 { const chain = sweep([], 36, 50, 0.5, g => gone(g, 'cleat') && Math.abs(lev(g) - LOW) < 0.06 && inCup(g));
   const chainAny = sweep([], 36, 75, 0.5, g => gone(g, 'cleat'));
   const chockM = sweep([43], 40, 75, 0.5, g => g.won), chockA = sweep([36, 35], 40, 75, 0.5, g => g.won);
-  const c1 = sweep([], 30, 80, 0.5, g => gone(g, 'crate1') || gone(g, 'crate2')), c2 = sweep([36], 30, 80, 0.5, g => gone(g, 'crate2'));
+  const off = g => ['crate1', 'crate2'].filter(c => g.byName[c].isActive() && g.byName[c].getPosition().y < 17.5).length, c1 = sweep([], 30, 80, 0.5, g => off(g) === 1 && g.byName.cleat.isActive()), c2 = sweep([36], 30, 80, 0.5, g => off(g) === 0 && g.byName.cleat.isActive());
   ok('Chain: clean dump window ≥ 3°', w(chain, .5) >= 3, { cleanDump: rng(chain, .5), anyCut: rng(chainAny, .5) });
   ok('Boulder release after the dump wins over ≥ 4°', w(chockM, .5) >= 4, rng(chockM, .5));
   ok('Boulder release after breaking both crates wins over ≥ 4°', w(chockA, .5) >= 4, rng(chockA, .5));
-  ok('Crates: first ≥ 2°, second ≥ 2°', w(c1, .5) >= 2 && w(c2, .5) >= 2, { first: rng(c1, .5), second: rng(c2, .5) }); }
+  ok('Crates: first ≥ 3°, second ≥ 2°', w(c1, .5) >= 3 && w(c2, .5) >= 2, { first: rng(c1, .5), second: rng(c2, .5) }); }
 
 head('shortcut search');
 { const S = QUICK ? 0.5 : 0.1, ws = []; for (let i = 0; 2 + i * S <= 88 + 1e-9; i++) { const a = Math.round((2 + i * S) * 10) / 10, g = new CC.Game(L); g.shootAndSettle(a, P, 25); if (g.won) ws.push(a); }

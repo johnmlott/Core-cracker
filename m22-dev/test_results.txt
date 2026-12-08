@@ -6,39 +6,59 @@ PASS Aim preview matches the real flight to the first contact  {"steps":1218,"wo
 PASS Replays identically [43,50]
 PASS Replays identically [36,35,50]
 PASS Replays identically [50]
-PASS Physics step is cheap through the whole chain  0.022 ms per 1/60 s step (Node)
+PASS Physics step is cheap through the whole chain  0.014 ms per 1/60 s step (Node)
 
 == attempt 1: plausible first strategies and what they teach
-PASS Most obvious first shot (the chock): the boulder lands in the cradle, but the short arm is already held up by the crates, so nothing is thrown; the boulder rolls down the seesaw toward the gem  {"boulder":[12.42,15.51],"lever":-36.2}
+PASS Most obvious first shot (the chock): the boulder lands in the cradle, but the short arm is already held up by the crates, so nothing is thrown; the boulder rolls down the seesaw toward the gem  {"boulder":[12.43,15.54],"lever":-36.4}
 PASS …and that is a dead end: no next shot wins (reset needed)  no winning follow-up
 PASS One crate is not enough: with one crate left the seesaw does not tip  {"lever":-16}
 PASS One crate + boulder does not win (the remaining crate still holds the short arm up)
-PASS Cutting the chain: the crates' own weight swings the short arm down, the crates slide off its tip, and the seesaw settles back gem-end-down with the gem still in its cup  {"lever":-36.1,"gem":[13.84,16.56],"crates":[[26.65,19.04],[24.8,19.03]]}
+PASS Cutting the chain: the crates' own weight swings the short arm down, the crates slide off its tip, and the seesaw settles back gem-end-down with the gem still in its cup  {"lever":-37.6,"gem":[13.92,16.7],"crates":[[24.89,18.41],[26.57,19.03]]}
 
 == attempt 2: the accessible win (break both crates, then drop the boulder)
-PASS With both crates gone the gem end sinks and the empty cradle rises under the balcony  {"lever":-36.1}
+PASS With both crates gone the gem end sinks and the empty cradle rises under the balcony  {"lever":-36.2}
 PASS Chain reaction in physical order  ["chock broken","boulder falls into the cradle","seesaw slams to its stop","gem thrown high","gem outside"]
-PASS The slam throws the gem over the outer wall (lands left of the wall)  {"gem":[0.61,18.9]}
+PASS The slam throws the gem over the outer wall (lands left of the wall)  {"gem":[0.61,18.89]}
 
 == attempts 3–4: the mastery route (let the counterweight dump itself)
 PASS 3★ chain, then chock: the dumped seesaw is light and the boulder slam carries the gem over the keep  {"gem":[32.21,18.89],"shots":2}
 PASS The two routes are physically different: the first win throws the gem left over the wall, the mastery route throws it right over the keep
 
-== stars
+== stars (three ≤ 2, two ≤ 4, one: any win)
 PASS 3★ chain + chock [43,50]  {"won":true,"shots":2,"stars":3}
-PASS 2★ crate + crate + chock [36,35,50]  {"won":true,"shots":3,"stars":2}
-PASS 1★ the 2★ plan with one wasted shot [10,36,35,50]  {"won":true,"shots":4,"stars":1}
+PASS 2★ crate + crate + chock (low shots) [36,35,50]  {"won":true,"shots":3,"stars":2}
+PASS 2★ crate + crate + chock (high lobs) [70,72,50]  {"won":true,"shots":3,"stars":2}
+PASS 2★ with one stray shot on the way [60,70,72,50]  {"won":true,"shots":4,"stars":2}
+PASS 1★ crate route with two stray shots [60,70,85,72,50]  {"won":true,"shots":5,"stars":1}
+PASS 1★ hammering away: misses, crates, misses, boulder [25,70,58,35,76,64,49]  {"won":true,"shots":7,"stars":1}
+
+== plausible-player simulation of the crate route
+PASS A player who shoots at the crates until they are gone, then at the chock, wins ≥ 90% of games  137/150 won; stars {"1":30,"2":99,"3":8}
+
+== failure detection
+PASS Boulder released first: declared stuck (and nothing could still win)  The boulder has fallen and the gem is still inside.
+PASS One crate + boulder: declared stuck  The boulder has fallen and the gem is still inside.
+PASS Gem on the courtyard floor: declared stuck  The gem fell off the seesaw into the courtyard.
+PASS Not declared stuck while a win is still possible []
+PASS Not declared stuck while a win is still possible [43]
+PASS Not declared stuck while a win is still possible [70]
+PASS Not declared stuck while a win is still possible [70,72]
+PASS Not declared stuck while a win is still possible [36,35]
+PASS Not declared stuck while a win is still possible [60]
+PASS Not declared stuck while a win is still possible [30]
+PASS Not declared stuck while a win is still possible [81]
+PASS Never declares failure too early: no stuck state found by the census can still be won  22 stuck states checked
 
 == aiming windows (0.5° steps)
 PASS Chain: clean dump window ≥ 3°  {"cleanDump":"41–43 44–45","anyCut":"40.5–45 71"}
-PASS Boulder release after the dump wins over ≥ 4°  48–50 51–52.5 53.5 67–68
+PASS Boulder release after the dump wins over ≥ 4°  48–53.5 67–68
 PASS Boulder release after breaking both crates wins over ≥ 4°  48–53.5 67–68
-PASS Crates: first ≥ 2°, second ≥ 2°  {"first":"30.5 34.5–35 36–36.5 40.5 45.5 51 69 70–72.5","second":"34.5–35.5 45.5 48–49.5 51–52 53–53.5 67.5 69 70–70.5 71.5–72.5"}
+PASS Crates: first ≥ 3°, second ≥ 2°  {"first":"30.5 34.5 36–36.5 45.5 68 69 70–70.5 71.5–72.5","second":"34.5–35.5 45.5 48.5 49.5 50.5 51.5 53.5 69 70–70.5 71.5–72.5"}
 
 == shortcut search
-PASS No one-shot win wider than a pinhole (< 0.5° total)  none (0.1° census)
+PASS No one-shot win wider than a pinhole (< 0.5° total)  one-shot wins at 52.8
 PASS Shooting the obvious things in the obvious order (boulder first) never wins; only the chain-first idea gives 3★  {"chock, crate, crate":"no win","crate, chock":"no win","chock, chain":"no win","crate, crate, chock":"3 shots","chain, chock":"2 shots","chock, chock":"no win"}
-PASS Random shooting rarely wins (< 5% of random 2-shot plans)  300 random 2-shot plans win 2× [[80.1,67.9],[81.4,48]], 300 random 3-shot plans win 9×
+PASS Random shooting rarely wins (< 5% of random 2-shot plans)  300 random 2-shot plans win 6× [[52.8,55],[81,53.8],[44.4,49.3],[71.9,48.2],[79.8,67.2],[81.4,48]], 300 random 3-shot plans win 17×
 PASS Brute force: lobbing balls at the gem's cup does not throw it out
 
-28 passed, 0 failed  (83 s)
+44 passed, 0 failed  (214 s)

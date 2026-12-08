@@ -17,7 +17,7 @@ const KEY = 'm22.best';
 let g, angle = 30, k = 20, dpr = 1;
 const power = H.FIXED_POWER;                                 // fixed launch speed; the player only chooses direction
 let lastDragEnd = 0;
-let evIdx = 0, acc = 0, last = 0, still = 0, sinceFire = 0, busy = false, winShown = false, wonT = 0;
+let evIdx = 0, acc = 0, last = 0, still = 0, sinceFire = 0, busy = false, winShown = false, wonT = 0, failShown = false;
 let rings = [], chips = [], jolt = {}, hitFlash = {}, dents = {}, particles = [], shake = 0, flash = [], drag = null, prevTrail = [];
 let previewCache = null, previewKey = '', bg = null, muted = false, lastCreak = 0, gemTrail = [];
 
@@ -51,7 +51,7 @@ function fit() {
 
 /* ---------- game state ---------- */
 function reset() {
-  g = new H.Game(LV); evIdx = 0; acc = 0; still = 0; sinceFire = 99; busy = false; winShown = false; wonT = 0;
+  g = new H.Game(LV); evIdx = 0; acc = 0; still = 0; sinceFire = 99; busy = false; winShown = false; wonT = 0; failShown = false; $('fail').hidden = true;
   particles = []; flash = []; prevTrail = []; previewKey = ''; rings = []; chips = []; jolt = {}; hitFlash = {}; dents = {};
   $('win').hidden = true;
   bg = null;
@@ -142,7 +142,7 @@ function tick(now) {
     g.step(); acc -= H.DT; n++; sinceFire += H.DT;
     if (busy) {
       if (g.steps % 3 === 0) { still = settled() ? still + 3 : 0; }
-      if (still >= 24 || sinceFire > 15) { busy = false; refresh(); }
+      if (still >= 24 || sinceFire > 15) { busy = false; refresh(); checkLost(); }
     }
   }
   if (n === 5) acc = 0;
@@ -242,6 +242,13 @@ function saveBest(stars, shots) {
 }
 function starHTML(n, cls = '') { let h = ''; for (let i = 0; i < 3; i++) h += '<span class="st ' + (i < n ? 'on' : '') + ' ' + cls + '" style="--i:' + i + '">★</span>'; return h; }
 function showBest() { const b = bestAll()[LEVEL_ID]; $('best').innerHTML = b ? 'Best ' + starHTML(b.stars, 'sm') : ''; }
+function checkLost() {   // a clear, unrecoverable state: say so and offer an immediate retry
+  if (failShown || g.won || !LV.lost) return;
+  const why = LV.lost(g); if (!why) return;
+  failShown = true; $('failWhy').textContent = why; $('fail').hidden = false; sound('thud', .4); refresh();
+}
+$('failRetry').addEventListener('click', () => { $('fail').hidden = true; reset(); });
+$('failClose').addEventListener('click', () => { $('fail').hidden = true; status('Tap ↺ to try again.'); });
 function showWin() {
   winShown = true; busy = false;
   const stars = starsFor(g.shots), rec = saveBest(stars, g.shots);
@@ -611,7 +618,7 @@ function draw() {
 }
 
 // test hooks (used by the automated browser tests; not part of play)
-window.HybridPlay = { game: () => g, level: LEVEL_ID, aim: setAim, fire, reset, state: () => ({ angle, power, busy, shots: g.shots, won: g.won, winShown, dragging: !!drag }), preview: () => aimPreview(),
+window.HybridPlay = { game: () => g, level: LEVEL_ID, aim: setAim, fire, reset, state: () => ({ angle, power, busy, shots: g.shots, won: g.won, winShown, failShown, dragging: !!drag }), preview: () => aimPreview(),
   fx: () => ({ particles: particles.length, chips: chips.length, flashes: flash.length, jolts: Object.keys(jolt).length, dents: Object.fromEntries(Object.entries(dents).map(([k, v]) => [k, v.length])), sounds: soundLog.slice(), audio: ac ? ac.state : 'none' }) };
 
 window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => setTimeout(fit, 250));

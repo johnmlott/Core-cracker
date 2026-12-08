@@ -37,12 +37,12 @@ function rodDoor(g, guide, lever, tip, x, h, density, hp, lift) {
    The gem is free once it lands on the table outside the castle: beyond the outer wall, or beyond the keep. */
 const L = {
   id: 'M22', title: 'The Counterweight', goal: 'Get the gem out of the courtyard.', quietV: 0.004,
-  stars: { three: 2, two: 3 },
+  stars: { three: 2, two: 4 },
   P: { wall: { x0: 10.4, x1: 11.6, top: 15.9 },
        keep: { x0: 29.8, x1: 31.6, edge: 23.3, top: 6.5, ridgeX: 25.9, ridge: 6.1, topR: 7.1, slab: 1.0 },
-       lever: { px: 19.0, py: 13.8, left: 6.6, right: 6.2, t: 0.4, rest: 16, low: 36, high: 40, density: 0.6, cupW: 2.0, cupH: 1.4, cupIn: 0.5, damping: 0.3, brake: 200,
+       lever: { px: 19.0, py: 13.8, left: 6.6, right: 6.2, t: 0.4, rest: 16, low: 36, high: 40, density: 0.6, cupW: 2.0, cupH: 1.4, cupIn: 0.5, damping: 0.3, brake: 100,
                 cradle: { x0: 2.2, w: 1.9, h: 0.8 } },
-       ballast: { r: 2.2, w: 1.0, h: 0.85, density: 7.5 }, cleat: { w: 0.7, h: 1.8, hp: 15, dx: 0.5 },
+       ballast: { r: 2.2, w: 1.2, h: 1.0, density: 7.5 }, cleat: { w: 0.7, h: 1.8, hp: 15, dx: 0.5 },
        crate: { s: 0.9, density: 6.2, hp: 14, n: 2, friction: 0.1 },
        boulder: { r: 0.9, density: 16, x: 24.7 }, chock: { w: 0.5, h: 1.6, hp: 20 } },
   build(g) {
@@ -89,7 +89,19 @@ const L = {
     g.box('chock', ckx, ky(ckx) - Ck.h / 2 + 0.1, Ck.w, Ck.h, { kind: 'chock', density: 0.8, art: { hp: Ck.hp } });
     g.weld(g.byName.chock, g.byName.balcony, [ckx, ky(ckx)], 1e9, 'chock');
   },
-  won: g => { const p = g.byName.gem.getPosition(), P = L.P; return p.y > FLOOR - 1.2 && (p.x < P.wall.x0 - 0.2 || p.x > P.keep.x1 + 0.2); }
+  won: g => { const p = g.byName.gem.getPosition(), P = L.P; return p.y > FLOOR - 1.2 && (p.x < P.wall.x0 - 0.2 || p.x > P.keep.x1 + 0.2); },
+  // Called once everything has settled after a shot. Returns a short reason when the gem can no longer get out, else ''.
+  // Only two states qualify, both checked by m22-dev/tests.js: no shot from them can ever win.
+  lost: g => {
+    if (g.won) return '';
+    const P = L.P, gm = g.byName.gem.getPosition(), b = g.byName.boulder, bp = b.getPosition();
+    const inYard = x => x > P.wall.x1 && x < P.keep.x0;
+    if (gm.y > FLOOR - 1.3 && inYard(gm.x)) return 'The gem fell off the seesaw into the courtyard.';
+    const onBalcony = b.isActive() && bp.y < P.keep.top + 0.5 && bp.x > P.keep.edge - 0.3;
+    const inCradle = bp.x > P.lever.px + 1 && bp.y < FLOOR - 2;
+    if (!onBalcony && !inCradle) return 'The boulder has fallen and the gem is still inside.';
+    return '';
+  }
 };
 CC.levels = CC.levels || {}; CC.levels.M22 = L;
 if (typeof module !== 'undefined') module.exports = CC.levels;

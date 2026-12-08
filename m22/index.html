@@ -49,6 +49,7 @@ button{border-radius:12px;border:1px solid #6b5a49;background:#3a2f27;color:#f3e
 .card ul{text-align:left;margin:6px 0;padding-left:18px;font-size:.9rem}.card li{margin:4px 0}
 .card button{width:100%;margin-top:8px}
 #win .card{border-color:#55f0cf}
+#fail .card{border-color:#ff8a6e}#fail h2{margin:0 0 4px;color:#ff8a6e}#fail p{margin:6px 0}
 #win h2{margin:0 0 4px;color:#55f0cf}
 #win p{margin:6px 0}
 #winNote span{display:block;margin:3px 0;color:#d8cdbf;font-size:.9rem}
@@ -80,6 +81,7 @@ button{border-radius:12px;border:1px solid #6b5a49;background:#3a2f27;color:#f3e
   <li>Press <b>FIRE</b>. You can fire again once everything stops moving. ↺ starts over.</li>
   <li id="helpStars"></li>
 </ul><button id="helpClose">Got it</button></div></div>
+<div id="fail" class="overlay" hidden><div class="card"><h2>Stuck</h2><p id="failWhy"></p><p>The gem can no longer get out.</p><button id="failRetry">Retry</button><button id="failClose">Look at the table</button></div></div>
 <div id="win" class="overlay" hidden><div class="card"><h2>Gem freed!</h2><div id="winStars" aria-live="polite"></div><p id="winShots"></p><p id="winNote"></p><button id="again">Retry for ★★★</button><button id="close">Look at the table</button></div></div>
 <script src="planck.min.js"></script>
 <script src="engine.js?v=22.1"></script>

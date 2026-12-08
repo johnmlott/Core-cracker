@@ -165,3 +165,40 @@ Nothing was added to inflate shot counts.
 - **A low inner cup wall lets a tossed gem roll back in** when the arm returns.
 - **Stray cannonballs are physics too.** A ball that drops into a mechanism after breaking its target changes the outcome. Placing the cleat under the balcony sends the ball away from the cradle.
 - **Planck fills concave polygons.** Notched shapes must be split into convex bodies.
+
+
+---
+
+## Corrections after the owner's second playtest
+
+The 3★ route (cut the chain, then release the chock) is unchanged and still works the same way, with the same windows.
+
+**1. Lower-star routes made accessible.**
+- **Why the crate route was fragile:** cannonballs fired at the crates often dropped into the cradle. Two stray balls held the short arm down, so the seesaw never tipped and the boulder slam did nothing. The owner's accidental 2★ came from this.
+- **What changed in the physics:**
+  - the pivot's friction was lowered (from 200 to 100 N·m);
+  - the iron ballast was made heavier (1.2 × 1.0 instead of 1.0 × 0.85);
+  - the result: two stray cannonballs in the cradle no longer stop the tip;
+  - one crate alone is still not enough to tip the seesaw.
+- **What changed in scoring:** stars are now 3★ ≤ 2 shots, 2★ ≤ 4 shots, 1★ any win. The thresholds are adjusted, not padded:
+  - **2★, the discoverable route:** break both crates, then release the chock. That is 3 shots, with room for one stray shot.
+  - **1★, the forgiving route:** keep shooting at the crates until both are gone, then release the chock, however many shots that takes.
+- **Plausible-player test:** a simulated player aims at whichever crates remain, then at the chock, with 0–2 random stray shots mixed in. They win 137 of 150 games (91 %): 99 at 2★, 30 at 1★, and 8 at 3★, where one shot happened to clear both crates.
+
+**2. Failure feedback.**
+- **Rule:** `L.lost(g)` is checked after each shot once everything has settled. The page then shows "Stuck" with the reason and a Retry button.
+- **It fires in two states only:**
+  - the gem is on the courtyard floor;
+  - the boulder is no longer on the balcony or in the cradle, and the gem is still inside.
+- **Checks:**
+  - 22 stuck states found by the census were each tested against every follow-up shot, and none can be won;
+  - recoverable states (start, chain cut, one crate gone, both crates gone, stray shots) are never flagged;
+  - the browser test confirms the message appears after releasing the boulder first, never before that, and that Retry resets the puzzle.
+
+**Results:**
+- **Physics tests:** `node m22-dev/tests.js` passes 44 of 44.
+- **Browser tests:** `python3 m22-dev/e2e.py URL 1` passes at 844×390:
+  - all three star routes are played by touch;
+  - failure feedback works;
+  - the aim code is byte-identical.
+- **New pinhole:** one one-shot win, at 52.8° (0.1° wide).
