@@ -108,7 +108,11 @@ const L = {
       [Br.t, Br.len, 0, 0], [Bk.w, 0.16, -Br.t / 2 - Bk.w / 2, by], [0.16, Bk.h, -Br.t / 2 - Bk.w + 0.08, by - Bk.h / 2 + 0.08]]);
     g.hinge(g.byName.hill, g.byName.bridge, [hx, hyb], { enableLimit: true, lowerAngle: -95 * D2R - la, upperAngle: 0 });
   },
-  won: g => { const gm = g.byName.gem, p = gm.getPosition(), B = L.P.basin; return gm.isActive() && p.x > B.x0 && p.x < B.x1 && p.y > FLOOR - 1.4 && gm.getLinearVelocity().length() < 1; },
+  // won: the gem's centre is between the basin walls, below the rim line (or resting on whatever already lies in the
+  // basin), and it has stayed there, slow, for a third of a second (so a gem bouncing across the basin does not count)
+  won: g => { const gm = g.byName.gem, p = gm.getPosition(), B = L.P.basin;
+    const inside = gm.isActive() && p.x > B.x0 && p.x < B.x1 && p.y > FLOOR - 1.4 && gm.getLinearVelocity().length() < 1;
+    g.inBasinSteps = inside ? (g.inBasinSteps || 0) + 1 : 0; return g.inBasinSteps >= 20; },
   // after everything has settled: a short reason when the gem can no longer reach the basin, else ''
   lost: g => {
     if (g.won) return '';

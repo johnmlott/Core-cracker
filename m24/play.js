@@ -408,8 +408,16 @@ function recess(x, y, w, h) {   // the dark inside of a vault, so the gem reads 
   const gr = ctx.createLinearGradient(x, 0, x + w, 0); gr.addColorStop(0, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(60,40,30,.25)');
   ctx.fillStyle = gr; ctx.fillRect(x, y, w, h);
 }
-function drawRecess() {   // the collection basin sunk into the table
-  const B = LV.P.basin; recess(B.x0, H.FLOOR, B.x1 - B.x0, B.pit - H.FLOOR);
+function drawRecess() {   // the collection basin sunk into the table: a stone-lined, brass-rimmed bowl with a gem mark
+  const B = LV.P.basin, F = H.FLOOR, x = B.x0, w = B.x1 - B.x0, h = B.pit - F, cx = x + w / 2;
+  recess(x, F, w, h);
+  const glow = ctx.createLinearGradient(0, B.pit, 0, F); glow.addColorStop(0, 'rgba(85,240,207,.38)'); glow.addColorStop(1, 'rgba(85,240,207,.05)');
+  ctx.fillStyle = glow; ctx.fillRect(x, F, w, h);
+  ctx.fillStyle = '#827e78'; ctx.fillRect(x, F, .22, h); ctx.fillRect(x + w - .22, F, .22, h); ctx.fillRect(x, B.pit - .18, w, .18);   // stone lining
+  ctx.strokeStyle = 'rgba(85,240,207,.75)'; ctx.lineWidth = .07; const gy = F + h * .5, gs = .32;   // the gem mark on the back wall
+  ctx.beginPath(); ctx.moveTo(cx, gy - gs); ctx.lineTo(cx + gs, gy); ctx.lineTo(cx, gy + gs); ctx.lineTo(cx - gs, gy); ctx.closePath(); ctx.stroke();
+  const rim = ctx.createLinearGradient(0, F - .2, 0, F + .12); rim.addColorStop(0, P.brassHi); rim.addColorStop(1, P.brassDk);   // brass rim at both lips
+  ctx.fillStyle = rim; ctx.fillRect(x - .55, F - .14, .7, .26); ctx.fillRect(x + w - .15, F - .14, .7, .26);
 }
 function drawStatic(b) {
   const u = b.getUserData(), p = b.getPosition();

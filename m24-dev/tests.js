@@ -41,6 +41,21 @@ head('consequences that cannot be undone');
 { const g = knock(['chock']); ok('Lower the bridge before clearing the causeway and it comes down on the stones (it does not lie flat)', deg(g, 'bridge') > -80, { bridge: deg(g, 'bridge') }); }
 { const g = knock(['ledge', 'bridge']); ok('Break the bridge instead of lowering it and the gem falls into the ravine: the page says it is stuck', !!L.lost(g), L.lost(g)); }
 
+head('the collection basin and victory');
+{ const B = L.P.basin, g = new CC.Game(L);
+  ok('The basin is a pit sunk into the table between x ' + B.x0 + ' and ' + B.x1 + ' m, ' + (B.pit - CC.FLOOR).toFixed(1) + ' m deep, with a low stone lip on its far side',
+    !!g.byName.pitFloor && !!g.byName.basinL && g.byName.table.getPosition().x - (CC.W + 1 - B.x1) / 2 > B.x1 - 0.01); }
+const drop = (x, y) => { const g = new CC.Game(L), gm = g.byName.gem; gm.setTransform(CC.V(x, y), 0); gm.setLinearVelocity(CC.V(0, 0)); gm.setAwake(true); for (let i = 0; i < 600 && !g.won; i++) g.step(); return g; };
+{ const B = L.P.basin; ok('A gem dropped into the basin wins', drop((B.x0 + B.x1) / 2, 18.0).won);
+  ok('A gem stopped on the causeway behind the orchard stones does not win', !drop(16.4, 16.0).won);
+  ok('A gem resting on the table outside the basin lip does not win', !drop(B.x0 - 1.5, 18.5).won); }
+{ const B = L.P.basin, g = new CC.Game(L), gm = g.byName.gem; gm.setTransform(CC.V((B.x0 + B.x1) / 2, 18.0), 0); gm.setAwake(true);
+  let first = null; for (let i = 0; i < 300 && first === null; i++) { g.step(); if (g.won) first = i; }
+  ok('Victory needs the gem to stay in the basin for a moment (a gem bouncing across does not count)', first !== null && g.inBasinSteps >= 20, 'won after ' + first + ' steps'); }
+for (const seq of [[16.5, 52.5, 31.75, 31.75], [68.5, 66.25, 16.5]]) { const g = new CC.Game(L); let at = null;
+  for (const a of seq) { g.fire(a, P); for (let i = 0; i < 1500 && !g.won; i++) g.step(); if (g.won) { at = g.byName.gem.getPosition(); break; } let still = 0; for (let i = 0; i < 1500 && still < 18; i++) { g.step(); if (g.won) { at = g.byName.gem.getPosition(); break; } still = g.quiet() ? still + 1 : 0; } if (at) break; }
+  ok('Route ' + JSON.stringify(seq) + ' wins only once the gem has rolled down the causeway into the basin', !!at && at.x > L.P.basin.x0 && at.x < L.P.basin.x1 && at.y > CC.FLOOR - 1.4, at ? [+at.x.toFixed(1), +at.y.toFixed(1)] : 'no win'); }
+
 head('routes found by the strategy explorer, replayed in the real game (stars: 3 = 3 shots, 2 = 4–5, 1 = up to 10)');
 const stars = n => n <= L.stars.three ? 3 : n <= L.stars.two ? 2 : 1;
 for (const [name, seq, want] of [

@@ -1,0 +1,17 @@
+{"depth":1,"children":14,"kept":14,"winsHere":0,"sims":30,"sec":"1"}
+{"depth":2,"children":162,"kept":80,"winsHere":0,"sims":453,"sec":"6"}
+{"depth":3,"children":684,"kept":80,"winsHere":0,"sims":2888,"sec":"39"}
+{"depth":4,"children":593,"kept":80,"winsHere":0,"sims":5680,"sec":"79"}
+{"depth":5,"children":511,"kept":80,"winsHere":6,"sims":8539,"sec":"130"}
+{"depth":6,"children":540,"kept":80,"winsHere":6,"sims":11326,"sec":"216"}
+
+wins found 12; confirmed by a full replay from the start: 6; shots simulated: 11326
+confirmed wins by shot count {"5":3,"6":3}
+
+approaches (grouped by the mechanisms actually used; fewest shots first):
+- cannonballs tip the crane + drawbridge lowered by the great stone + curb broken
+    fewest shots 5 (2 confirmed sequences at that count, 5 overall)
+    most reliable: [59.75, 59.5, 53, 25.75, 16.5] = big > big > chock > big > curb; wins with random ±0.5–1° aim error 0%
+- gate broken + drawbridge lowered by the great stone + curb broken
+    fewest shots 5 (1 confirmed sequences at that count, 1 overall)
+    most reliable: [16.5, 13, 66.25, 31.75, 31.75] = curb > causeway > chock > gate > gate; wins with random ±0.5–1° aim error 38%

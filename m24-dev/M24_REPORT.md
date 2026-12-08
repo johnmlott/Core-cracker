@@ -42,3 +42,20 @@ The explorer confirmed 212 wins by full replay: 12 in 3 shots, 62 in 4, 68 in 5,
 - The best 3-shot routes rely on cannonballs ending up in the bridge basket. Their windows are narrower (about 1–3°) than the forgiving 4-shot routes, which use 4–12° targets. That is why ★★★ sits at 3 and ★★ covers the forgiving routes. To make ★★★ forgiving-only, lean the bridge further back so a single ball can't tip it; that removes the 3-shot routes and makes 4 the minimum.
 - The beam missed some valid 4-shot routes (the gate-breaking route above was confirmed by hand), so approach counts are a lower bound.
 - Engine change: one dev-only option (`new Game(level, {noSettle:true})`) used by the explorer's restore. Gameplay is unchanged.
+
+## Follow-up (Dec 8): basin and the bridge trial
+- **The basin:**
+  - It is a pit sunk into the table at x 5.6–10.4 m, 0.9 m deep, with a low stone lip on the cannon side. The causeway runs down into it from the right.
+  - It is now drawn as a stone-lined bowl with brass rims at both lips, a soft gem-coloured glow and a gem mark on its back wall. This is a visual change only.
+  - Victory needs the gem's centre between the basin walls, below the rim line or resting on whatever already lies in the basin. The gem must also be moving slowly and stay there for 20 steps (a third of a second), so a gem bouncing across the basin no longer counts.
+  - New tests: a gem dropped into the basin wins; a gem stopped behind the orchard stones or on the table outside the lip does not; the winning routes win only once the gem has rolled down the causeway into the basin.
+- **The bridge trial, not adopted:**
+  - Leaning the bridge back 17–19° did not remove the 3-shot routes, and at 20° the great stone can no longer lower it.
+  - A stiff hinge (friction brake, 80–130 N·m) did remove every 3-shot route. But it also stopped cannonballs in the basket from ever lowering the bridge. Using the great stone on the crane then became a dead end.
+  - With the brake at 100, the explorer found no win in 4 or fewer shots (its beam missed the 4-shot route below). Every win it confirmed was 5–6 shots, and all of them used the great stone on the bridge (`bridge_trial_results.txt`). Only one 4-shot route remained, confirmed by hand: curb, chock, gate ×2.
+  - That fails the condition of keeping several forgiving 4-shot strategies, so the bridge is unchanged. The puzzle is identical to the preserved copy at `m24-v1/`.
+- **Re-run on the published build:**
+  - The physics tests pass, 37/37.
+  - The explorer confirmed 211 wins by full replay: 12 in 3 shots, 62 in 4, 68 in 5 and 69 in 6. The strategy groups are the same as before.
+  - The browser check passes on four phone sizes.
+- **Option without changing the puzzle:** set ★★★ to 4 shots. The precise 3-shot routes would then earn no more than the 4-shot strategies.

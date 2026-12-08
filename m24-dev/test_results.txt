@@ -17,6 +17,15 @@ PASS Use it for the bridge and the crane stays shut (breaking the ledge afterwar
 PASS Lower the bridge before clearing the causeway and it comes down on the stones (it does not lie flat)  {"bridge":-60}
 PASS Break the bridge instead of lowering it and the gem falls into the ravine: the page says it is stuck  The gem fell into the ravine.
 
+== the collection basin and victory
+PASS The basin is a pit sunk into the table between x 5.6 and 10.4 m, 0.9 m deep, with a low stone lip on its far side
+PASS A gem dropped into the basin wins
+PASS A gem stopped on the causeway behind the orchard stones does not win
+PASS A gem resting on the table outside the basin lip does not win
+PASS Victory needs the gem to stay in the basin for a moment (a gem bouncing across does not count)  won after 54 steps
+PASS Route [16.5,52.5,31.75,31.75] wins only once the gem has rolled down the causeway into the basin  [8,18.7]
+PASS Route [68.5,66.25,16.5] wins only once the gem has rolled down the causeway into the basin  [9.8,18.7]
+
 == routes found by the strategy explorer, replayed in the real game (stars: 3 = 3 shots, 2 = 4–5, 1 = up to 10)
 PASS Expert: a ball into the bridge basket, the ledge, the curb [32,49,16.5]  {"won":true,"shots":3,"stars":3,"approach":"great stone tips the crane + drawbridge lowered by cannonballs in its basket + curb broken"}
 PASS Great stone to the bridge, break the gate [16.5,52.5,31.75,31.75]  {"won":true,"shots":4,"stars":2,"approach":"gate broken + drawbridge lowered by the great stone + curb broken"}
@@ -43,4 +52,4 @@ PASS Not declared stuck while still winnable [52.5]
 PASS Not declared stuck while still winnable [49]
 PASS Not declared stuck while still winnable [16.5,52.5]
 
-30 passed, 0 failed  (71 s)
+37 passed, 0 failed  (83 s)
