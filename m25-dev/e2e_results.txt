@@ -1,0 +1,14 @@
+{"menu": ["mill-gate/", "broken-crossing/", "../m24/", "kings-balance/"]}
+{"level": "mill-gate", "size": "844x390", "counter": "Shots left: 8", "canvas": [684, 378], "fits": true, "winStars": 3, "outOfShots": true, "retry": true, "errors": [], "pass": true}
+{"level": "mill-gate", "size": "667x375", "counter": "Shots left: 8", "canvas": [515, 285], "fits": true, "errors": [], "pass": true}
+{"level": "mill-gate", "size": "932x430", "counter": "Shots left: 8", "canvas": [756, 418], "fits": true, "errors": [], "pass": true}
+{"level": "mill-gate", "size": "390x844", "counter": "Shots left: 8", "canvas": [378, 209], "fits": true, "errors": [], "pass": true}
+{"level": "broken-crossing", "size": "844x390", "counter": "Shots left: 10", "canvas": [684, 378], "fits": true, "winStars": 3, "outOfShots": true, "retry": true, "errors": [], "pass": true}
+{"level": "broken-crossing", "size": "667x375", "counter": "Shots left: 10", "canvas": [515, 285], "fits": true, "errors": [], "pass": true}
+{"level": "broken-crossing", "size": "932x430", "counter": "Shots left: 10", "canvas": [756, 418], "fits": true, "errors": [], "pass": true}
+{"level": "broken-crossing", "size": "390x844", "counter": "Shots left: 10", "canvas": [378, 209], "fits": true, "errors": [], "pass": true}
+{"level": "kings-balance", "size": "844x390", "counter": "Shots left: 12", "canvas": [684, 378], "fits": true, "winStars": 3, "outOfShots": true, "retry": true, "errors": [], "pass": true}
+{"level": "kings-balance", "size": "667x375", "counter": "Shots left: 12", "canvas": [515, 285], "fits": true, "errors": [], "pass": true}
+{"level": "kings-balance", "size": "932x430", "counter": "Shots left: 12", "canvas": [756, 418], "fits": true, "errors": [], "pass": true}
+{"level": "kings-balance", "size": "390x844", "counter": "Shots left: 12", "canvas": [378, 209], "fits": true, "errors": [], "pass": true}
+ALL PASS

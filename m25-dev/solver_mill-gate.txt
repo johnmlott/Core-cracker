@@ -1,0 +1,29 @@
+{"depth":1,"children":10,"kept":10,"winsSoFar":0,"sims":20,"sec":1}
+{"depth":2,"children":88,"kept":60,"winsSoFar":0,"sims":232,"sec":3}
+{"depth":3,"children":357,"kept":60,"winsSoFar":6,"sims":1620,"sec":20}
+{"depth":4,"children":319,"kept":60,"winsSoFar":15,"sims":3225,"sec":42}
+{"depth":5,"children":274,"kept":60,"winsSoFar":41,"sims":4882,"sec":72}
+{"depth":6,"children":243,"kept":60,"winsSoFar":72,"sims":6562,"sec":121}
+
+The Mill Gate: wins found 72; confirmed by full replay 35; shots simulated 6562
+confirmed wins by shot count {"3":3,"4":7,"5":9,"6":16}
+irreversible failures met (first example): {}
+approaches (mechanisms actually used), fewest shots first:
+- big→basin + boardDown + chock broken + gate broken
+    fewest 3 shots (1 sequences at that count, 3 overall); most reliable [52.75, 31.5, 31.5] = chock > gate > gate; random ±0.5–1° aim error: 75% win
+- big→basin + boardDown + chock broken
+    fewest 3 shots (1 sequences at that count, 4 overall); most reliable [27.75, 52.75, 43.5] = hill > chock > crane; random ±0.5–1° aim error: 38% win
+- big→bucket + boardDown + craneTipped + gateOpen + ledge broken
+    fewest 3 shots (1 sequences at that count, 1 overall); most reliable [31.5, 37.25, 49] = gate > cranePost > ledge; random ±0.5–1° aim error: 67% win
+- big→basin + boardDown + chock broken + ledge broken
+    fewest 4 shots (1 sequences at that count, 1 overall); most reliable [52.75, 58.25, 58.25, 44] = chock > ledge > ledge > crane; random ±0.5–1° aim error: 33% win
+- big→basin + boardDown + chock broken + craneTipped + gateOpen + ledge broken + 1 ball(s) in bucket
+    fewest 4 shots (1 sequences at that count, 1 overall); most reliable [52.75, 58.25, 58.25, 66.75] = chock > ledge > ledge > crane; random ±0.5–1° aim error: 58% win
+- big→bucket + board broken + craneTipped + gateOpen + ledge broken
+    fewest 4 shots (2 sequences at that count, 2 overall); most reliable [49, 20.75, 20.75, 12.75] = ledge > board > board > causeway; random ±0.5–1° aim error: 100% win
+- big→bucket + board broken + chock broken + craneTipped + gateOpen + ledge broken
+    fewest 5 shots (8 sequences at that count, 14 overall); most reliable [49, 20.75, 20.75, 52, 12.75] = ledge > board > board > chock > causeway; random ±0.5–1° aim error: 100% win
+- big→other + board broken + chock broken + craneTipped + gateOpen + ledge broken + 1 ball(s) in bucket
+    fewest 6 shots (1 sequences at that count, 1 overall); most reliable [68.5, 37.25, 59.75, 79, 11, 20.25] = ledge > cranePost > big > gem > causeway > gem; random ±0.5–1° aim error: 75% win
+- big→bucket + board broken + chock broken + craneTipped + gateOpen + ledge broken + 2 ball(s) in bucket
+    fewest 6 shots (8 sequences at that count, 8 overall); most reliable [59.75, 59.5, 53, 20.75, 20.75, 20.75] = big > big > chock > board > board > board; random ±0.5–1° aim error: 54% win

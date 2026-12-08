@@ -1,0 +1,13 @@
+{"depth":1,"children":8,"kept":8,"winsSoFar":0,"sims":12,"sec":0}
+{"depth":2,"children":57,"kept":57,"winsSoFar":0,"sims":108,"sec":1}
+{"depth":3,"children":275,"kept":60,"winsSoFar":0,"sims":783,"sec":5}
+{"depth":4,"children":224,"kept":60,"winsSoFar":24,"sims":1463,"sec":11}
+{"depth":5,"children":181,"kept":60,"winsSoFar":53,"sims":2143,"sec":17}
+{"depth":6,"children":161,"kept":60,"winsSoFar":58,"sims":2837,"sec":25}
+
+The Broken Crossing: wins found 58; confirmed by full replay 57; shots simulated 2837
+confirmed wins by shot count {"4":24,"5":29,"6":4}
+irreversible failures met (first example): {"The gem fell into the ravine.":[38,38,75.25]}
+approaches (mechanisms actually used), fewest shots first:
+- bridge broken + gate broken + spanDown
+    fewest 4 shots (24 sequences at that count, 57 overall); most reliable [25.75, 31.75, 35.5, 35.5] = span > bridge > gate > gate; random ±0.5–1° aim error: 100% win

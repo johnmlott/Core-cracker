@@ -1,0 +1,20 @@
+{"depth":1,"children":16,"kept":16,"winsSoFar":0,"sims":31,"sec":1}
+{"depth":2,"children":218,"kept":50,"winsSoFar":0,"sims":543,"sec":8}
+{"depth":3,"children":502,"kept":50,"winsSoFar":0,"sims":2122,"sec":43}
+{"depth":4,"children":403,"kept":50,"winsSoFar":1,"sims":4010,"sec":77}
+{"depth":5,"children":324,"kept":50,"winsSoFar":8,"sims":5984,"sec":122}
+{"depth":6,"children":274,"kept":50,"winsSoFar":36,"sims":7799,"sec":168}
+{"depth":7,"children":316,"kept":50,"winsSoFar":66,"sims":9571,"sec":222}
+
+The King's Balance: wins found 66; confirmed by full replay 64; shots simulated 9571
+confirmed wins by shot count {"4":1,"5":7,"6":28,"7":28}
+irreversible failures met (first example): {"The gem fell into the ravine.":[69,48.75,23.25],"The gem bounced out of the basin.":[16,52,48.75]}
+approaches (mechanisms actually used), fewest shots first:
+- bridgeDown + chock broken + chockA broken + craneTipped + curb broken + gateOpen + ledge broken + stone1→basin + stone2→basin + stoneA→bucket + stoneB→basket + 2 ball(s) in bucket
+    fewest 4 shots (1 sequences at that count, 48 overall); most reliable [65.5, 69, 68.75, 16] = stoneB > chock > ledge > curb; random ±0.5–1° aim error: 4% win
+- bridgeDown + chock broken + chockA broken + craneTipped + curb broken + gateOpen + ledge broken + stone1→basin + stone2→basin + stoneA→bucket + stoneB→basket + 3 ball(s) in bucket
+    fewest 6 shots (4 sequences at that count, 12 overall); most reliable [65.5, 69, 68.75, 69, 77.75, 16] = stoneB > chock > ledge > crane > bridge > curb; random ±0.5–1° aim error: 4% win
+- bridgeDown + chock broken + chockA broken + curb broken + ledge broken + stone1→basin + stone2→basin + stoneA→bucket + stoneB→basket + 2 ball(s) in bucket
+    fewest 6 shots (1 sequences at that count, 2 overall); most reliable [65.5, 69, 68.75, 69.5, 69.5, 16] = stoneB > chock > ledge > crane > crane > curb; random ±0.5–1° aim error: 0% win
+- bridgeDown + chock broken + chockA broken + craneTipped + curb broken + gateOpen + ledge broken + stone1→basin + stone2→basin + stoneA→bucket + stoneB→basket + 4 ball(s) in bucket
+    fewest 7 shots (2 sequences at that count, 2 overall); most reliable [65.5, 69, 68.75, 83.5, 69, 69, 16] = stoneB > chock > ledge > causeway > crane > crane > curb; random ±0.5–1° aim error: 0% win

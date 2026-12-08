@@ -1,0 +1,68 @@
+
+==================== The Mill Gate (mill-gate) ====================
+PASS Stands still for 20 s untouched  largest drift 0.0e+0 m ()
+PASS Aim preview matches the real flight  {"steps":752,"worst":0}
+PASS Replays identically
+PASS Basin: a gem dropped into it wins
+PASS Basin: a gem on the table outside its lip does not win
+PASS Score thresholds: ★★★ ≤3, ★★ ≤5, ★ ≤8
+PASS Route: Millstone into the sluice board, then the gate [52.75,31.5,31.5]  {"shots":3,"stars":3,"approach":"big→basin + boardDown + chock broken + gate broken"}
+PASS Route: Millstone into the crane, then break the sluice board [49,21,21,21]  {"shots":4,"stars":2,"approach":"big→bucket + board broken + craneTipped + gateOpen + ledge broken"}
+PASS Best route survives ±0.5° on every shot in most combinations  27/27
+PASS Best route wins under random ±0.5–1° aim error on every shot at least 60% of the time  75%
+PASS Consequence: Use the millstone on the crane and the sluice board must be broken by hand (3 hits)  big→bucket + craneTipped + gateOpen + ledge broken
+PASS board can be hit across at least 8° from the start  11.25°
+PASS gate can be hit across at least 3° from the start  4.75°
+PASS ledge can be hit across at least 3° from the start  4.5°
+PASS chock can be hit across at least 2° from the start  3.25°
+PASS No one-shot win (0.25° census)  none
+PASS No forgiving two-shot win (2° grid of both shots; any 2-shot win must fail under ±1° aim error in at least 7 of 9 cases)  precision-only flukes: [68,54] (±1°: 1/9)
+PASS Not declared stuck while still winnable []
+PASS Not declared stuck while still winnable [52.75]
+(66 s)
+
+==================== The Broken Crossing (broken-crossing) ====================
+PASS Stands still for 20 s untouched  largest drift 0.0e+0 m ()
+PASS Aim preview matches the real flight  {"steps":819,"worst":0}
+PASS Replays identically
+PASS Basin: a gem dropped into it wins
+PASS Basin: a gem on the table outside its lip does not win
+PASS Score thresholds: ★★★ ≤4, ★★ ≤6, ★ ≤10
+PASS Route: Push the old span over, break the rotten bridge, open the door [20,32,38,38]  {"shots":4,"stars":3,"approach":"bridge broken + gate broken + spanDown"}
+PASS Route: Cut the rope post, open the door [46,46,46,46,38,38]  {"shots":6,"stars":2,"approach":"bridgeDown + gate broken + post broken"}
+PASS Best route survives ±0.5° on every shot in most combinations  81/81
+PASS Best route wins under random ±0.5–1° aim error on every shot at least 60% of the time  100%
+PASS Consequence: Open the door, then break the bridge: the gem falls into the ravine  The gem fell into the ravine.
+PASS Consequence: Push the span over first: it leans on the drawbridge, so cutting the rope no longer lowers it  post broken
+PASS span can be hit across at least 8° from the start  18°
+PASS gate can be hit across at least 4° from the start  6.5°
+PASS post can be hit across at least 8° from the start  20.75°
+PASS bridge can be hit across at least 5° after [20]  6.25°
+PASS No one-shot win (0.25° census)  none
+PASS No forgiving two-shot win (2° grid of both shots; any 2-shot win must fail under ±1° aim error in at least 7 of 9 cases)  none
+PASS Not declared stuck while still winnable []
+PASS Not declared stuck while still winnable [20]
+(11 s)
+
+==================== The King's Balance (kings-balance) ====================
+PASS Stands still for 20 s untouched  largest drift 0.0e+0 m ()
+PASS Aim preview matches the real flight  {"steps":684,"worst":0}
+PASS Replays identically
+PASS Basin: a gem dropped into it wins
+PASS Basin: a gem on the table outside its lip does not win
+PASS Score thresholds: ★★★ ≤6, ★★ ≤8, ★ ≤12
+PASS Route: Chock first (stone to the bridge basket), curb, then break the gate [52,16,32,32,32,32]  {"shots":6,"stars":3,"approach":"bridgeDown + chock broken + curb broken + gate broken + stone1→basin + stone2→basin + stoneB→causeway + 1 ball(s) in basket"}
+PASS Route: Ledge first (one stone to the bucket, one rolls on to the bridge), curb, gate [49,16,32,32,32,32]  {"shots":6,"stars":3,"approach":"bridgeDown + curb broken + gate broken + ledge broken + stone1→basin + stone2→basin + stoneA→bucket + stoneB→basket"}
+PASS Best route wins under random ±0.5–1° aim error on every shot at least 60% of the time  71%
+PASS Consequence: Clear the curb before the bridge comes down: three stones fill the basin and the gem bounces out  The gem bounced out of the basin.
+PASS Consequence: One stone alone cannot tip the crane  bridgeDown + chock broken + ledge broken + stoneA→bucket + stoneB→causeway + 1 ball(s) in basket
+PASS curb can be hit across at least 8° from the start  11.5°
+PASS bridge can be hit across at least 8° from the start  12.25°
+PASS ledge can be hit across at least 3° from the start  4.25°
+PASS chock can be hit across at least 2° from the start  2.5°
+PASS No one-shot win (0.25° census)  none
+PASS Not declared stuck while still winnable []
+PASS Not declared stuck while still winnable [52]
+(10 s)
+
+57 passed, 0 failed
