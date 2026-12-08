@@ -1,0 +1,9 @@
+{"level": "A", "cpuSlowdown": 1, "fps": 60, "p95ms": 16.8}
+{"level": "A", "cpuSlowdown": 4, "fps": 39.2, "p95ms": 33.4}
+{"level": "A", "cpuSlowdown": 6, "fps": 25.4, "p95ms": 66.7}
+{"level": "B", "cpuSlowdown": 1, "fps": 59.8, "p95ms": 16.8}
+{"level": "B", "cpuSlowdown": 4, "fps": 42.1, "p95ms": 33.4}
+{"level": "B", "cpuSlowdown": 6, "fps": 29.3, "p95ms": 50.1}
+{"level": "C", "cpuSlowdown": 1, "fps": 60, "p95ms": 16.7}
+{"level": "C", "cpuSlowdown": 4, "fps": 39.3, "p95ms": 50}
+{"level": "C", "cpuSlowdown": 6, "fps": 27.3, "p95ms": 50.1}

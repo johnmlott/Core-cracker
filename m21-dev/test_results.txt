@@ -1,0 +1,69 @@
+
+== A · The Drop Bridge
+PASS Stands still for 30 s untouched (after the build settle)  largest drift 1.1e-16 (lever)
+PASS Aim preview matches the real flight to the first contact  {"steps":989,"worst":0}
+PASS Replays identically [66,54]
+PASS Physics step is cheap through the whole chain reaction  0.019 ms per 1/60 s step (Node)
+
+== B · The Palisade
+PASS Stands still for 30 s untouched (after the build settle)  largest drift 0.0e+0 ()
+PASS Aim preview matches the real flight to the first contact  {"steps":1504,"worst":0}
+PASS Replays identically [43,38.5]
+PASS Physics step is cheap through the whole chain reaction  0.007 ms per 1/60 s step (Node)
+
+== C · The Gauntlet
+PASS Stands still for 30 s untouched (after the build settle)  largest drift 0.0e+0 ()
+PASS Aim preview matches the real flight to the first contact  {"steps":1190,"worst":0}
+PASS Replays identically [46,62]
+PASS Physics step is cheap through the whole chain reaction  0.025 ms per 1/60 s step (Node)
+
+== A · strategy
+PASS Every clean hit breaks the bridge (HP 35) and the stake (HP 20) in one blow  {"bridge":[38,38.8,39.8],"stake":[31.3,29.6,27.7]}
+PASS Mechanism: the boulder drops into the cup, the lever turns and the rod lifts the door  {"lever":40.4,"doorLift":1.85}
+PASS Wrong order: releasing the boulder with the bridge intact sends it over the bridge and off the far end (lever untouched)  {"boulder":[28.12,18.6]}
+PASS One cannonball in the cup is not enough to open the door
+PASS Releasing the boulder first is a dead end: it ends on the table under the cup and jams the lever (reset needed)  {"boulder":[28.12,18.6],"oneShotFollowUps":0,"afterBridge":0}
+PASS 3★ bridge, then stake: boulder → cup → door [66,54]  {"won":true,"shots":2,"stars":3}
+PASS 2★ bridge, then two cannonballs into the cup [66,71,68]  {"won":true,"shots":3,"stars":2}
+PASS 1★ the 2★ plan with one wasted shot [10,66,71,68]  {"won":true,"shots":4,"stars":1}
+PASS Aiming windows are generous (bridge ≥ 4°, stake after the bridge ≥ 5° and every stake break wins)  {"bridge":"64–68.5","stake":"51.5–57.5","winningStake":"51.5–57.5"}
+
+== B · strategy
+PASS Cutting the cleat: the palisade falls back across the trench (a new arrangement)  {"palisade":-86}
+PASS Hitting the palisade: it swings onto the tower and becomes a ramp down to the trench (the unfavourable arrangement)  {"palisade":38.8}
+PASS Two different collapse patterns from two different first shots
+PASS After the ramp forms, the usual gate shot rolls the gem down the ramp into the trench  {"gem":[7.29,18.54]}
+PASS The best second shot depends on the new arrangement: gate window 3.5° after the cleat, 0.5° after the ramp  {"afterCleat":"37–40","afterRamp":"40"}
+PASS 3★ cleat, then the gate: the gem drops off the back of the tower [43,38.5]  {"won":true,"shots":2,"stars":3}
+PASS 2★ cleat, gate into the basin, then the hatch [43,36.5,15]  {"won":true,"shots":3,"stars":2}
+PASS 2★ recovery after the ramp: cut the cleat (it was blocking the way off the back), then the gate [30,43,38.5]  {"won":true,"shots":3,"stars":2}
+PASS 1★ cleat, then the ramp, then hatch route [43,36.5,30,15]  {"won":true,"shots":4,"stars":1}
+PASS A hit on the palisade (HP 120) cracks it but does not break it  {"damage":44.2}
+PASS Aiming windows: cleat ≥ 3°, hatch ≥ 4°  {"cleat":"42.5–45.5 64.5–67.5 69","hatch":"11.5 12.5–17"}
+
+== C · strategy
+PASS Cutting the cleat: the palisade falls back and lies flush in the groove (a smooth deck up the slope)  {"palisade":76.4,"slope":76.7}
+PASS Most obvious shot (the chock): the boulder knocks the palisade forward into a bridge over the pit and parks on it  {"palisade":-95.9,"boulder":[15.71,11.29]}
+PASS Pushing the palisade away also turns it into a bridge (the trap for "clear the way first")  {"palisade":-96.3}
+PASS Three different collapse patterns (back into the groove / forward with the boulder / forward alone)
+PASS Chain in physical order: boulder rolls over the fallen palisade → off the lip → cup → lever → door → gem  ["boulder off the lip","boulder in the cup","lever turning","door raised","gem out"]
+PASS Three cannonballs in the cup are not enough; the boulder (4.5× a ball) is  {"lever":-12.7}
+PASS After the obvious shot no single shot wins; the bridge carrying the boulder must be broken (two hits)  {"damagingBridgeShots":"74–78.5 80"}
+PASS 3★ cleat, then chock: palisade lies back, boulder rolls over it, flies into the cup [46,62]  {"won":true,"shots":2,"stars":3}
+PASS 2★ chock first, then break the bridge under the parked boulder (two hits) [62,75,75]  {"won":true,"shots":3,"stars":2}
+PASS 1★ push the palisade first, then chock, then break the bridge [73,62,75,75]  {"won":true,"shots":4,"stars":1}
+PASS 1★ brute force: four cannonballs lobbed into the cup [79,79,79,79]  {"won":true,"shots":4,"stars":1}
+PASS Damage is consistent: each clean hit breaks the cleat (HP 15) and the chock (HP 20) in one blow  ["cleat 35","chock 35"]
+PASS Damage is remembered between shots (one hit cracks the bridge)  {"damage":41.5,"hp":70}
+PASS Aiming windows: cleat ≥ 4°; once the cleat is cut, ≥ 8° of chock shots win  {"cleat":"44–48 79.5–80","chockAfterCleat":"44–50.5 60–65","chockFirst":"60–65"}
+PASS An experienced player shooting the most obvious object (the chock holding the boulder) does not solve it
+
+== shortcut census (every first shot at 0.1°) and random two/three-shot plans
+PASS A: one-shot wins are absent or isolated pinholes (total < 0.5°, none wider than 0.3°)  none
+PASS B: one-shot wins are absent or isolated pinholes (total < 0.5°, none wider than 0.3°)  one-shot wins at 40.6 41.7 42.4 (0.3° of 86°)
+PASS C: one-shot wins are absent or isolated pinholes (total < 0.5°, none wider than 0.3°)  one-shot wins at 48.4 (0.1° of 86°)
+PASS A: random shooting rarely wins (< 5% of random two-shot plans)  250 random 2-shot plans win 3×, 250 random 3-shot plans win 6×
+PASS B: random shooting rarely wins (< 5% of random two-shot plans)  250 random 2-shot plans win 5×, 250 random 3-shot plans win 8×
+PASS C: random shooting rarely wins (< 5% of random two-shot plans)  250 random 2-shot plans win 2×, 250 random 3-shot plans win 4×
+
+53 passed, 0 failed  (163 s)
