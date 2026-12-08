@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M23 tuning (dev only)</title>
+<style>
+body{margin:0;font:13px system-ui,sans-serif;background:#1d1916;color:#eee;display:flex;height:100vh}
+#side{width:300px;padding:10px;overflow:auto;border-right:1px solid #444;flex:none}
+#side h1{font-size:15px;margin:0 0 6px}
+.row{display:grid;grid-template-columns:120px 1fr 48px;gap:6px;align-items:center;margin:3px 0}
+.row input[type=number]{width:46px;background:#333;color:#eee;border:1px solid #555}
+button{margin:6px 4px 0 0;padding:6px 10px;background:#c5502f;color:#fff;border:0;border-radius:6px;font-weight:600}
+button.alt{background:#555}
+pre{white-space:pre-wrap;font-size:11px;background:#111;padding:6px;border-radius:6px}
+iframe{flex:1;border:0}
+</style></head><body>
+<div id="side">
+<h1>M23 tuning panel (developer only)</h1>
+<div id="rows"></div>
+<button id="apply">Apply &amp; reload</button><button class="alt" id="reset">Defaults</button><button class="alt" id="run">Run checks</button>
+<pre id="out">Values are saved in this browser only and applied to the play view on the right.</pre>
+</div>
+<iframe id="view" src="play-tune.html"></iframe>
+<script src="../m23/planck.min.js"></script>
+<script src="../m23/engine.js?v=23.1"></script>
+<script src="../m23/level.js?v=23.1"></script>
+<script>
+const L = CC.levels.M23, DEF = JSON.parse(JSON.stringify(L.P));
+// [key, min, max, step]  masses (densities), friction, break thresholds (hp), damping
+const KNOBS = [
+  ['stone.density', 2, 16, .5], ['stone.friction', 0, 1, .05], ['stone.r', .6, 1.1, .05],
+  ['crane.counter', 0, 5, .1], ['crane.density', .2, 2, .1], ['crane.damping', 0, 5, .1], ['crane.tilt', 5, 15, 1],
+  ['gate.density', .5, 5, .1], ['gate.lift', 1.5, 3.5, .1], ['gate.hp', 40, 200, 5],
+  ['propA.hp', 5, 60, 1], ['pinC.hp', 5, 60, 1], ['supportB.hp', 20, 150, 5],
+];
+const saved = JSON.parse(localStorage.getItem('m23.tune') || '{}');
+const get = k => { const [a, b] = k.split('.'); return DEF[a][b]; };
+const rows = document.getElementById('rows');
+for (const [k, mn, mx, st] of KNOBS) {
+  const v = saved[k] ?? get(k), r = document.createElement('div'); r.className = 'row';
+  r.innerHTML = `<span>${k}</span><input type=range min=${mn} max=${mx} step=${st} value=${v} data-k="${k}"><input type=number step=${st} value=${v}>`;
+  const [rg, nm] = r.querySelectorAll('input'); rg.oninput = () => nm.value = rg.value; nm.oninput = () => rg.value = nm.value;
+  rows.appendChild(r);
+}
+function values() { const o = {}; for (const rg of rows.querySelectorAll('input[type=range]')) { const k = rg.dataset.k, v = +rg.value; if (v !== get(k)) o[k] = v; } return o; }
+function applyTo(P, o) { for (const k in o) { const [a, b] = k.split('.'); P[a][b] = o[k]; } }
+document.getElementById('apply').onclick = () => { localStorage.setItem('m23.tune', JSON.stringify(values())); document.getElementById('view').contentWindow.location.reload(); };
+document.getElementById('reset').onclick = () => { localStorage.removeItem('m23.tune'); location.reload(); };
+document.getElementById('run').onclick = () => {
+  const out = document.getElementById('out'); out.textContent = 'running…';
+  setTimeout(() => {
+    L.P = JSON.parse(JSON.stringify(DEF)); applyTo(L.P, values());
+    const routes = { 'mastery A': [55, 47], 'mastery B': [60, 71], 'reversed': [47, 55], 'brute': [28, 28, 28], 'B first': [69, 69, 55], 'lob x2': [73, 73] };
+    let s = '';
+    for (const n in routes) { const g = new CC.Game(L); let k = 0; for (const a of routes[n]) { g.shootAndSettle(a, CC.FIXED_POWER, 25); k++; if (g.won) break; }
+      s += `${n.padEnd(10)} ${JSON.stringify(routes[n])}: ${g.won ? 'WIN in ' + k : 'no win'}\n`; }
+    let one = 0; for (let a = 0; a <= 89; a++) { const g = new CC.Game(L); g.shootAndSettle(a, CC.FIXED_POWER, 25); if (g.won) one++; }
+    s += `one-shot wins (0-89°): ${one}`; out.textContent = s; L.P = JSON.parse(JSON.stringify(DEF));
+  }, 30);
+};
+</script>
+</body></html>

@@ -1,0 +1,46 @@
+
+== stability, preview, replay, cost
+PASS Stands still for 30 s untouched  largest drift 0.0e+0 
+PASS Aim preview matches the real flight to the first contact  {"steps":1254,"worst":0}
+PASS Replays identically [55,47]
+PASS Replays identically [28,28,28]
+PASS Replays identically [47,55]
+PASS Physics step is cheap through the whole chain  0.018 ms per 1/60 s step (Node)
+
+== the mechanism, step by step (real physics only)
+PASS Shot 1 at Prop A: the stone rolls off the shelf, down Support B, and stops against Pin C  {"stone":[23.53,7.58]}
+PASS Shot 2 at Pin C: the stone drops into the bucket, the crane tips, the chain lifts the gate, the gem rolls into the basin  {"crane":10.2,"gateLift":2.27,"gem":[7.51,18.89]}
+PASS The gem stays in the basin  [7.51,18.89]
+PASS Reversed order (pin first, then prop): the stone runs down B with nothing to stop it, overshoots the bucket and ends on the floor  {"stone":[10.59,18.64],"crane":-7.5}
+PASS Support B can be broken early (two hits)
+PASS Support B gone, then Prop A: the stone falls straight to the floor (the crane route is lost)  {"stone":[28.71,18.64]}
+PASS With the stone resting on Support B, B is no longer an easy break  no single follow-up breaks it
+
+== routes and stars (stars: 3 = 2 shots, 2 = 3–4, 1 = more)
+PASS Mastery [55,47]  {"won":true,"shots":2,"stars":3}
+PASS Mastery, other pin approach [60,71]  {"won":true,"shots":2,"stars":3}
+PASS Brute force: break the pavilion gate [28,28,28]  {"won":true,"shots":3,"stars":2}
+PASS Prop first, then brute [55,28,28,28]  {"won":true,"shots":4,"stars":2}
+PASS Reversed order, then recover by brute force [47,55,28,28,28]  {"won":true,"shots":5,"stars":1}
+PASS Support B broken first, then recover [69,69,55,28,28,28]  {"won":true,"shots":6,"stars":1}
+PASS Alternative discovery: lobbing three cannonballs into the crane bucket also tips it (3 shots, not a 3★ shortcut)  {"shots":3}
+
+== forgiving aim (fixed power, 0.5° census)
+PASS Prop A clean-release window ≥ 8°  50.5–63.5
+PASS Pin C (after shot 1) winning window ≥ 6° total  43.5–50 70–72.5
+PASS Gate hit window ≥ 6°  25–32.5
+PASS A player aiming anywhere at Prop A then anywhere at Pin C wins in 2 shots ≥ 90%  142/150
+
+== shortcut census (no immunity flags, no shot-order code)
+PASS No one-shot win  none (0.25° census)
+PASS Every 2-shot win starts by releasing the stone onto Pin C (2° grid)  none
+
+== failure feedback
+PASS Not declared stuck while the gate can still be broken []
+PASS Not declared stuck while the gate can still be broken [55]
+PASS Not declared stuck while the gate can still be broken [47,55]
+PASS Not declared stuck while the gate can still be broken [69,69,55]
+PASS Not declared stuck while the gate can still be broken [73,73]
+PASS Not declared stuck while the gate can still be broken [28]
+
+32 passed, 0 failed  (67 s)
