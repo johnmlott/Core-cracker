@@ -1,0 +1,20 @@
+{"depth":1,"children":15,"kept":15,"winsHere":0,"sims":30,"sec":"1"}
+{"depth":2,"children":188,"kept":80,"winsHere":0,"sims":476,"sec":"7"}
+{"depth":3,"children":715,"kept":80,"winsHere":13,"sims":2853,"sec":"43"}
+{"depth":4,"children":480,"kept":80,"winsHere":87,"sims":5786,"sec":"102"}
+{"depth":5,"children":467,"kept":80,"winsHere":79,"sims":8763,"sec":"160"}
+{"depth":6,"children":442,"kept":80,"winsHere":87,"sims":11787,"sec":"238"}
+
+wins found 266; confirmed by a full replay from the start: 212; shots simulated: 11787
+confirmed wins by shot count {"3":12,"4":62,"5":68,"6":70}
+
+approaches (grouped by the mechanisms actually used; fewest shots first):
+- great stone tips the crane + drawbridge lowered by cannonballs in its basket + curb broken
+    fewest shots 3 (12 confirmed sequences at that count, 196 overall)
+    most reliable: [68.5, 66.25, 16.5] = ledge > chock > curb; wins with random ±0.5–1° aim error 63%
+- cannonballs tip the crane + drawbridge lowered by the great stone + curb broken
+    fewest shots 4 (2 confirmed sequences at that count, 13 overall)
+    most reliable: [74.25, 68.5, 59.75, 16.5] = bridge > ledge > big > curb; wins with random ±0.5–1° aim error 33%
+- great stone tips the crane + bridge broken + curb broken
+    fewest shots 4 (1 confirmed sequences at that count, 3 overall)
+    most reliable: [31.75, 49, 77.25, 16.5] = bridge > ledge > bridge > curb; wins with random ±0.5–1° aim error 33%

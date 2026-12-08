@@ -1,0 +1,46 @@
+
+== stability, preview, replay
+PASS Stands still for 30 s untouched  largest drift 0.0e+0 m ()
+PASS Aim preview matches the real flight to the first contact  {"steps":1208,"worst":0}
+PASS Replays identically [32,49,16.5]
+PASS Replays identically [16.5,52.5,31.75,31.75]
+
+== each mechanism on its own (real physics, no scripts)
+PASS Ledge gone: the great stone drops into the crane bucket, the crane tips, the rod sinks the gate, the gem rolls down to the bridge  {"big":"bucket","crane":-13,"gem":[22,15]}
+PASS Chock gone: the great stone rolls off the open end into the bridge basket and its weight lowers the drawbridge flat  {"bridge":-94}
+PASS Curb gone: both orchard stones roll down the causeway into the basin
+PASS The upright bridge holds back the gem (and anything else rolling down the orchard)  [22,15]
+
+== consequences that cannot be undone
+PASS Use the great stone for the crane and it is gone for the bridge (removing the chock afterwards does nothing)
+PASS Use it for the bridge and the crane stays shut (breaking the ledge afterwards drops nothing)
+PASS Lower the bridge before clearing the causeway and it comes down on the stones (it does not lie flat)  {"bridge":-60}
+PASS Break the bridge instead of lowering it and the gem falls into the ravine: the page says it is stuck  The gem fell into the ravine.
+
+== routes found by the strategy explorer, replayed in the real game (stars: 3 = 3 shots, 2 = 4–5, 1 = up to 10)
+PASS Expert: a ball into the bridge basket, the ledge, the curb [32,49,16.5]  {"won":true,"shots":3,"stars":3,"approach":"great stone tips the crane + drawbridge lowered by cannonballs in its basket + curb broken"}
+PASS Great stone to the bridge, break the gate [16.5,52.5,31.75,31.75]  {"won":true,"shots":4,"stars":2,"approach":"gate broken + drawbridge lowered by the great stone + curb broken"}
+PASS Great stone to the crane, two balls into the bridge basket [49,28,28,16.5]  {"won":true,"shots":4,"stars":2,"approach":"great stone tips the crane + drawbridge lowered by cannonballs in its basket + curb broken"}
+
+== aiming windows (fixed power, 0.25° census from the start)
+PASS curb can be hit across at least 6°  11.5°
+PASS bridge can be hit across at least 6°  12°
+PASS big can be hit across at least 6°  10.75°
+PASS ledge can be hit across at least 2°  4.5°
+PASS chock can be hit across at least 2°  3.25°
+PASS A four-shot route survives ±0.5° on every shot in most combinations  43/81
+PASS The three-shot route survives ±0.5° on every shot  27/27
+
+== shortcut census
+PASS No one-shot win  none (0.25° census)
+PASS No two-shot win (2° grid of both shots)  none
+
+== shot limit and failure feedback
+PASS The level allows 10 shots
+PASS Not declared stuck while still winnable []
+PASS Not declared stuck while still winnable [16.5]
+PASS Not declared stuck while still winnable [52.5]
+PASS Not declared stuck while still winnable [49]
+PASS Not declared stuck while still winnable [16.5,52.5]
+
+30 passed, 0 failed  (71 s)
