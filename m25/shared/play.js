@@ -12,7 +12,7 @@ const params = new URLSearchParams(location.search);
 const LEVEL_ID = document.body.dataset.level;
 const LV = H.levels[LEVEL_ID];
 const VT = H.VIEW_TOP, VB = H.FLOOR + 1.1, VW = H.W, VH = VB - VT;   // visible board in metres (landscape)
-const KEY = 'm25.best';
+const KEY = 'm25v2.best';
 
 let g, angle = 30, k = 20, dpr = 1;
 const power = H.FIXED_POWER;                                 // fixed launch speed; the player only chooses direction
@@ -481,6 +481,12 @@ function drawBody(b) {
     for (const [cc, cw] of u.scoops) strap(cc - cw / 2 - .05, -t / 2 - .03, cw + .1, .12);
     strap(-.25, -t / 2 - .02, .5, t + .04);
   });
+  if (u.kind === 'pail') return local(b, () => {   // the mill bucket: timber staves bound with iron
+    const [floor, wl, wr] = u.parts, top = wl[3] - wl[1] / 2;
+    ctx.fillStyle = '#2a1d12'; ctx.fillRect(wl[2], top, wr[2] - wl[2], floor[3] - top);
+    planks(u.parts);
+    for (const y of [top + .12, floor[3] - .2]) strap(wl[2] - wl[0] / 2 - .03, y, wr[2] - wl[2] + wl[0] + .06, .1);
+  });
   if (u.kind === 'crate') return local(b, () => {   // a timber crate packed with stone
     plank(u.w, u.h, '#a8733f', P.woodHi, P.woodDk);
     ctx.fillStyle = 'rgba(70,64,58,.9)'; ctx.fillRect(-u.w / 2 + .12, -u.h / 2 + .12, u.w - .24, u.h - .24);
@@ -556,6 +562,15 @@ function drawJoints() {
     ctx.strokeStyle = P.ironDk; ctx.lineWidth = .2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(c.x, c.y); ctx.stroke();
     ctx.strokeStyle = P.ironHi; ctx.lineWidth = .06; ctx.stroke(); ctx.lineCap = 'butt';
     for (const q of [a, c]) { ctx.fillStyle = P.iron; circle(q.x, q.y, .16); ctx.fill(); ctx.fillStyle = P.ironHi; circle(q.x, q.y, .06); ctx.fill(); }
+  }
+  for (const p of g.pulleys || []) {   // a chain over two iron wheels (Milestone 25 Mill Gate)
+    if (!p.getBodyA().isActive() || !p.getBodyB().isActive()) continue;
+    const ga = p.getGroundAnchorA(), gb = p.getGroundAnchorB(), wr = .32;
+    chain({ x: ga.x, y: ga.y - wr }, { x: gb.x, y: gb.y - wr }); chain(ga, p.getAnchorA()); chain(gb, p.getAnchorB());
+    for (const w of [ga, gb]) {
+      ctx.fillStyle = P.ironDk; circle(w.x, w.y, wr + .06); ctx.fill(); ctx.strokeStyle = P.ironHi; ctx.lineWidth = .05; circle(w.x, w.y, wr - .08); ctx.stroke();
+      ctx.fillStyle = P.iron; circle(w.x, w.y, .1); ctx.fill();
+    }
   }
 }
 function drawHinges() {   // hinge pins: brass bolts, drawn over the timber

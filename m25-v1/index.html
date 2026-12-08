@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Core Cracker · Difficulty Ladder</title>
+<style>
+body{margin:0;min-height:100vh;background:#1d1916;color:#f3e9dc;font:16px/1.45 system-ui,-apple-system,sans-serif;display:flex;justify-content:center}
+main{max-width:560px;padding:24px 18px}
+.eyebrow{font-size:.75rem;letter-spacing:.14em;color:#c9a46a}
+h1{margin:.2em 0 .6em;font-size:1.6rem}
+a.lvl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;margin:10px 0;border-radius:14px;background:#2b2421;color:inherit;text-decoration:none;border:1px solid #3a302b}
+a.lvl:active{background:#3a302b}
+.name{font-weight:700;font-size:1.1rem}.goal{color:#cdbfae;font-size:.9rem}
+.tag{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.n{background:#2f5d3a}.m{background:#6a5a22}.h{background:#7a3d22}.s{background:#5a2440}
+#best{font-size:.85rem;color:#ffd98a}
+p.note{color:#a99a88;font-size:.85rem}
+</style></head><body><main>
+<div class="eyebrow">CORE CRACKER</div>
+<h1>The Difficulty Ladder <span style="font-size:.9rem;color:#a99a88">(first build, kept for comparison)</span></h1>
+<a class="lvl" href="mill-gate/"><div><div class="name">The Mill Gate</div><div class="goal">A millstone, a crane and a sluice board.</div><div class="best" data-id="M25-mill"></div></div><span class="tag n">Normal</span></a>
+<a class="lvl" href="broken-crossing/"><div><div class="name">The Broken Crossing</div><div class="goal">Two old bridges over one ravine.</div><div class="best" data-id="M25-crossing"></div></div><span class="tag m">Moderate</span></a>
+<a class="lvl" href="../m24/"><div><div class="name">The Stone Orchard</div><div class="goal">Stones, a crane and a drawbridge.</div><div class="best" data-key="m24.best" data-id="M24"></div></div><span class="tag h">Hard</span></a>
+<a class="lvl" href="kings-balance/"><div><div class="name">The King's Balance</div><div class="goal">Two machines share the same stones.</div><div class="best" data-id="M25-kings"></div></div><span class="tag s">Super Hard</span></a>
+<p class="note">Get the gem into the basin. Fewer shots earn more stars; each level shows how many shots you have left.</p>
+<script>
+for (const el of document.querySelectorAll('.best')) {
+  try { const b = JSON.parse(localStorage.getItem(el.dataset.key || 'm25v1.best') || '{}')[el.dataset.id];
+    if (b) el.textContent = 'Best: ' + '★'.repeat(b.stars) + '☆'.repeat(3 - b.stars) + ' in ' + b.shots; el.id = 'best'; } catch (e) {}
+}
+</script>
+</main></body></html>

@@ -1,46 +1,83 @@
-/* Core Cracker, Milestone 25 (Normal): The Mill Gate.
-   Right: the gem waits on a stone terrace behind a wooden gate that can sink into a slot. A crane stands behind the
-   gem: its counterweight holds the long arm up, an iron rod hangs from the long arm to the gate, and a bucket hangs
-   near the long arm's end. Above the bucket a timber ledge carries the millstone, kept from rolling off the ledge's
-   open end by a chock.
-   Left: the slope runs down to the collection basin, sunk into the table. Halfway down stands the sluice board, a heavy
-   timber board hinged at its foot, leaning back up the slope. It blocks the gem; it can only fall downhill.
+/* Core Cracker, Milestone 25 (Normal): The Mill Gate (variety correction, v2).
+   One movable weight and one decision: where should it go?
+   Middle: an iron weight sits on a short timber shelf. The shelf is hinged at its right end to a stone crest and held
+   level at its left end by a timber prop.
+     - Knock the prop out and the shelf swings down: the weight drops straight into the mill bucket hanging beneath
+       it. The bucket's chain runs up over two wheels to the sluice gate, so when the bucket sinks the gate rises.
+     - Strike the weight itself and it is driven off the shelf the other way, over the crest and down the long right
+       slope, to land on the far end of the tipping floor the gem is sitting on.
+   Right: the gem sits under a stone hood on the near end of that tipping floor, behind the sluice gate. Through the
+   gate, the mill floor leads left. Off the tipping floor's far end, the gem drops to the lower race. Both ways run down
+   to the collection basin, sunk into the table.
    Everything is real Planck.js physics; the gem is won when it comes to rest inside the basin. */
 (function (root) {
 'use strict';
 const CC = root.CC || require('../shared/engine.js');
 const K = CC.kit || require('../shared/kit.js');
-const { FLOOR, V } = CC, { D2R, st, line } = K;
+const { FLOOR, pl, V } = CC, { D2R, st } = K;
 const L = {
   id: 'M25-mill', title: 'The Mill Gate', goal: 'Get the gem into the basin.', quietV: 0.004,
   maxShots: 8,
-  stars: { three: 3, two: 5 },
-  P: { basin: { x0: 5.6, x1: 10.4, pit: 20.4, lip: 18.2, wall: 0.4 },
-       slope: { y0: 18.3, xm: 21.0, ym: 16.0 },
-       hill: { x1: 26.8, drop: 0.25 },
-       terrace: { x0: 27.25, x1: 34.5, yL: 14.0, yR: 13.0 },
-       slot: { depth: 3.4 },
-       gate: { t: 0.3, up: 1.3, below: 1.5, sink: 1.33, density: 1.5, hp: 70 },
-       crane: { x: 31.0, py: 10.3, left: 6.8, right: 2.8, t: 0.35, density: 0.6, counter: 12, damping: 6, bucket: [3.9, 6.0], bucketH: 1.2, tilt: 12, rodAt: 4.0 },
-       ledge: { x0: 23.5, x1: 30.65, top: 6.0, drop: 0.1, t: 0.8, hp: 30, group: -3 },
-       big: { r: 1.0, density: 7.0, x: 26.1 },
-       chock: { w: 0.45, h: 0.9, hp: 15 },
-       board: { x: 16.0, w: 0.4, h: 2.8, lean: 24, density: 9, hp: 105 } },
+  stars: { three: 2, two: 4 },
+  P: { basin: { x0: 11.0, x1: 15.8, pit: 20.4, lip: 18.2, wall: 0.4 },
+       race: { y0: 18.3, x1: 35.6, y1: 15.6 },                           // the lower race, from the basin rim up to the far wall
+       floor: { x0: 25.2, y0: 13.4, x1: 29.05, y1: 12.12, t: 0.5 },      // the mill floor, out through the gate
+       pocket: { y: 12.0, hood: 30.9 },
+       tray: { x0: 29.07, x1: 33.5, pivot: 30.6, t: 0.3, density: 1.0, tilt: 1.5, drop: 40, counter: 15.0, damping: 12 },
+       wallHi: { x: 34.0, y0: 6.8, y1: 11.0 }, wallLo: { x: 35.85, y0: 10.5 },
+       gate: { w: 0.4, h: 1.9, density: 8, rise: 1.9 },
+       shelf: { x0: 18.3, x1: 21.1, y: 8.0, t: 0.3, density: 1.0, wx: 20.1, tilt: 1.5 },
+       crest: { x1: 22.1 },
+       slope: { x1: 31.4, y1: 9.3, t: 0.6 },
+       weight: { r: 0.7, density: 6 },
+       prop: { x: 18.5, w: 0.45, foot: 10.2, hp: 30 },
+       bucket: { x: 20.0, y: 11.6, w: 1.6, h: 1.1, density: 0.5 },
+       wheels: { y: 1.6 } },
   build(g) {
-    const P = this.P, Bs = P.basin, Sl = P.slope, Tr = P.terrace;
+    const P = this.P, Bs = P.basin, R = P.race, Fl = P.floor, Pk = P.pocket, Sh = P.shelf;
     K.base(g, Bs);
-    K.slope(g, 'causeway', Bs.x1, Sl.y0, Sl.xm, Sl.ym);
-    K.slope(g, 'hill', Sl.xm, Sl.ym, P.hill.x1, Tr.yL + P.hill.drop);
-    g.poly('terrace', 0, 0, [[Tr.x0, FLOOR], [Tr.x0, Tr.yL], [Tr.x1, Tr.yR], [Tr.x1, FLOOR]], st({ group: -3 }));
-    g.box('slotFloor', (P.hill.x1 + Tr.x0) / 2, Tr.yL + P.slot.depth + 0.5, Tr.x0 - P.hill.x1, 1, st());
-    const gx = K.crane(g, Object.assign({ postFoot: Tr.yR }, P.crane), P.gate, g.byName.terrace, P.ledge.top, Tr.yL);
-    const ty = line(Tr.x0, Tr.yL, Tr.x1, Tr.yR);
-    g.ball('gem', gx + P.gate.t / 2 + 0.63, ty(gx + 0.8) - 0.62, 0.6, { mat: 'gem', kind: 'gem' });
-    K.ledge(g, P.ledge, P.big, P.chock);
-    // the sluice board: hinged at its foot on the slope, leaning back uphill; it can fall only downhill (left)
-    const Bd = P.board, cy = line(Bs.x1, Sl.y0, Sl.xm, Sl.ym), fy = cy(Bd.x) - 0.05, la = Bd.lean * D2R;
-    const board = g.box('board', Bd.x + Math.sin(la) * Bd.h / 2, fy - Math.cos(la) * Bd.h / 2, Bd.w, Bd.h, { kind: 'bridge', density: Bd.density, angle: la, art: { hp: Bd.hp } });
-    g.hinge(g.byName.causeway, board, [Bd.x, fy], { enableLimit: true, lowerAngle: -100 * D2R - la, upperAngle: 0 });
+    K.slope(g, 'race', Bs.x1, R.y0, R.x1, R.y1);
+    g.poly('millFloor', 0, 0, [[Fl.x0, Fl.y0 + Fl.t], [Fl.x0, Fl.y0], [Fl.x1, Fl.y1], [Fl.x1, Fl.y1 + Fl.t]], st());
+    // the pocket: the gem sits under a stone hood on the near end of the tipping floor, a timber tray balanced on a
+    // pivot. An iron counter-block under the near end keeps it resting level; enough weight on the open far end tips
+    // it, and whatever is on it runs off the far end and drops to the lower race. A wall above the far end catches
+    // whatever comes down the slope.
+    const Tr = P.tray, tlen = Tr.x1 - Tr.x0, tcx = (Tr.x0 + Tr.x1) / 2, ta = -Tr.tilt * D2R;
+    const tray = g.addShapes('tray', { x: tcx, y: Pk.y + Tr.t / 2, angle: ta, density: Tr.density, kind: 'drawbridge', angularDamping: Tr.damping }, [[tlen, Tr.t, 0, 0]]);
+    g.box('counter', Tr.x0 + 0.45, Pk.y + Tr.t + 0.4, 0.62, 0.42, { mat: 'iron', kind: 'ballast', density: Tr.counter / 0.26 });
+    g.weld(g.byName.counter, tray, [Tr.x0 + 0.45, Pk.y + Tr.t + 0.4], 1e9, 'counter');
+    g.hinge(g.byName.millFloor, tray, [Tr.pivot, Pk.y + Tr.t / 2], { enableLimit: true, lowerAngle: 0, upperAngle: Tr.drop * D2R });
+    g.box('hood', (Tr.x0 + Pk.hood) / 2 + 0.1, Pk.y - 1.62 - 0.25, Pk.hood - Tr.x0 + 0.2, 0.5, st());
+    const Wh = P.wallHi, Wl = P.wallLo;
+    g.box('wallHi', Wh.x + 0.25, (Wh.y0 + Wh.y1) / 2, 0.5, Wh.y1 - Wh.y0, st());
+    g.box('wallLo', Wl.x + 0.25, (Wl.y0 + R.y1 + 0.3) / 2, 0.5, R.y1 + 0.3 - Wl.y0, st());
+    // the sluice gate: slides up in its frame; a chain runs from its top over two wheels to the mill bucket
+    const Gt = P.gate, gx = Fl.x1 - Gt.w / 2 - 0.02, gy = Pk.y - Gt.h / 2;
+    const gate = g.box('gate', gx, gy, Gt.w, Gt.h, { kind: 'gate', density: Gt.density, group: -4 });   // it rises into a slot in the slope
+    g.world.createJoint(pl.PrismaticJoint({ enableLimit: true, lowerTranslation: -Gt.rise, upperTranslation: 0 }, g.byName.millFloor, gate, V(gx, gy), V(0, 1)));
+    const Bk = P.bucket;
+    const bucket = g.addShapes('bucket', { x: Bk.x, y: Bk.y, density: Bk.density, kind: 'pail' },
+      [[Bk.w, 0.18, 0, Bk.h / 2 - 0.09], [0.15, Bk.h, -Bk.w / 2 + 0.075, 0], [0.15, Bk.h, Bk.w / 2 - 0.075, 0]]);
+    bucket.setFixedRotation(true);   // it rides in a guide
+    const top = V(Bk.x, Bk.y - Bk.h / 2), gtop = V(gx, gy - Gt.h / 2);
+    g.pulleys.push(g.world.createJoint(pl.PulleyJoint({ collideConnected: false }, bucket, gate, V(Bk.x, P.wheels.y), V(gx, P.wheels.y), top, gtop, 1)));
+    // the crest and the long slope down to the pocket
+    const Cr = P.crest, Sl = P.slope;
+    g.box('crest', (Sh.x1 + Cr.x1) / 2, Sh.y + Sl.t / 2, Cr.x1 - Sh.x1, Sl.t, st());
+    g.poly('slope', 0, 0, [[Cr.x1, Sh.y + Sl.t], [Cr.x1, Sh.y], [Sl.x1, Sl.y1], [Sl.x1, Sl.y1 + Sl.t]], st({ group: -4 }));
+    // the shelf: timber, hinged to the crest at its right end, propped level at its left end; the weight sits on it
+    const scx = (Sh.x0 + Sh.x1) / 2, wx = Sh.wx - scx, lip = [0.1, 0.16];   // the shelf leans gently left: a cleat keeps the weight on it
+    const sa = -Sh.tilt * D2R, slen = Sh.x1 - Sh.x0, shelf = g.addShapes('shelf', { x: Sh.x1 - slen / 2 * Math.cos(sa), y: Sh.y + Sh.t / 2 - slen / 2 * Math.sin(sa), angle: sa, density: Sh.density, kind: 'drawbridge' },
+      [[slen, Sh.t, 0, 0], [lip[0], lip[1], wx - 0.73, -Sh.t / 2 - lip[1] / 2]]);
+    g.hinge(g.byName.crest, shelf, [Sh.x1, Sh.y + Sh.t / 2], { enableLimit: true, lowerAngle: -75 * D2R, upperAngle: 0 });
+    const Pp = P.prop;
+    g.box('propFoot', Pp.x, Pp.foot + 0.3, 0.6, 0.6, st());
+    const ptop = shelf.getWorldPoint(V(Pp.x - shelf.getPosition().x, Sh.t / 2)).y + 0.005;
+    g.box('prop', Pp.x, (ptop + Pp.foot) / 2, Pp.w, Pp.foot - ptop, { static: true, kind: 'post', mat: 'wood', art: { hp: Pp.hp } });
+    const W = P.weight;
+    g.ball('weight', Sh.wx, Sh.y - W.r + 0.02, W.r, { mat: 'iron', kind: 'weight', density: W.density });
+    // the gem, against the gate
+    g.ball('gem', gx + Gt.w / 2 + 0.62, Pk.y - 0.64, 0.6, { mat: 'gem', kind: 'gem' });
   },
   lost: g => {
     if (g.won) return '';
@@ -51,18 +88,17 @@ const L = {
   },
   // developer-only: named places, used by the strategy explorer and tests (never by the player page)
   dev: {
-    zone(x, y, g) {
-      const Cr = L.P.crane, lp = g.byName.crane.getLocalPoint(V(x, y)), B = L.P.basin;
-      if (lp.x < -Cr.bucket[0] && lp.x > -Cr.bucket[1] && lp.y < 0 && lp.y > -Cr.bucketH - 1.5) return 'bucket';
+    zone(x, y, g) { const P = L.P, B = P.basin, bk = g.byName.bucket.getPosition();
+      if (Math.abs(x - bk.x) < P.bucket.w / 2 && y < bk.y + P.bucket.h / 2 && y > bk.y - P.bucket.h / 2 - 0.4) return 'bucket';
       if (x > B.x0 && x < B.x1 && y > FLOOR - 1.6) return 'basin';
-      if (x > B.x1 && x < L.P.board.x) return 'below board';
-      if (x >= L.P.board.x && x < L.P.terrace.x0) return 'slope';
-      if (x >= L.P.terrace.x0 && y > 10.6) return 'terrace';
-      return 'other';
-    },
-    movers: ['big'], parts: ['gate', 'board', 'ledge', 'chock'], angles: ['board', 'crane'], useful: ['bucket'], fine: ['crane'],
-    facts(g, f) { if (g.byName.board.isActive() && g.byName.board.getAngle() / D2R < -45) f.boardDown = 1;
-      if (g.byName.crane.getAngle() < 0) f.craneTipped = 1; if (g.byName.gate.isActive() && g.byName.gate.getPosition().y > 15.0) f.gateOpen = 1; },
+      if (x > P.tray.x0 && x < P.tray.x1 + 0.4 && y < P.pocket.y + 0.6 && y > P.pocket.y - 2.6) return 'tray';
+      if (x > B.x1 && x < P.race.x1 && y > 13.0) return 'race';
+      if (y < P.shelf.y + 0.2 && x > P.shelf.x0 && x < P.crest.x1) return 'shelf';
+      if (y < 11 && x >= P.crest.x1 && x < P.slope.x1) return 'slope';
+      return 'other'; },
+    movers: ['weight'], parts: ['prop'], angles: ['tray', 'shelf'], useful: ['bucket', 'tray'], fine: [],
+    facts(g, f) { if (g.byName.tray.getAngle() / D2R > 20) f.trayTipped = 1;
+      if (g.byName.gate.getPosition().y < L.P.pocket.y - L.P.gate.h / 2 - 1.2) f.gateUp = 1; },
   }
 };
 L.won = K.won(L.P.basin);

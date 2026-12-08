@@ -16,14 +16,15 @@ p.note{color:#a99a88;font-size:.85rem}
 </style></head><body><main>
 <div class="eyebrow">CORE CRACKER</div>
 <h1>The Difficulty Ladder</h1>
-<a class="lvl" href="mill-gate/"><div><div class="name">The Mill Gate</div><div class="goal">A millstone, a crane and a sluice board.</div><div class="best" data-id="M25-mill"></div></div><span class="tag n">Normal</span></a>
-<a class="lvl" href="broken-crossing/"><div><div class="name">The Broken Crossing</div><div class="goal">Two old bridges over one ravine.</div><div class="best" data-id="M25-crossing"></div></div><span class="tag m">Moderate</span></a>
+<a class="lvl" href="mill-gate/"><div><div class="name">The Mill Gate</div><div class="goal">One iron weight, two places it could go.</div><div class="best" data-id="M25-mill"></div></div><span class="tag n">Normal</span></a>
+<a class="lvl" href="broken-crossing/"><div><div class="name">The Broken Crossing</div><div class="goal">Build your own way across the ravine.</div><div class="best" data-id="M25-crossing"></div></div><span class="tag m">Moderate</span></a>
 <a class="lvl" href="../m24/"><div><div class="name">The Stone Orchard</div><div class="goal">Stones, a crane and a drawbridge.</div><div class="best" data-key="m24.best" data-id="M24"></div></div><span class="tag h">Hard</span></a>
-<a class="lvl" href="kings-balance/"><div><div class="name">The King's Balance</div><div class="goal">Two machines share the same stones.</div><div class="best" data-id="M25-kings"></div></div><span class="tag s">Super Hard</span></a>
+<a class="lvl" href="kings-balance/"><div><div class="name">The King's Balance</div><div class="goal">Two balances, one King's weight.</div><div class="best" data-id="M25-kings"></div></div><span class="tag s">Super Hard</span></a>
 <p class="note">Get the gem into the basin. Fewer shots earn more stars; each level shows how many shots you have left.</p>
+<p class="note">Earlier versions of these three levels, kept for comparison: <a href="../m25-v1/" style="color:#c9a46a">Difficulty Ladder, first build</a>.</p>
 <script>
 for (const el of document.querySelectorAll('.best')) {
-  try { const b = JSON.parse(localStorage.getItem(el.dataset.key || 'm25.best') || '{}')[el.dataset.id];
+  try { const b = JSON.parse(localStorage.getItem(el.dataset.key || 'm25v2.best') || '{}')[el.dataset.id];
     if (b) el.textContent = 'Best: ' + '★'.repeat(b.stars) + '☆'.repeat(3 - b.stars) + ' in ' + b.shots; el.id = 'best'; } catch (e) {}
 }
 </script>

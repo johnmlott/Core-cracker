@@ -1,73 +1,77 @@
-/* Core Cracker, Milestone 25 (Moderate): The Broken Crossing.
-   Right: the gem waits on a terrace behind a timber door. Below it the hill runs down to the old drawbridge, which stands
-   on the far lip of a ravine, leaning back over it; a long rope from its top to a timber post at the back of the
-   terrace holds it up. Its planks are rotten.
-   Middle: the ravine. Anything heavy that falls in stays there and fills it.
-   Left: the old span, a long timber plank on a stiff hinge, stands upright on the near lip; pushed over, it falls
-   across the ravine (or, pushed the other way, onto the causeway). The causeway runs down to the collection basin, sunk into the table.
+/* Core Cracker, Milestone 25 (Moderate): The Broken Crossing (variety correction, v2).
+   A wide ravine splits the board. In the middle of it stands an old stone pier.
+   Right: the gem rests on a raised timber platform, hinged at its far end to the cliff and propped up at its near end
+   by a single timber prop. Take the prop away and the platform's near end drops to the cliff edge: it becomes a ramp,
+   and the gem rolls down it toward the ravine.
+   Two tall timber leaves stand upright on stiff old hinges: one on the near lip of the ravine, one on top of the pier.
+   Pushed over, each falls toward the cliff and lies across one half of the ravine.
+   Left: the causeway runs down to the collection basin, sunk into the table.
+   There are no weights, gates or counterweights here: the puzzle is changing the shape of the crossing itself.
    Everything is real Planck.js physics; the gem is won when it comes to rest inside the basin. */
 (function (root) {
 'use strict';
 const CC = root.CC || require('../shared/engine.js');
 const K = CC.kit || require('../shared/kit.js');
-const { FLOOR, pl, V } = CC, { D2R, st, line } = K;
+const { FLOOR, V } = CC, { D2R, st } = K;
 const L = {
   id: 'M25-crossing', title: 'The Broken Crossing', goal: 'Get the gem into the basin.', quietV: 0.004,
   maxShots: 10,
-  stars: { three: 4, two: 6 },
+  stars: { three: 3, two: 5 },
   P: { basin: { x0: 5.6, x1: 10.4, pit: 20.4, lip: 18.2, wall: 0.4 },
-       causeway: { y0: 18.3 },
-       ravine: { x0: 17.0, x1: 21.0, bottom: 18.6, yL: 16.8, yR: 16.0 },
-       hill: { x1: 26.4, y1: 14.0 },
-       terrace: { x1: 34.5, yR: 13.2 },
-       gate: { x: 26.7, w: 0.4, h: 4.2, hp: 70 },
-       span: { len: 4.9, t: 0.18, lean: 0, density: 2.0, hp: 140, brake: 25 },
-       bridge: { len: 4.45, t: 0.35, lean: 7, density: 3.0, hp: 40 },
-       post: { x: 33.3, w: 0.5, top: 9.0, hp: 140 } },
+       near: { x: 14.4, y: 15.0 },                  // the near lip of the ravine (top of the causeway)
+       pier: { x0: 19.4, x1: 21.2, top: 13.6, fall: 0.3 },   // the pier's worn top slopes toward the near lip
+       cliff: { x: 26.0, y: 12.0 },                  // the far lip; the cliff top runs flat to the right edge
+       leafA: { len: 5.15, t: 0.32, density: 1.6, brake: 30, rest: 76 },
+       leafB: { len: 6.0, t: 0.32, density: 1.4, brake: 30, rest: 100 },
+       deck: { x0: 26.6, x1: 31.6, y: 9.3, t: 0.3, density: 1.2, tilt: 2.5 },
+       prop: { x: 27.1, w: 0.45, hp: 30 } },
   build(g) {
-    const P = this.P, Bs = P.basin, Cw = P.causeway, Rv = P.ravine;
+    const P = this.P, Bs = P.basin, N = P.near, Pr = P.pier, C = P.cliff;
     K.base(g, Bs);
-    K.slope(g, 'causeway', Bs.x1, Cw.y0, Rv.x0, Rv.yL, { group: -7 });
-    g.box('ravineFloor', (Rv.x0 + Rv.x1) / 2, (Rv.bottom + FLOOR) / 2, Rv.x1 - Rv.x0, FLOOR - Rv.bottom, st({ group: -7 }));
-    K.slope(g, 'hill', Rv.x1, Rv.yR, P.hill.x1, P.hill.y1, { group: -7 });
-    // the old span: a long timber plank hinged on the near lip, standing up and leaning back toward the basin.
-    // Pushed past upright it falls across the ravine; it can only fall that way.
-    const Sp = P.span, sa = Sp.lean * D2R, sx = Rv.x0 + 0.05, sy = Rv.yL + Sp.t / 2;
-    const span = g.box('span', sx - Math.sin(sa) * Sp.len / 2, sy - Math.cos(sa) * Sp.len / 2, Sp.t, Sp.len, { kind: 'bridge', density: Sp.density, angle: -sa, art: { hp: Sp.hp } });
-    g.hinge(g.byName.causeway, span, [sx, sy], { enableLimit: true, lowerAngle: -100 * D2R, upperAngle: 100 * D2R, enableMotor: true, motorSpeed: 0, maxMotorTorque: Sp.brake });   // a stiff old hinge
-    // the drawbridge, hinged on the far lip and leaning back over the ravine, held by a rope to the post
-    const Br = P.bridge, la = Br.lean * D2R, hx = Rv.x1 - 0.1, hy = Rv.yR + Br.t / 2;
-    const bridge = g.box('bridge', hx - Math.sin(la) * Br.len / 2, hy - Math.cos(la) * Br.len / 2, Br.t, Br.len, { kind: 'bridge', density: Br.density, angle: -la, group: -7, art: { hp: Br.hp } });
-    g.hinge(g.byName.hill, bridge, [hx, hy], { enableLimit: true, lowerAngle: -95 * D2R + la, upperAngle: 10 * D2R });
-    const hl = line(Rv.x1, Rv.yR, P.hill.x1, P.hill.y1), Tr = P.terrace, tl = line(P.hill.x1, P.hill.y1, Tr.x1, Tr.yR);
-    g.poly('terrace', 0, 0, [[P.hill.x1, FLOOR], [P.hill.x1, P.hill.y1], [Tr.x1, Tr.yR], [Tr.x1, FLOOR]], st());
-    // the gem's door: a tall timber door on the terrace edge
-    const Gt = P.gate; g.box('gate', Gt.x, tl(Gt.x) - Gt.h / 2 + 0.1, Gt.w, Gt.h, { static: true, kind: 'gate', mat: 'wood', art: { hp: Gt.hp } });
-    g.ball('gem', Gt.x + Gt.w / 2 + 0.62, tl(Gt.x + 0.8) - 0.63, 0.6, { mat: 'gem', kind: 'gem' });
-    // the rope post at the back of the terrace
-    const Po = P.post, foot = tl(Po.x) + 0.3;
-    const post = g.box('post', Po.x, (Po.top + foot) / 2, Po.w, foot - Po.top, { static: true, kind: 'post', mat: 'wood', art: { hp: Po.hp } });
-    const top = bridge.getWorldPoint(V(0, -Br.len / 2 + 0.1)), pt = V(Po.x - Po.w / 2, Po.top + 0.3);
-    const j = g.world.createJoint(pl.RopeJoint({ maxLength: Math.hypot(pt.x - top.x, pt.y - top.y) - 0.05, localAnchorA: bridge.getLocalPoint(top), localAnchorB: post.getLocalPoint(pt) }, bridge, post));
-    g.ropes.push(j);
+    K.slope(g, 'causeway', Bs.x1, 18.3, N.x, N.y);
+    g.poly('pier', 0, 0, [[Pr.x0, FLOOR], [Pr.x0, Pr.top + Pr.fall], [Pr.x1, Pr.top], [Pr.x1, FLOOR]], st());
+    g.box('cliff', (C.x + 40.5) / 2, (C.y + FLOOR) / 2, 40.5 - C.x, FLOOR - C.y, st());
+    // the two leaves: tall planks standing upright on stiff hinges; they can fall only toward the cliff
+    const leaf = (name, Lf, hx, hy, base) => {
+      const b = g.box(name, hx, hy - Lf.len / 2, Lf.t, Lf.len, { kind: 'leg', density: Lf.density });
+      g.hinge(base, b, [hx, hy], { enableLimit: true, lowerAngle: 0, upperAngle: Lf.rest * D2R, enableMotor: true, motorSpeed: 0, maxMotorTorque: Lf.brake });
+      return b;
+    };
+    g.box('corbel', Pr.x0 - 0.2, Pr.top + Pr.fall + 0.45, 0.4, 0.5, st());   // a stone corbel on the pier's face: leaf A lands on it
+    leaf('leafA', P.leafA, N.x - P.leafA.t / 2, N.y, g.byName.causeway);
+    leaf('leafB', P.leafB, Pr.x1 - P.leafB.t / 2, Pr.top, g.byName.pier);
+    // the gem's platform: hinged at its far end to the cliff, propped at its near end, tipped slightly toward the hinge
+    const Dk = P.deck, ta = Dk.tilt * D2R, len = Dk.x1 - Dk.x0, cx = (Dk.x0 + Dk.x1) / 2;
+    const deck = g.addShapes('deck', { x: cx, y: Dk.y, angle: ta, density: Dk.density, kind: 'drawbridge', group: -5 },
+      [[len, Dk.t, 0, 0], [0.25, 0.5, len / 2 - 0.125, -Dk.t / 2 - 0.25]]);           // a timber stop at the hinge end
+    const hp = deck.getWorldPoint(V(len / 2, Dk.t / 2));
+    g.box('hingeBlock', hp.x + 0.35, hp.y - 0.2, 0.7, 0.9, st({ group: -5 }));
+    g.box('hingeWall', hp.x + 0.35, (hp.y + C.y) / 2 + 0.25, 0.7, C.y - hp.y - 0.5, st({ group: -5 }));
+    g.hinge(g.byName.hingeBlock, deck, [hp.x, hp.y], { enableLimit: true, lowerAngle: -40 * D2R, upperAngle: 0 });
+    const Pp = P.prop, under = deck.getWorldPoint(V(Pp.x - cx, Dk.t / 2));
+    g.box('prop', Pp.x, (under.y + C.y) / 2, Pp.w, C.y - under.y, { static: true, kind: 'post', mat: 'wood', art: { hp: Pp.hp } });
+    const gp = deck.getWorldPoint(V(len / 2 - 0.25 - 0.62, -Dk.t / 2 - 0.61));
+    g.ball('gem', gp.x, gp.y, 0.6, { mat: 'gem', kind: 'gem' });
   },
   lost: g => {
     if (g.won) return '';
-    const gm = g.byName.gem, p = gm.getPosition(), R = L.P.ravine;
+    const gm = g.byName.gem, p = gm.getPosition(), P = L.P;
     if (!gm.isActive()) return 'The gem left the crossing.';
-    if (p.x > R.x0 && p.x < R.x1 && p.y > R.yL + 0.5) return 'The gem fell into the ravine.';
-    if (p.y > FLOOR - 1.3 && p.x < L.P.basin.x0 - 0.3) return 'The gem bounced out of the basin.';
+    if (p.x > P.near.x && p.x < P.cliff.x && p.y > P.pier.top + 1.2 && !(p.x > P.pier.x0 && p.x < P.pier.x1 && p.y < P.pier.top)) return 'The gem fell into the ravine.';
+    if (p.y > FLOOR - 1.3 && p.x < P.basin.x0 - 0.3) return 'The gem bounced out of the basin.';
     return '';
   },
   dev: {
-    zone(x, y, g) { const B = L.P.basin, R = L.P.ravine;
+    zone(x, y, g) { const B = L.P.basin, P = L.P;
       if (x > B.x0 && x < B.x1 && y > FLOOR - 1.6) return 'basin';
-      if (x > R.x0 && x < R.x1 && y > R.yR + 0.2) return 'ravine';
-      if (x > B.x1 && x <= R.x0) return 'causeway';
-      if (x >= R.x1) return 'hill';
+      if (x > P.near.x && x < P.cliff.x && y > P.pier.top + 0.5) return 'ravine';
+      if (x > B.x1 && x <= P.near.x) return 'causeway';
+      if (x >= P.pier.x0 && x <= P.pier.x1) return 'pier';
+      if (x >= P.cliff.x) return 'cliff';
       return 'other'; },
-    movers: [], parts: ['bridge', 'post', 'span', 'gate'], angles: ['bridge', 'span'], useful: [], fine: [],
-    facts(g, f) { const b = g.byName.bridge, s = g.byName.span; if (b.isActive() && b.getAngle() / D2R < -60) f.bridgeDown = 1; if (s.isActive() && s.getAngle() / D2R > 60) f.spanDown = 1; },
+    movers: [], parts: ['prop'], angles: ['leafA', 'leafB', 'deck'], useful: [], fine: [],
+    facts(g, f) { const a = n => g.byName[n].getAngle() / D2R;
+      if (a('leafA') > 60) f.leafA = 1; if (a('leafB') > 60) f.leafB = 1; if (a('deck') < -15) f.deckDown = 1; },
   }
 };
 L.won = K.won(L.P.basin);

@@ -1,68 +1,69 @@
 
 ==================== The Mill Gate (mill-gate) ====================
 PASS Stands still for 20 s untouched  largest drift 0.0e+0 m ()
-PASS Aim preview matches the real flight  {"steps":752,"worst":0}
+PASS Aim preview matches the real flight  {"steps":770,"worst":0}
 PASS Replays identically
 PASS Basin: a gem dropped into it wins
-PASS Basin: a gem on the table outside its lip does not win
-PASS Score thresholds: ★★★ ≤3, ★★ ≤5, ★ ≤8
-PASS Route: Millstone into the sluice board, then the gate [52.75,31.5,31.5]  {"shots":3,"stars":3,"approach":"big→basin + boardDown + chock broken + gate broken"}
-PASS Route: Millstone into the crane, then break the sluice board [49,21,21,21]  {"shots":4,"stars":2,"approach":"big→bucket + board broken + craneTipped + gateOpen + ledge broken"}
-PASS Best route survives ±0.5° on every shot in most combinations  27/27
-PASS Best route wins under random ±0.5–1° aim error on every shot at least 60% of the time  75%
-PASS Consequence: Use the millstone on the crane and the sluice board must be broken by hand (3 hits)  big→bucket + craneTipped + gateOpen + ledge broken
-PASS board can be hit across at least 8° from the start  11.25°
-PASS gate can be hit across at least 3° from the start  4.75°
-PASS ledge can be hit across at least 3° from the start  4.5°
-PASS chock can be hit across at least 2° from the start  3.25°
-PASS No one-shot win (0.25° census)  none
-PASS No forgiving two-shot win (2° grid of both shots; any 2-shot win must fail under ±1° aim error in at least 7 of 9 cases)  precision-only flukes: [68,54] (±1°: 1/9)
+PASS Basin: a gem on the table outside its lip does not win  x 9.5
+PASS Score thresholds: ★★★ ≤2, ★★ ≤4, ★ ≤8
+PASS Route: Knock out the prop: the weight drops into the mill bucket and the chain lifts the gate [42.5]  {"shots":1,"stars":3,"approach":"gateUp + prop broken + weight→bucket"}
+PASS Route: Strike the weight: it runs down the slope onto the tipping floor and the gem drops to the lower race [47.75]  {"shots":1,"stars":3,"approach":"weight→basin"}
+PASS Best route survives ±0.5° on every shot in most combinations  3/3
+PASS Best route wins under random ±0.5–1° aim error on every shot at least 60% of the time  100%
+PASS Consequence: With the weight in the bucket, the tipping floor stays level (the weight was spent on the gate)  gateUp + prop broken + weight→bucket
+PASS Consequence: With the weight sent down the slope, the bucket stays empty and the gate stays shut  weight→basin
+PASS Consequence: Three cannonballs dropped on the tipping floor do not tip it (the weight is needed)  3 ball(s) in tray
+PASS prop can be hit across at least 4° from the start  5.5°
+PASS weight can be hit across at least 2.5° from the start  3°
+PASS Every one-shot win uses the weight (0.25° census)  39.75:bucket 40:bucket 40.25:bucket 40.5:bucket 40.75:bucket 41:bucket 41.25:bucket 41.5:bucket 41.75:bucket 42:bucket 42.25:bucket 42.5:bucket 42.75:bucket 43:bucket 43.25:bucket 43.5:bucket 43.75:bucket 44:bucket 44.25:bucket 44.5:bucket 44.75:bucket 45.75:basin 46.25:basin 46.5:basin 46.75:basin 47:basin 47.25:basin 47.5:basin 47.75:basin 48:basin 48.25:basin 48.5:basin 48.75:basin 49:basin 49.25:basin 73.5:basin 74:basin 74.25:basin 74.5:basin
 PASS Not declared stuck while still winnable []
-PASS Not declared stuck while still winnable [52.75]
-(66 s)
+PASS Not declared stuck while still winnable []
+(5 s)
 
 ==================== The Broken Crossing (broken-crossing) ====================
 PASS Stands still for 20 s untouched  largest drift 0.0e+0 m ()
-PASS Aim preview matches the real flight  {"steps":819,"worst":0}
+PASS Aim preview matches the real flight  {"steps":715,"worst":0}
 PASS Replays identically
 PASS Basin: a gem dropped into it wins
-PASS Basin: a gem on the table outside its lip does not win
-PASS Score thresholds: ★★★ ≤4, ★★ ≤6, ★ ≤10
-PASS Route: Push the old span over, break the rotten bridge, open the door [20,32,38,38]  {"shots":4,"stars":3,"approach":"bridge broken + gate broken + spanDown"}
-PASS Route: Cut the rope post, open the door [46,46,46,46,38,38]  {"shots":6,"stars":2,"approach":"bridgeDown + gate broken + post broken"}
-PASS Best route survives ±0.5° on every shot in most combinations  81/81
+PASS Basin: a gem on the table outside its lip does not win  x 4.1
+PASS Score thresholds: ★★★ ≤3, ★★ ≤5, ★ ≤10
+PASS Route: Topple the near leaf, then the pier leaf, then knock out the prop [34,40,39]  {"shots":3,"stars":3,"approach":"deckDown + leafA + leafB + prop broken"}
+PASS Route: Pier leaf first (over the near leaf), then the near leaf, then the prop [45.5,34,38.75]  {"shots":3,"stars":3,"approach":"deckDown + leafA + leafB + prop broken"}
+PASS Best route survives ±0.5° on every shot in most combinations  27/27
 PASS Best route wins under random ±0.5–1° aim error on every shot at least 60% of the time  100%
-PASS Consequence: Open the door, then break the bridge: the gem falls into the ravine  The gem fell into the ravine.
-PASS Consequence: Push the span over first: it leans on the drawbridge, so cutting the rope no longer lowers it  post broken
-PASS span can be hit across at least 8° from the start  18°
-PASS gate can be hit across at least 4° from the start  6.5°
-PASS post can be hit across at least 8° from the start  20.75°
-PASS bridge can be hit across at least 5° after [20]  6.25°
+PASS Consequence: Knock out the prop before the crossing is built: the gem rolls into the ravine  The gem fell into the ravine.
+PASS Consequence: Only the near leaf down: the gem still falls into the ravine  The gem fell into the ravine.
+PASS Consequence: Nothing here is a weight or a gate: the leaves stay put until struck  
+PASS leafA can be hit across at least 8° from the start  21.75°
+PASS leafB can be hit across at least 5° after [34]  16.5°
+PASS prop can be hit across at least 3° after [34,40]  4°
 PASS No one-shot win (0.25° census)  none
-PASS No forgiving two-shot win (2° grid of both shots; any 2-shot win must fail under ±1° aim error in at least 7 of 9 cases)  none
+PASS Every two-shot win still builds the whole crossing (both leaves down, prop out): one shot can fell both leaves  8 two-shot wins on a 2° grid
 PASS Not declared stuck while still winnable []
-PASS Not declared stuck while still winnable [20]
+PASS Not declared stuck while still winnable [34,40]
 (11 s)
 
 ==================== The King's Balance (kings-balance) ====================
-PASS Stands still for 20 s untouched  largest drift 0.0e+0 m ()
-PASS Aim preview matches the real flight  {"steps":684,"worst":0}
+PASS Stands still for 20 s untouched  largest drift 3.3e-7 m (king)
+PASS Aim preview matches the real flight  {"steps":558,"worst":0}
 PASS Replays identically
 PASS Basin: a gem dropped into it wins
-PASS Basin: a gem on the table outside its lip does not win
-PASS Score thresholds: ★★★ ≤6, ★★ ≤8, ★ ≤12
-PASS Route: Chock first (stone to the bridge basket), curb, then break the gate [52,16,32,32,32,32]  {"shots":6,"stars":3,"approach":"bridgeDown + chock broken + curb broken + gate broken + stone1→basin + stone2→basin + stoneB→causeway + 1 ball(s) in basket"}
-PASS Route: Ledge first (one stone to the bucket, one rolls on to the bridge), curb, gate [49,16,32,32,32,32]  {"shots":6,"stars":3,"approach":"bridgeDown + curb broken + gate broken + ledge broken + stone1→basin + stone2→basin + stoneA→bucket + stoneB→basket"}
-PASS Best route wins under random ±0.5–1° aim error on every shot at least 60% of the time  71%
-PASS Consequence: Clear the curb before the bridge comes down: three stones fill the basin and the gem bounces out  The gem bounced out of the basin.
-PASS Consequence: One stone alone cannot tip the crane  bridgeDown + chock broken + ledge broken + stoneA→bucket + stoneB→causeway + 1 ball(s) in basket
-PASS curb can be hit across at least 8° from the start  11.5°
-PASS bridge can be hit across at least 8° from the start  12.25°
-PASS ledge can be hit across at least 3° from the start  4.25°
-PASS chock can be hit across at least 2° from the start  2.5°
+PASS Basin: a gem on the table outside its lip does not win  x 39.3
+PASS Score thresholds: ★★★ ≤4, ★★ ≤6, ★ ≤12
+PASS Route: Ball in the gate pan, break the bridge-side hook (the King's weight swings onto the Gate Balance), ball in the bridge pan, last ball in the gate pan [74.75,44.25,64.5,73.5]  {"shots":4,"stars":3,"approach":"bridgeDown + gateOpen + hookB broken + 2 ball(s) in gate pan + 1 ball(s) in bridge pan"}
+PASS Best route survives ±0.5° on every shot in most combinations  81/81
+PASS Best route wins under random ±0.5–1° aim error on every shot at least 60% of the time  83%
+PASS Consequence: Without breaking a hook, only half the King's weight helps the Gate Balance: two balls in the gate pan lift the gate less than the gem needs  2 ball(s) in gate pan
+PASS Consequence: Break the bridge-side hook and open the gate before the bridge is down: the gem falls into the ravine  The gem fell into the ravine.
+PASS Consequence: The hook moves when the Bridge Balance tips: load the bridge first and the same aim no longer breaks it  1 ball(s) in bridge pan
+PASS Consequence: Break the gate-side hook instead: the King's weight goes to the Bridge Balance and one ball no longer lowers the bridge  1 ball(s) in bridge pan
+PASS hookB can be hit across at least 1.5° from the start  3°
+PASS A shot lands in the bridge pan across at least 3° (from the start)  3.75° from 63.25°
+PASS A shot lands in the gate pan across at least 3° (from the start)  3° from 73°
 PASS No one-shot win (0.25° census)  none
 PASS Not declared stuck while still winnable []
-PASS Not declared stuck while still winnable [52]
-(10 s)
+PASS Not declared stuck while still winnable [74.75,44.25,64.5]
+(51 s)
 
 57 passed, 0 failed
+done

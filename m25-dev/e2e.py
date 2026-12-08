@@ -5,7 +5,7 @@ running out of shots shows the card with Retry, and Retry resets the level."""
 import asyncio, json, sys
 from playwright.async_api import async_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8766/m25/'
-LEVELS = {'mill-gate': ([52.75, 31.5, 31.5], 3, 8), 'broken-crossing': ([20, 32, 38, 38], 3, 10), 'kings-balance': ([52, 16, 32, 32, 32, 32], 3, 12)}
+LEVELS = {'mill-gate': ([42.5], 3, 8), 'broken-crossing': ([34, 40, 39], 3, 10), 'kings-balance': ([74.75, 44.25, 64.5, 73.5], 3, 12)}
 SIZES = [(844, 390), (667, 375), (932, 430), (390, 844)]
 async def main():
     allok = True
