@@ -231,7 +231,7 @@ function chipsAt(x, y, dir, n) {
 }
 
 /* ---------- stars ---------- */
-function starsLegend() { const s = LV.stars; return '★★★ ' + s.three + ' shot' + (s.three === 1 ? '' : 's') + ' · ★★ ' + s.two + ' · ★ up to ' + LV.maxShots; }
+function starsLegend() { const s = LV.stars; return '★★★ ' + s.three + ' shot' + (s.three === 1 ? '' : 's') + ' or fewer · ★★ ' + (s.two > s.three + 1 ? (s.three + 1) + '–' + s.two : s.two) + ' · ★ ' + (s.two + 1) + '–' + LV.maxShots; }
 function starsFor(shots) { const s = LV.stars; return shots <= s.three ? 3 : shots <= s.two ? 2 : 1; }
 function bestAll() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
 function saveBest(stars, shots) {

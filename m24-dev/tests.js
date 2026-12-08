@@ -56,12 +56,16 @@ for (const seq of [[16.5, 52.5, 31.75, 31.75], [68.5, 66.25, 16.5]]) { const g =
   for (const a of seq) { g.fire(a, P); for (let i = 0; i < 1500 && !g.won; i++) g.step(); if (g.won) { at = g.byName.gem.getPosition(); break; } let still = 0; for (let i = 0; i < 1500 && still < 18; i++) { g.step(); if (g.won) { at = g.byName.gem.getPosition(); break; } still = g.quiet() ? still + 1 : 0; } if (at) break; }
   ok('Route ' + JSON.stringify(seq) + ' wins only once the gem has rolled down the causeway into the basin', !!at && at.x > L.P.basin.x0 && at.x < L.P.basin.x1 && at.y > CC.FLOOR - 1.4, at ? [+at.x.toFixed(1), +at.y.toFixed(1)] : 'no win'); }
 
-head('routes found by the strategy explorer, replayed in the real game (stars: 3 = 3 shots, 2 = 4–5, 1 = up to 10)');
+head('routes found by the strategy explorer, replayed in the real game (stars: 3 = 4 or fewer, 2 = 5, 1 = 6–10)');
 const stars = n => n <= L.stars.three ? 3 : n <= L.stars.two ? 2 : 1;
+ok('Score thresholds: 3 stars for 4 shots or fewer, 2 stars for 5, 1 star for 6–10', L.stars.three === 4 && L.stars.two === 5 && L.maxShots === 10 &&
+  JSON.stringify([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(stars)) === JSON.stringify([3, 3, 3, 3, 2, 1, 1, 1, 1, 1]), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(stars).join(''));
+for (const [pre, want] of [[0, 3], [1, 2], [2, 1], [3, 1]]) { const seq = Array(pre).fill(4).concat([16.5, 52.5, 31.75, 31.75]), g = play(seq);
+  ok(`A win in ${seq.length} shots (four-shot route after ${pre} wasted shot${pre === 1 ? '' : 's'}) scores ${want} star${want > 1 ? 's' : ''}`, g.won && g.shots === seq.length && stars(g.shots) === want, { won: g.won, shots: g.shots, stars: stars(g.shots) }); }
 for (const [name, seq, want] of [
   ['Expert: a ball into the bridge basket, the ledge, the curb', [32, 49, 16.5], 3],
-  ['Great stone to the bridge, break the gate', [16.5, 52.5, 31.75, 31.75], 2],
-  ['Great stone to the crane, two balls into the bridge basket', [49, 28, 28, 16.5], 2],
+  ['Great stone to the bridge, break the gate', [16.5, 52.5, 31.75, 31.75], 3],
+  ['Great stone to the crane, two balls into the bridge basket', [49, 28, 28, 16.5], 3],
 ]) { const g = play(seq); ok(name + ' ' + JSON.stringify(seq), g.won && g.shots === seq.length && stars(g.shots) === want, { won: g.won, shots: g.shots, stars: stars(g.shots), approach: S.approach(g) }); }
 
 head('aiming windows (fixed power, 0.25° census from the start)');

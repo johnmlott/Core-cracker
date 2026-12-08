@@ -26,10 +26,15 @@ PASS Victory needs the gem to stay in the basin for a moment (a gem bouncing acr
 PASS Route [16.5,52.5,31.75,31.75] wins only once the gem has rolled down the causeway into the basin  [8,18.7]
 PASS Route [68.5,66.25,16.5] wins only once the gem has rolled down the causeway into the basin  [9.8,18.7]
 
-== routes found by the strategy explorer, replayed in the real game (stars: 3 = 3 shots, 2 = 4–5, 1 = up to 10)
+== routes found by the strategy explorer, replayed in the real game (stars: 3 = 4 or fewer, 2 = 5, 1 = 6–10)
+PASS Score thresholds: 3 stars for 4 shots or fewer, 2 stars for 5, 1 star for 6–10  3333211111
+PASS A win in 4 shots (four-shot route after 0 wasted shots) scores 3 stars  {"won":true,"shots":4,"stars":3}
+PASS A win in 5 shots (four-shot route after 1 wasted shot) scores 2 stars  {"won":true,"shots":5,"stars":2}
+PASS A win in 6 shots (four-shot route after 2 wasted shots) scores 1 star  {"won":true,"shots":6,"stars":1}
+PASS A win in 7 shots (four-shot route after 3 wasted shots) scores 1 star  {"won":true,"shots":7,"stars":1}
 PASS Expert: a ball into the bridge basket, the ledge, the curb [32,49,16.5]  {"won":true,"shots":3,"stars":3,"approach":"great stone tips the crane + drawbridge lowered by cannonballs in its basket + curb broken"}
-PASS Great stone to the bridge, break the gate [16.5,52.5,31.75,31.75]  {"won":true,"shots":4,"stars":2,"approach":"gate broken + drawbridge lowered by the great stone + curb broken"}
-PASS Great stone to the crane, two balls into the bridge basket [49,28,28,16.5]  {"won":true,"shots":4,"stars":2,"approach":"great stone tips the crane + drawbridge lowered by cannonballs in its basket + curb broken"}
+PASS Great stone to the bridge, break the gate [16.5,52.5,31.75,31.75]  {"won":true,"shots":4,"stars":3,"approach":"gate broken + drawbridge lowered by the great stone + curb broken"}
+PASS Great stone to the crane, two balls into the bridge basket [49,28,28,16.5]  {"won":true,"shots":4,"stars":3,"approach":"great stone tips the crane + drawbridge lowered by cannonballs in its basket + curb broken"}
 
 == aiming windows (fixed power, 0.25° census from the start)
 PASS curb can be hit across at least 6°  11.5°
@@ -52,4 +57,4 @@ PASS Not declared stuck while still winnable [52.5]
 PASS Not declared stuck while still winnable [49]
 PASS Not declared stuck while still winnable [16.5,52.5]
 
-37 passed, 0 failed  (83 s)
+42 passed, 0 failed  (72 s)

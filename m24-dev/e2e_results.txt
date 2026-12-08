@@ -1,0 +1,5 @@
+{"size": "844x390", "counter": "Shots left: 10", "canvas": [684, 378], "fits": true, "win": "Gem freed! | \u2605\u2605\u2605 |  | Freed in 3 shots. |  | A perfect first solve! | \u2605\u2605\u2605 4 shots or fewer \u00b7 \u2605\u2605 5 \u00b7 \u2605 6\u201310 |  | Play againLook at the table", "stars3": 3, "retryAfterWin": true, "starsByShots": {"4": 3, "5": 2, "6": 1}, "outOfShots": "Stuck |  | Out of shots. |  | The gem is still not in the basin. |  | RetryLook at the table", "fireDisabled": true, "counterAtZero": "Shots left: 0", "retryResets": true, "retryButton": true, "errors": [], "pass": true}
+{"size": "667x375", "counter": "Shots left: 10", "canvas": [515, 285], "fits": true, "errors": [], "pass": true}
+{"size": "932x430", "counter": "Shots left: 10", "canvas": [756, 418], "fits": true, "errors": [], "pass": true}
+{"size": "390x844", "counter": "Shots left: 10", "canvas": [378, 209], "fits": true, "errors": [], "pass": true}
+ALL PASS

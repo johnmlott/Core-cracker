@@ -29,7 +29,7 @@ function rope(g, a, b, pa, pb, slack = 0) {
 const L = {
   id: 'M24', title: 'The Stone Orchard', goal: 'Get the gem into the basin.', quietV: 0.004,
   maxShots: 10,
-  stars: { three: 3, two: 5 },
+  stars: { three: 4, two: 5 },
   P: { basin: { x0: 5.6, x1: 10.4, pit: 20.4, lip: 18.2, wall: 0.4 },
        causeway: { y0: 18.3 },
        ravine: { x0: 17.0, x1: 21.0, bottom: 18.9, yL: 16.8, yR: 16.0 },

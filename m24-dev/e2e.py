@@ -28,8 +28,17 @@ async def main():
                 for a in (32, 49, 16.5): await shot(a)
                 await pg.wait_for_function('HybridPlay.state().winShown', timeout=30000)
                 res['win'] = (await pg.inner_text('#win')).replace('\n', ' | ')
-                ok = ok and '★' in res['win'] and 'Freed in 3 shots' in res['win']
+                res['stars3'] = await pg.evaluate("document.querySelectorAll('#winStars .st.on').length")
+                ok = ok and res['stars3'] == 3 and 'Freed in 3 shots' in res['win'] and '★★★ 4 shots or fewer · ★★ 5 · ★ 6–10' in res['win']
                 await pg.click('#again'); s = await st(); res['retryAfterWin'] = s['shots'] == 0 and not s['won']; ok = ok and res['retryAfterWin']
+                # star thresholds on the real win card: the 3-shot route after 1, 2 and 3 wasted shots -> 4, 5, 6 shots -> 3, 2, 1 stars
+                cards = {}
+                for seq in ([4, 32, 49, 16.5], [4, 4, 32, 49, 16.5], [4, 4, 4, 32, 49, 16.5]):
+                    for a in seq: await shot(a)
+                    await pg.wait_for_function('HybridPlay.state().winShown', timeout=30000)
+                    cards[len(seq)] = await pg.evaluate("document.querySelectorAll('#winStars .st.on').length")
+                    await pg.click('#again')
+                res['starsByShots'] = cards; ok = ok and cards == {4: 3, 5: 2, 6: 1}
                 # run out of shots: ten shots into the basin wall
                 for i in range(10): await shot(4)
                 await pg.wait_for_function("!document.getElementById('fail').hidden", timeout=30000)

@@ -59,3 +59,12 @@ The explorer confirmed 212 wins by full replay: 12 in 3 shots, 62 in 4, 68 in 5,
   - The explorer confirmed 211 wins by full replay: 12 in 3 shots, 62 in 4, 68 in 5 and 69 in 6. The strategy groups are the same as before.
   - The browser check passes on four phone sizes.
 - **Option without changing the puzzle:** set ★★★ to 4 shots. The precise 3-shot routes would then earn no more than the 4-shot strategies.
+
+## Scoring adjustment (Dec 8, afternoon)
+- **New thresholds:** ★★★ for 4 shots or fewer, ★★ for 5, ★ for 6–10 (`stars: { three: 4, two: 5 }`). Physics, geometry and the bridge are unchanged, and the 3-shot routes still exist and score ★★★.
+- **Previous version kept:** the build before this change is at `m24-v2/` (★★★ = 3). The original M24 is at `m24-v1/`.
+- **Physics tests:** 42/42 pass.
+  - The score mapping gives ★★★ for 1–4 shots, ★★ for 5 and ★ for 6–10.
+  - Real wins in 4, 5 and 6 shots score ★★★, ★★ and ★ (a 4-shot route after 0, 1 and 2 wasted shots), and a 7-shot win scores ★.
+- **Browser check:** the win card shows 3/2/1 lit stars for 4/5/6-shot wins and the legend "★★★ 4 shots or fewer · ★★ 5 · ★ 6–10". All four phone sizes pass.
+- **Finding for the benchmark:** the page lets the player fire as soon as the main pieces stop. It does not wait for a slow cannonball or a great stone still rolling on the table, which the test harness does. So a route replayed headless can play out differently in the browser. Seen here: on the "great stone to the bridge, break the gate" route, the third shot at 31.8° in the page missed the gate (no damage), while the headless replay damaged it. Separately, that route's two gate hits are sensitive to the exact angle even headless (31.8° and 32.5° win; 30–31.5°, 32° and 33° do not). Future levels should judge reliability with browser-timed replays as well as the headless explorer.
