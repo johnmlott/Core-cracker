@@ -1,0 +1,22 @@
+{"depth":1,"children":10,"kept":10,"winsSoFar":0,"sims":19,"sec":1}
+{"depth":2,"children":79,"kept":79,"winsSoFar":0,"sims":203,"sec":4}
+{"depth":3,"children":461,"kept":80,"winsSoFar":0,"sims":1620,"sec":35}
+{"depth":4,"children":565,"kept":80,"winsSoFar":23,"sims":3011,"sec":70}
+{"depth":5,"children":478,"kept":80,"winsSoFar":43,"sims":4356,"sec":116}
+
+The Sluice Lock: wins found 43; confirmed by full replay 42; shots simulated 4356
+confirmed wins by shot count {"4":23,"5":19}
+irreversible failures met (first example): {"The pool platform sank below the Lock Gate and can never rise again.":[17.25],"The low drain is open: the Lock can never rise to the Exit Gate again.":[55.75,75.75,26.25],"The Lock is below the Exit Gate and no water is left above it to raise it.":[55.75,75.75,65.75,83,17.25]}
+approaches (mechanisms actually used), fewest shots first:
+- equaliser broken + exitGate broken + lockGate broken + spoutHi broken
+    fewest 4 shots (6 sequences at that count, 13 overall); most reliable [55.75, 50.25, 64.75, 17.25] = lockGate > exitGate > spoutHi > equaliser; random ±0.5–1° aim error: 100% win
+- equaliser broken + exitGate broken + lockGate broken
+    fewest 4 shots (6 sequences at that count, 9 overall); most reliable [55.75, 50.25, 69.75, 17.25] = lockGate > exitGate > poolWall > equaliser; random ±0.5–1° aim error: 100% win
+- exitGate broken + lockGate broken + spoutLo broken
+    fewest 4 shots (9 sequences at that count, 11 overall); most reliable [55.75, 69.75, 61.25, 50.25] = lockGate > poolWall > spoutLo > exitGate; random ±0.5–1° aim error: 100% win
+- exitGate broken + lockGate broken + spoutHi broken + spoutLo broken
+    fewest 4 shots (2 sequences at that count, 5 overall); most reliable [55.75, 75.75, 74, 50.25] = lockGate > spoutHi > divideA > exitGate; random ±0.5–1° aim error: 0% win
+- equaliser broken + exitGate broken + lockGate broken + spoutHi broken + spoutLo broken
+    fewest 5 shots (3 sequences at that count, 3 overall); most reliable [55.75, 75.75, 74, 17.25, 50.25] = lockGate > spoutHi > divideA > equaliser > exitGate; random ±0.5–1° aim error: 50% win
+- equaliser broken + exitGate broken + lockGate broken + spoutLo broken
+    fewest 5 shots (1 sequences at that count, 1 overall); most reliable [55.75, 69.75, 61.25, 17.25, 50.25] = lockGate > poolWall > spoutLo > equaliser > exitGate; random ±0.5–1° aim error: 100% win

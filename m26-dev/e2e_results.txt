@@ -1,0 +1,5 @@
+{"size": "844x390", "counter": "Shots left: 12", "canvas": [684, 378], "fits": true, "waterDrawnAtSimulatedLevel": [[["pool", 2.64, true], ["lock", "empty", true]], [["pool", 6.55, true], ["lock", 14.28, true]], [["pool", 6.85, true], ["lock", 13.9, true]], [["pool", 9.7, true], ["lock", 10.57, true]]], "winStars": 3, "gemInBasin": true, "outOfShots": true, "retry": true, "waterReset": true, "errors": [], "pass": true}
+{"size": "667x375", "counter": "Shots left: 12", "canvas": [515, 285], "fits": true, "errors": [], "pass": true}
+{"size": "932x430", "counter": "Shots left: 12", "canvas": [756, 418], "fits": true, "errors": [], "pass": true}
+{"size": "390x844", "counter": "Shots left: 12", "canvas": [378, 209], "fits": true, "errors": [], "pass": true}
+ALL PASS

@@ -1,0 +1,47 @@
+PASS Water is conserved every step (tanks + drained away), through transfers, equalising and drains  — worst drift 7.11e-14 m² of 38.00
+PASS Buoyancy: a free-floating raft displaces exactly its own weight of water at rest  — displaced 2.0088 m², raft 2.0088 kg
+PASS Buoyancy: with the gem resting against the wall the raft carries the gem (friction between gem and wall shifts the load by at most 15%)  — displaced 4.187, raft+gem 3.705
+PASS Buoyancy: the empty lock raft rests on the lock floor (no water under it)
+PASS At rest for 20 s nothing drifts and no water moves  — max drift 0.00e+0
+PASS Buoyancy is stable: a platform knocked down 2 m/s bobs and settles back (no growing oscillation)  — first dip 0.08 m, after 10 s 0.010 m
+PASS Upper spout drains the pool to its mouth height and stops  — 6.548 vs mouth 6.55
+PASS Lower spout drains the pool to its mouth height and stops  — 9.698 vs mouth 9.7
+PASS An open Lock Gate drains the pool down to its sill and no further  — 5.998 vs sill 6
+PASS The equaliser brings both chambers to one level (or empties the pool if that level is below its floor)  — pool 10.697, lock 10.697
+PASS The low drain empties the lock to its own height  — 15.197
+PASS An open Exit Gate lets an over-full lock spill down to the gate sill  — 11.004 vs sill 11
+PASS Lowering the pool lowers its platform by the same amount (it floats)  — platform moved 3.15 m, water 3.15 m
+PASS Route wins: Valves: upper spout lines the pool platform up, Lock Gate, lower spout raises the lock, Exit Gate  — [64.25,55.75,61,50] → 3★, water 38.000 (drained 1.4)
+PASS Route wins: Gate first: the Lock Gate drains the pool to its sill (platform too high), then the upper spout  — [55.75,64.25,61,50] → 3★, water 38.000 (drained 1.4)
+PASS Route wins: Ballast: Lock Gate, then a cannonball dropped on the pool platform sinks it into line  — [55.75,69.75,61,50] → 3★, water 38.000 (drained 1.4)
+PASS Route wins: Equalise afterwards: once the gem is in the lock, the equaliser fills it from the pool  — [64.25,55.75,50,17.25] → 3★, water 38.000 (drained 2.9)
+PASS Consequence: Lower spout before the gem has left: the pool platform drops below the Lock Gate for good  — The pool platform sank below the Lock Gate and can never rise again.; pool 9.70, lock 11.12
+PASS Consequence: Equaliser before the gem has left: same, the pool falls to the lock level  — The pool platform sank below the Lock Gate and can never rise again.; pool 10.66, lock 10.66
+PASS Consequence: Lock Gate alone: the pool settles at the sill and its platform rides too high for the doorway  — not lost; pool 6.00, lock 14.79
+PASS Consequence: Upper spout, Lock Gate, Exit Gate only: the lock is far too low, the gem stays in the lock  — not lost; pool 6.85, lock 13.90
+PASS Consequence: The low drain, once open, leaks for good: the lock can never reach the Exit Gate (declared stuck)  — The low drain is open: the Lock can never rise to the Exit Gate again.; pool 11.00, lock 15.21
+PASS Not declared stuck while still winnable []
+PASS Not declared stuck while still winnable [64.25]
+PASS Not declared stuck while still winnable [64.25,55.75]
+PASS Not declared stuck while still winnable [55.75]
+PASS Not declared stuck while still winnable [50]
+PASS Not declared stuck while still winnable [55.75,69.75]
+PASS No one-shot win (0.25° census)  — none
+PASS No two-shot win (2° grid, from restored states)  — none
+PASS No win in three shots at the centre of every visible target (5021 sequences)  — none
+PASS Aim: exitGate can be hit across at least 4° from the start  — 6.75°
+PASS Aim: equaliser can be hit across at least 4° from the start  — 9°
+PASS Aim: drainLo can be hit across at least 4° from the start  — 8.75°
+PASS Aim: lockGate can be hit across at least 3° from the start  — 4.25°
+PASS Aim: spoutHi can be hit across at least 3° from the start  — 3°
+PASS Aim: spoutLo can be hit across at least 3° from the start  — 4°
+PASS Tolerance: the valve route survives ±0.5° on every shot (all combinations)  — 81/81
+PASS Repeatability: random ±0.5–1° error on every shot of the valve route still wins at least 80%  — 100%
+PASS Deterministic: the same shots give the same bodies and the same water
+PASS Basin: the gem dropped into the basin wins
+PASS Basin: a gem on the table outside the basin does not win
+PASS Basin: a gem flying across the basin does not count
+PASS Victory is physical: the winning gem is inside the basin, and nothing awards the win for water levels or broken gates
+
+44 passed, 0 failed (182 s)
+done
