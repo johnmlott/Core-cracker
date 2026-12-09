@@ -1,0 +1,53 @@
+— 1. stability before the first shot
+PASS At rest for 30 s nothing moves (piers, spans, gem)  — max drift 0.00e+0
+PASS The gem sits on the far bank behind its gate
+PASS Opening the gate with the viaduct untouched does not win: the spans lean back and the gem stops on them  — gem at 29.4,9.8
+PASS Removing crib1L alone gives a gentle, contained collapse (spans stay on their piers, under 20°)  — span1 -11°, span2 3°
+PASS Removing crib1R alone gives a gentle, contained collapse (spans stay on their piers, under 20°)  — span1 10°, span2 3°
+PASS Removing leg1L alone gives a gentle, contained collapse (spans stay on their piers, under 20°)  — span1 -11°, span2 3°
+PASS Removing leg1R alone gives a gentle, contained collapse (spans stay on their piers, under 20°)  — span1 9°, span2 3°
+PASS Removing crib2L alone gives a gentle, contained collapse (spans stay on their piers, under 20°)  — span1 3°, span2 -14°
+PASS Removing crib2R alone gives a gentle, contained collapse (spans stay on their piers, under 20°)  — span1 3°, span2 3°
+PASS Removing leg2L alone gives a gentle, contained collapse (spans stay on their piers, under 20°)  — span1 3°, span2 -4°
+PASS Removing leg2R alone gives a gentle, contained collapse (spans stay on their piers, under 20°)  — span1 3°, span2 3°
+PASS Upper supports have opposite consequences: a left leg tips its span toward the basin, a right leg tips it back  — -11° vs 9°
+PASS A lower support tips the whole pier (block and span), an upper support only the span  — block1 -16° vs -0°
+— 2. the high viaduct (upper supports)
+PASS leg1L > leg2L > gate wins  — [11.75,21.75,35.75]
+PASS …and in the other order
+— 3. lower supports and the sunken causeway
+PASS Lower instead of upper support on the near pier: crib1L > leg2L > gate opens a gap between the spans and the gem drops into the trench  — The gem fell into the trench.
+INFO So the near pier must keep its block level: only its upper support (leg1L) gives a crossing
+INFO Crib-only (fully sunken) removals that win if the cannon could reach them  — crib1R>crib1L>crib2L
+INFO Supports the cannon can see at the start  — crib1L, leg1L, leg2L (right-hand supports and the far pier's cribs are always behind something)
+— 4. hybrid routes and recovery
+PASS Early release then recovery: gate > leg2L > leg1L still wins
+PASS leg2L > gate > leg1L wins (the gem waits on the near span until it tips)
+PASS A wasted shot into a span does not break the plan  — shot at 25° hits span2
+— 5. early gem release
+PASS Gate first: the gem rolls onto the far span and waits there (not lost)  — gem at 29.4,9.8
+INFO After an early release the gem partly screens leg2L; its aim window shrinks to  — 1.75°
+— 6. destroying the wrong support
+PASS With the gem waiting on the near span, its crib instead of its leg pitches the gem into the trench  — The gem fell into the trench.
+PASS Over-destruction: leg1L, leg2L and then crib1L as well loses the gem  — The gem fell into the trench.
+PASS Only the near pier tipped: the gem stops on the far span  — 29.4,9.8
+PASS Tipping a span the wrong way (leg1R) blocks the crossing
+— 7. the gem crosses the viaduct
+PASS The gem rolls physically across span2, span1 and the near bank into the basin  — farBank, span2, span1, nearBank, pitFloor, tableL in 13.3 s
+PASS Victory is physical: the gem is inside the basin
+— 8. snags and shortcuts
+PASS No one-shot win  — none
+PASS No two-shot win (2° grid of both shots)  — none
+PASS No snag on the winning routes: the last shot always ends with the gem in the basin
+— 9. aiming tolerance
+PASS gate can be hit across at least 4° from the start  — 4.75°
+PASS crib1L can be hit across at least 2.5° from the start  — 2.75°
+PASS leg1L can be hit across at least 2.5° from the start  — 2.5°
+PASS leg2L can be hit across at least 1.5° from the start  — 1.75°
+INFO high viaduct: every shot ±0.5° (all 27 combinations) still wins  — 18/27
+INFO crib1L route (loses at the centre angles): every shot ±0.5° (all 27 combinations) still wins  — 9/27
+INFO leg2L first: every shot ±0.5° (all 27 combinations) still wins  — 18/27
+— 10. deterministic replay
+PASS Replaying the same shots gives bit-identical results  — max difference 0
+
+34 passed, 0 failed (86 s)

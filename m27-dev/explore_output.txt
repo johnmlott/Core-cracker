@@ -1,0 +1,10 @@
+depth 1: 3 live states, 0 wins so far
+depth 2: 3 live states, 0 wins so far
+depth 3: 1 live states, 1 wins so far
+depth 4: 0 live states, 1 wins so far
+
+17 shots simulated; 1 winning routes in 1 families (≤ 6 shots)
+ 3 shots  leg1L+leg2L                          e.g. leg1L > leg2L > gate  [11.75, 21.75, 35.75]  (1 orders)
+
+failures:
+ The gem fell into the trench.  2  e.g. crib1L>leg2L>gate | leg1L>leg2L>crib1L>gate
