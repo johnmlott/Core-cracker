@@ -1,0 +1,12 @@
+
+55 shots simulated; 19 winning routes in 8 families (≤ 6 shots)
+ 3 shots  crib1L+crib2L                        e.g. crib1L > crib2L > gate  [3, 19.75, 39.75]  (1 orders)
+ 3 shots  crib1L+leg2L                         e.g. crib1L > leg2L > gate  [3, 28.5, 39.75]  (2 orders)
+ 3 shots  leg1L+leg2L                          e.g. leg1L > leg2L > gate  [16.25, 28.5, 39.75]  (2 orders)
+ 4 shots  crib1L+crib2L+leg1L                  e.g. crib1L > leg1L > crib2L > gate  [3, 8, 19.75, 39.75]  (2 orders)
+ 4 shots  crib1L+leg1L+leg2L                   e.g. crib1L > leg1L > leg2L > gate  [3, 8, 28.5, 39.75]  (3 orders)
+ 4 shots  crib1L+crib2L+leg2L                  e.g. crib1L > crib2L > leg2L > gate  [3, 19.75, 22.25, 39.75]  (3 orders)
+ 4 shots  crib2L+leg1L+leg2L                   e.g. leg2L > leg1L > crib2L > gate  [28.5, 16.5, 19, 39.75]  (1 orders)
+ 5 shots  crib1L+crib2L+leg1L+leg2L            e.g. crib1L > leg1L > crib2L > leg2L > gate  [3, 8, 19.75, 22.25, 39.75]  (5 orders)
+
+failures:

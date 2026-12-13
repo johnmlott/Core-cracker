@@ -1,0 +1,34 @@
+— stability and objective
+PASS Nothing moves in 30 s before the first shot  — 0.00e+0
+PASS Opening the gate first does not win (the gem waits on the far span)
+— reachability from the actual cannon
+PASS Upper and lower supports are both hittable at the start (leg1L, leg2L, crib1L)  — crib1L, leg1L, leg2L, gate
+PASS The far pier's crib is hidden at the start
+PASS Sinking the near pier reveals the far pier's crib  — 2.75° window
+— strategies (aimed at the centre of each window, from the cannon)
+PASS high: leg1L > leg2L > gate wins  — [16.25,28.5,39.75]
+PASS sunken: crib1L > crib2L > gate wins  — [3,19.75,39.75]
+PASS mixed: crib1L > leg2L > gate wins  — [3,28.5,39.75]
+INFO Structure each strategy builds before the gate opens  — high: span1 y 11.5 -11°, span2 y 8.2 -12° | sunken: span1 y 12.9 3°, span2 y 9.6 -9° | mixed: span1 y 12.9 3°, span2 y 8.2 -12°
+— the gem crosses physically
+PASS High route: the gem rolls on span2 and span1 and ends in the basin  — farBank,span2,span1,pitFloor,tableL won=true 10.1 s
+— shortcuts
+PASS No one-shot win  — none
+PASS No single support plus the gate wins  — none
+PASS No two-shot win (2° grid)  — none
+— aiming tolerance
+INFO crib1L window at the start  — 4°
+INFO leg1L window at the start  — 3.25°
+INFO leg2L window at the start  — 2°
+INFO gate window at the start  — 5°
+INFO high: every shot ±0.5° still wins  — 27/27
+INFO sunken: every shot ±0.5° still wins  — 6/27
+INFO mixed: every shot ±0.5° still wins  — 6/27
+— determinism
+PASS Bit-identical replay
+— strategic depth (stop-condition measurements)
+INFO Decision tree to 5 shots: states / winning sequences / states that lose the gem / releases that stall  — 55 / 17 / 0 / 6
+INFO Minimal (3-shot) solutions  — crib1L+crib2L, crib1L+leg2L, leg1L+leg2L
+INFO Can any sequence of visible targets lose the gem or make the level unwinnable?  — no: every pair of one near-pier support and one far-pier support wins
+
+13 passed, 0 failed (82 s)

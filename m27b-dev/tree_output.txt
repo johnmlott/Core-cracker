@@ -1,0 +1,32 @@
+start   [crib1L 4°, leg1L 3.25°, leg2L 2°]   gate→ stops 28.3,7.1
+  crib1L   [leg1L 1.75°, crib2L 2.75°, leg2L 2°]   gate→ stops 28.3,7.2
+    crib1L > leg1L   [crib2L 2.75°, leg2L 2°]   gate→ stops 28.3,7.2
+      crib1L > leg1L > crib2L   [leg2L 1.75°]   gate→ WIN
+        crib1L > leg1L > crib2L > leg2L   []   gate→ WIN
+      crib1L > leg1L > leg2L   [crib2L 1.25°]   gate→ WIN
+        crib1L > leg1L > leg2L > crib2L   []   gate→ WIN
+    crib1L > crib2L   [leg1L 1.75°, leg2L 1.75°]   gate→ WIN
+      crib1L > crib2L > leg1L   [leg2L 1.75°]   gate→ WIN
+        crib1L > crib2L > leg1L > leg2L   []   gate→ WIN
+      crib1L > crib2L > leg2L   [leg1L 2°]   gate→ WIN
+        crib1L > crib2L > leg2L > leg1L   []   gate→ WIN
+    crib1L > leg2L   [leg1L 1.75°, crib2L 1.25°]   gate→ WIN
+      crib1L > leg2L > leg1L   [crib2L 1.25°]   gate→ WIN
+        crib1L > leg2L > leg1L > crib2L   []   gate→ WIN
+      crib1L > leg2L > crib2L   [leg1L 2°]   gate→ WIN
+        crib1L > leg2L > crib2L > leg1L   []   gate→ WIN
+  leg1L   [crib1L 1.75°, leg2L 2°]   gate→ stops 28.3,7.2
+    leg1L > crib1L   [crib2L 0.5°, leg2L 2°]   gate→ stops 28.3,7.2
+      leg1L > crib1L > crib2L   [leg2L 2°]   gate→ WIN
+        leg1L > crib1L > crib2L > leg2L   [leg2R 1.5°]   gate→ WIN
+      leg1L > crib1L > leg2L   []   gate→ WIN
+    leg1L > leg2L   [crib1L 1.75°]   gate→ WIN
+      leg1L > leg2L > crib1L   []   gate→ WIN
+  leg2L   [crib1L 4°, leg1L 3°]   gate→ stops 23.2,10.7
+    leg2L > crib1L   [leg1L 2.5°, crib2L 1.25°]   gate→ WIN
+      leg2L > crib1L > leg1L   [crib2L 1.25°]   gate→ WIN
+        leg2L > crib1L > leg1L > crib2L   []   gate→ WIN
+      leg2L > crib1L > crib2L   [leg1L 2.5°]   gate→ WIN
+        leg2L > crib1L > crib2L > leg1L   []   gate→ WIN
+    leg2L > leg1L   [crib2L 1.25°]   gate→ WIN
+      leg2L > leg1L > crib2L   []   gate→ WIN
