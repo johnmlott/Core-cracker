@@ -1,0 +1,15 @@
+m26 — sub-goals and methods:
+  line up the pool raft: upper spout, ballast ball, other, shove the gem
+  raise the Lock: equaliser, lower spout, both
+fewest shots per combination (within the horizon of 5):
+  4  upper spout | equaliser
+  4  ballast ball | equaliser
+  4  ballast ball | lower spout
+  4  other | lower spout
+  4  other | equaliser
+  4  upper spout | lower spout
+  5  shove the gem | equaliser
+  5  shove the gem | lower spout
+  5  upper spout | both
+  5  ballast ball | both
+combinations of the first two sub-goals that never win: other + both; shove the gem + both

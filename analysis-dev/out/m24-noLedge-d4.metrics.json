@@ -1,0 +1,110 @@
+{
+ "level": "m24 / noLedge",
+ "horizon": 4,
+ "sims": 38720,
+ "states": 9067,
+ "par": 4,
+ "threeStar": 5,
+ "winningStates": 5,
+ "families": [
+  {
+   "family": "gate broken + drawbridge lowered by the great stone + curb broken",
+   "minShots": 4,
+   "winningStates": 3,
+   "example": "curb > chock > gate > gate"
+  },
+  {
+   "family": "gate broken + drawbridge lowered by cannonballs in its basket + curb broken",
+   "minShots": 4,
+   "winningStates": 2,
+   "example": "curb > bridge > gate > gate"
+  }
+ ],
+ "familiesWithin3Star": 2,
+ "minimalPlans": [
+  "gate broken + drawbridge lowered by the great stone + curb broken  (4 shots)",
+  "gate broken + drawbridge lowered by cannonballs in its basket + curb broken  (4 shots)"
+ ],
+ "targetsPerState": 13.4,
+ "targetsAtStart": 14,
+ "startOutcomes": {
+  "basinL": "no effect",
+  "curb": "progress",
+  "bridge": "dead",
+  "cranePost": "dead",
+  "crane": "dead",
+  "ledge": "dead",
+  "chock": "dead",
+  "big": "dead",
+  "hill": "dead",
+  "ravineL": "dead",
+  "stone2": "dead",
+  "stone1": "dead",
+  "causeway": "dead",
+  "pitFloor": "dead"
+ },
+ "strongStates": 14,
+ "targetRoles": {
+  "curb": "2 right / 1 wrong",
+  "bridge": "0 right / 14 wrong",
+  "cranePost": "0 right / 14 wrong",
+  "crane": "0 right / 14 wrong",
+  "ledge": "0 right / 14 wrong",
+  "chock": "1 right / 6 wrong",
+  "big": "0 right / 12 wrong",
+  "hill": "0 right / 14 wrong",
+  "ravineL": "0 right / 2 wrong",
+  "stone2": "0 right / 14 wrong",
+  "stone1": "0 right / 10 wrong",
+  "causeway": "0 right / 14 wrong",
+  "pitFloor": "0 right / 3 wrong",
+  "sill": "0 right / 9 wrong",
+  "gate": "10 right / 2 wrong"
+ },
+ "contextSensitiveTargets": [
+  "curb",
+  "chock",
+  "gate"
+ ],
+ "consequentialDecisions": 6,
+ "consequentialShare": "43%",
+ "consequentialExamples": [
+  {
+   "after": "start",
+   "right": "curb",
+   "wrong": "chock (dead)"
+  },
+  {
+   "after": "bridge",
+   "right": "curb",
+   "wrong": "gate (dead), chock (dead)"
+  },
+  {
+   "after": "curb > bridge",
+   "right": "gate",
+   "wrong": "chock (dead)"
+  },
+  {
+   "after": "bridge > curb",
+   "right": "gate",
+   "wrong": "chock (dead)"
+  }
+ ],
+ "effectiveOutcomesOnStrongLines": {
+  "progress": "8%",
+  "dead": "92%",
+  "effectiveTargets": 156
+ },
+ "effectiveTargetsPerStrongState": 11.1,
+ "decisionPoints": 0,
+ "decisionPointsByDepth": {},
+ "decisionPointShare": "0%",
+ "goodTargetsOnStrongLines": 13,
+ "goodTargetsThatCommit": "8%",
+ "decisionExamples": [],
+ "parRouteWindows": {
+  "min": 1,
+  "median": 4,
+  "max": 11.5
+ }
+}

@@ -1,0 +1,5 @@
+{"depth":1,"states":16,"live":15,"sims":30,"sec":2}
+{"depth":2,"states":203,"live":184,"sims":476,"sec":7}
+{"depth":3,"states":1886,"live":1617,"sims":5957,"sec":96}
+{"depth":4,"states":12870,"live":10361,"sims":54567,"sec":947}
+saved /home/claude/core-cracker/analysis-dev/out/m24-gateSolid-d4.json (12870 states, 146 verified wins)

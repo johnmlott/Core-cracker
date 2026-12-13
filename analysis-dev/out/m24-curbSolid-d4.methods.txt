@@ -1,0 +1,2 @@
+m24 — sub-goals and methods:
+fewest shots per combination (within the horizon of 4):

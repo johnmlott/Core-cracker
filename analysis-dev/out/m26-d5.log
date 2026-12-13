@@ -1,0 +1,6 @@
+{"depth":1,"states":14,"live":10,"sims":19,"sec":1}
+{"depth":2,"states":116,"live":79,"sims":203,"sec":4}
+{"depth":3,"states":769,"live":461,"sims":1620,"sec":29}
+{"depth":4,"states":3962,"live":2151,"sims":9749,"sec":191}
+{"depth":5,"states":15789,"live":8163,"sims":47253,"sec":1094}
+saved /home/claude/core-cracker/analysis-dev/out/m26-d5.json (15789 states, 184 verified wins)

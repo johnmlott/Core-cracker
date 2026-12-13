@@ -1,0 +1,184 @@
+{
+ "level": "m27b",
+ "horizon": 4,
+ "sims": 5349,
+ "states": 1069,
+ "par": 3,
+ "threeStar": 4,
+ "winningStates": 29,
+ "families": [
+  {
+   "family": "crib1L + crib2L",
+   "minShots": 3,
+   "winningStates": 2,
+   "example": "crib1L > crib2L > gate"
+  },
+  {
+   "family": "crib1L + leg2L",
+   "minShots": 3,
+   "winningStates": 4,
+   "example": "crib1L > leg2L > gate"
+  },
+  {
+   "family": "leg1L + leg2L",
+   "minShots": 3,
+   "winningStates": 7,
+   "example": "leg1L > leg2L > farBank"
+  },
+  {
+   "family": "leg1L + gem shoved",
+   "minShots": 3,
+   "winningStates": 6,
+   "example": "leg1L > gate > gem"
+  },
+  {
+   "family": "crib1L + crib2L + leg1L",
+   "minShots": 4,
+   "winningStates": 2,
+   "example": "crib1L > leg1L > crib2L > gate"
+  },
+  {
+   "family": "crib1L + leg1L + leg2L",
+   "minShots": 4,
+   "winningStates": 2,
+   "example": "crib1L > leg1L > leg2L > gate"
+  },
+  {
+   "family": "crib1L + leg1L + gem shoved",
+   "minShots": 4,
+   "winningStates": 2,
+   "example": "crib1L > leg1L > gate > gem"
+  },
+  {
+   "family": "crib1L + crib2L + leg2L",
+   "minShots": 4,
+   "winningStates": 2,
+   "example": "crib1L > crib2L > leg2L > gate"
+  },
+  {
+   "family": "crib1L + gem shoved",
+   "minShots": 4,
+   "winningStates": 2,
+   "example": "span1 > crib1L > gate > gem"
+  }
+ ],
+ "familiesWithin3Star": 9,
+ "minimalPlans": [
+  "crib1L + crib2L  (3 shots)",
+  "crib1L + leg2L  (3 shots)",
+  "leg1L + leg2L  (3 shots)",
+  "leg1L + gem shoved  (3 shots)",
+  "crib1L + gem shoved  (4 shots)"
+ ],
+ "targetsPerState": 11.9,
+ "targetsAtStart": 13,
+ "startOutcomes": {
+  "cliff": "no effect",
+  "pedestal1L": "no effect",
+  "rim1L": "detour +1",
+  "crib1L": "progress",
+  "block1": "detour +1",
+  "span1": "detour +1",
+  "leg1L": "progress",
+  "span2": "detour +1",
+  "leg2L": "progress",
+  "farBank": "no effect",
+  "gate": "progress",
+  "gem": "no effect",
+  "nearBank": "detour +1"
+ },
+ "strongStates": 78,
+ "targetRoles": {
+  "rim1L": "0 right / 62 wrong",
+  "crib1L": "18 right / 27 wrong",
+  "block1": "1 right / 25 wrong",
+  "span1": "1 right / 52 wrong",
+  "leg1L": "20 right / 23 wrong",
+  "span2": "0 right / 37 wrong",
+  "leg2L": "30 right / 18 wrong",
+  "gate": "42 right / 13 wrong",
+  "nearBank": "0 right / 67 wrong",
+  "cliff": "0 right / 26 wrong",
+  "pedestal1L": "0 right / 28 wrong",
+  "farBank": "18 right / 28 wrong",
+  "gem": "0 right / 29 wrong",
+  "crib2L": "3 right / 16 wrong",
+  "shot1": "0 right / 1 wrong",
+  "block2": "0 right / 16 wrong",
+  "shot2": "0 right / 2 wrong"
+ },
+ "contextSensitiveTargets": [
+  "crib1L",
+  "block1",
+  "span1",
+  "leg1L",
+  "leg2L",
+  "gate",
+  "farBank",
+  "crib2L"
+ ],
+ "consequentialDecisions": 74,
+ "consequentialShare": "95%",
+ "consequentialExamples": [
+  {
+   "after": "start",
+   "right": "crib1L, leg1L, leg2L, gate",
+   "wrong": "block1 (detour +1), span1 (detour +1)"
+  },
+  {
+   "after": "rim1L",
+   "right": "crib1L, leg1L, leg2L, gate",
+   "wrong": "block1 (detour +1), span1 (detour +1), farBank (detour +1)"
+  },
+  {
+   "after": "crib1L",
+   "right": "crib2L, leg2L",
+   "wrong": "leg1L (detour +1), gate (detour +1)"
+  },
+  {
+   "after": "block1",
+   "right": "crib1L, leg1L, leg2L, gate",
+   "wrong": "block1 (detour +1)"
+  }
+ ],
+ "effectiveOutcomesOnStrongLines": {
+  "detour": "55%",
+  "progress": "22%",
+  "dead": "23%",
+  "lost": "0%",
+  "effectiveTargets": 603
+ },
+ "effectiveTargetsPerStrongState": 7.7,
+ "decisionPoints": 29,
+ "decisionPointsByDepth": {
+  "0": 1,
+  "1": 11,
+  "2": 17
+ },
+ "decisionPointShare": "37%",
+ "goodTargetsOnStrongLines": 188,
+ "goodTargetsThatCommit": "45%",
+ "decisionExamples": [
+  {
+   "after": "start",
+   "choices": "rim1L → 5 plans; crib1L → 2 plans; block1 → 5 plans; span1 → 5 plans; leg1L → 2 plans; span2 → 5 plans; leg2L → 2 plans; gate → 4 plans; nearBank → 5 plans"
+  },
+  {
+   "after": "rim1L",
+   "choices": "crib1L → 2 plans; leg1L → 2 plans; leg2L → 2 plans; gate → 4 plans"
+  },
+  {
+   "after": "crib1L",
+   "choices": "rim1L → 2 plans; leg1L → 0 plans; crib2L → 1 plans; leg2L → 1 plans; gate → 0 plans; nearBank → 2 plans"
+  },
+  {
+   "after": "block1",
+   "choices": "crib1L → 2 plans; leg1L → 2 plans; leg2L → 2 plans; gate → 4 plans"
+  }
+ ],
+ "parRouteWindows": {
+  "min": 1.5,
+  "median": 3,
+  "max": 5
+ }
+}

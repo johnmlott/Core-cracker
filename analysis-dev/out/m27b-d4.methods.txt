@@ -1,0 +1,14 @@
+m27b — sub-goals and methods:
+  near pier: sink (crib), tip (leg), tip + sink
+  far pier: sink (crib), tip (leg), shove the gem, tip + sink
+fewest shots per combination (within the horizon of 4):
+  3  sink (crib) | sink (crib)
+  3  sink (crib) | tip (leg)
+  3  tip (leg) | tip (leg)
+  3  tip (leg) | shove the gem
+  4  tip + sink | sink (crib)
+  4  tip + sink | tip (leg)
+  4  tip + sink | shove the gem
+  4  sink (crib) | tip + sink
+  4  sink (crib) | shove the gem
+combinations of the first two sub-goals that never win: tip (leg) + sink (crib); tip (leg) + tip + sink; tip + sink + tip + sink

@@ -1,0 +1,198 @@
+{
+ "level": "m26",
+ "horizon": 5,
+ "sims": 47253,
+ "states": 15789,
+ "par": 4,
+ "threeStar": 5,
+ "winningStates": 184,
+ "families": [
+  {
+   "family": "equaliser broken + exitGate broken + lockGate broken + spoutHi broken",
+   "minShots": 4,
+   "winningStates": 22,
+   "example": "exitGate > lockGate > spoutHi > equaliser"
+  },
+  {
+   "family": "equaliser broken + exitGate broken + lockGate broken + ballast ball on the pool raft",
+   "minShots": 4,
+   "winningStates": 31,
+   "example": "exitGate > lockGate > poolWall > equaliser"
+  },
+  {
+   "family": "exitGate broken + lockGate broken + spoutLo broken + ballast ball on the pool raft",
+   "minShots": 4,
+   "winningStates": 45,
+   "example": "exitGate > lockGate > poolWall > spoutLo"
+  },
+  {
+   "family": "exitGate broken + lockGate broken + spoutLo broken",
+   "minShots": 4,
+   "winningStates": 15,
+   "example": "exitGate > lockGate > divideA > spoutLo"
+  },
+  {
+   "family": "equaliser broken + exitGate broken + lockGate broken",
+   "minShots": 4,
+   "winningStates": 11,
+   "example": "lockGate > exitGate > divideA > equaliser"
+  },
+  {
+   "family": "exitGate broken + lockGate broken + spoutHi broken + spoutLo broken",
+   "minShots": 4,
+   "winningStates": 10,
+   "example": "lockGate > spoutHi > spoutLo > exitGate"
+  },
+  {
+   "family": "equaliser broken + exitGate broken + lockGate broken + gem shoved",
+   "minShots": 5,
+   "winningStates": 9,
+   "example": "exitGate > lockGate > gem > gem > equaliser"
+  },
+  {
+   "family": "exitGate broken + lockGate broken + spoutLo broken + gem shoved",
+   "minShots": 5,
+   "winningStates": 8,
+   "example": "exitGate > lockGate > gem > gem > spoutLo"
+  },
+  {
+   "family": "equaliser broken + exitGate broken + lockGate broken + spoutHi broken + ballast ball on the pool raft",
+   "minShots": 5,
+   "winningStates": 19,
+   "example": "exitGate > lockGate > spoutHi > poolRaft > equaliser"
+  },
+  {
+   "family": "equaliser broken + exitGate broken + lockGate broken + spoutHi broken + spoutLo broken",
+   "minShots": 5,
+   "winningStates": 5,
+   "example": "exitGate > lockGate > divideA > divideA > equaliser"
+  },
+  {
+   "family": "exitGate broken + lockGate broken + spoutHi broken + spoutLo broken + ballast ball on the pool raft",
+   "minShots": 5,
+   "winningStates": 7,
+   "example": "lockGate > spoutHi > poolRaft > spoutLo > exitGate"
+  },
+  {
+   "family": "equaliser broken + exitGate broken + lockGate broken + spoutLo broken + ballast ball on the pool raft",
+   "minShots": 5,
+   "winningStates": 2,
+   "example": "lockGate > poolWall > equaliser > spoutLo > exitGate"
+  }
+ ],
+ "familiesWithin3Star": 12,
+ "minimalPlans": [
+  "exitGate broken + lockGate broken + spoutLo broken  (4 shots)",
+  "equaliser broken + exitGate broken + lockGate broken  (4 shots)"
+ ],
+ "targetsPerState": 11.1,
+ "targetsAtStart": 13,
+ "startOutcomes": {
+  "basinL": "no effect",
+  "equaliser": "lost",
+  "drainLo": "dead",
+  "lockWallB": "detour +1",
+  "exitGate": "progress",
+  "lockGate": "progress",
+  "divideA": "detour +1",
+  "spoutLo": "lost",
+  "spoutHi": "progress",
+  "poolRaft": "detour +1",
+  "gem": "detour +1",
+  "divideB": "detour +1",
+  "lockRaft": "detour +1"
+ },
+ "strongStates": 395,
+ "targetRoles": {
+  "equaliser": "216 right / 141 wrong",
+  "drainLo": "0 right / 395 wrong",
+  "lockWallB": "0 right / 395 wrong",
+  "exitGate": "148 right / 22 wrong",
+  "lockGate": "56 right / 0 wrong",
+  "divideA": "0 right / 395 wrong",
+  "spoutLo": "55 right / 285 wrong",
+  "spoutHi": "38 right / 188 wrong",
+  "poolRaft": "0 right / 129 wrong",
+  "gem": "11 right / 297 wrong",
+  "divideB": "0 right / 395 wrong",
+  "lockRaft": "0 right / 395 wrong",
+  "poolWall": "21 right / 345 wrong",
+  "shot2": "0 right / 8 wrong",
+  "shot3": "0 right / 7 wrong",
+  "basinL": "0 right / 10 wrong",
+  "shot4": "0 right / 2 wrong"
+ },
+ "contextSensitiveTargets": [
+  "equaliser",
+  "exitGate",
+  "spoutLo",
+  "spoutHi",
+  "gem",
+  "poolWall"
+ ],
+ "consequentialDecisions": 388,
+ "consequentialShare": "98%",
+ "consequentialExamples": [
+  {
+   "after": "start",
+   "right": "exitGate, lockGate, spoutHi",
+   "wrong": "equaliser (lost), spoutLo (lost), gem (detour +1)"
+  },
+  {
+   "after": "lockWallB",
+   "right": "exitGate, lockGate, spoutHi",
+   "wrong": "equaliser (lost), spoutLo (lost), gem (dead)"
+  },
+  {
+   "after": "exitGate",
+   "right": "lockGate, spoutHi",
+   "wrong": "equaliser (lost), spoutLo (lost), gem (detour +1)"
+  },
+  {
+   "after": "lockGate",
+   "right": "exitGate, spoutHi, poolWall",
+   "wrong": "equaliser (lost), gem (detour +1), spoutLo (lost)"
+  }
+ ],
+ "effectiveOutcomesOnStrongLines": {
+  "lost": "14%",
+  "dead": "67%",
+  "detour": "6%",
+  "progress": "14%",
+  "effectiveTargets": 3954
+ },
+ "effectiveTargetsPerStrongState": 10,
+ "decisionPoints": 33,
+ "decisionPointsByDepth": {
+  "0": 1,
+  "1": 6,
+  "2": 15,
+  "3": 11
+ },
+ "decisionPointShare": "8%",
+ "goodTargetsOnStrongLines": 770,
+ "goodTargetsThatCommit": "15%",
+ "decisionExamples": [
+  {
+   "after": "start",
+   "choices": "lockWallB → 2 plans; exitGate → 2 plans; lockGate → 2 plans; divideA → 2 plans; spoutHi → 0 plans; poolRaft → 0 plans; gem → 0 plans; divideB → 2 plans; lockRaft → 2 plans"
+  },
+  {
+   "after": "lockWallB",
+   "choices": "exitGate → 1 plans; lockGate → 2 plans; spoutHi → 0 plans"
+  },
+  {
+   "after": "exitGate",
+   "choices": "lockWallB → 1 plans; divideB → 2 plans; lockGate → 2 plans; divideA → 2 plans; spoutHi → 0 plans; poolRaft → 0 plans; gem → 0 plans; lockRaft → 2 plans"
+  },
+  {
+   "after": "lockGate",
+   "choices": "lockWallB → 2 plans; exitGate → 2 plans; gem → 0 plans; divideA → 2 plans; spoutHi → 0 plans; poolWall → 0 plans; divideB → 2 plans; lockRaft → 2 plans"
+  }
+ ],
+ "parRouteWindows": {
+  "min": 1,
+  "median": 4,
+  "max": 9
+ }
+}

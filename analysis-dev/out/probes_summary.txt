@@ -1,0 +1,3 @@
+out/probe-m24-crane.json fewest total shots 5 via curb > crane > ledge > crane (great stone tips the crane + drawbridge lowered by cannonballs in its basket + curb broken); wins 42 | lost states 281
+out/probe-m24-chock.json no win within 4 more shots (5 total) | lost states 5
+out/probe-m24-hill.json fewest total shots 5 via curb > crane > ledge > crane (great stone tips the crane + drawbridge lowered by cannonballs in its basket + curb broken); wins 42 | lost states 248

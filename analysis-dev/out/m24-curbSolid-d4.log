@@ -1,0 +1,5 @@
+{"depth":1,"states":15,"live":14,"sims":30,"sec":1}
+{"depth":2,"states":178,"live":160,"sims":445,"sec":7}
+{"depth":3,"states":1579,"live":1355,"sims":5159,"sec":70}
+{"depth":4,"states":10690,"live":8777,"sims":45171,"sec":713}
+saved /home/claude/core-cracker/analysis-dev/out/m24-curbSolid-d4.json (10690 states, 0 verified wins)

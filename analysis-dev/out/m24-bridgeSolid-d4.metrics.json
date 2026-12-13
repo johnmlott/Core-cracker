@@ -1,0 +1,168 @@
+{
+ "level": "m24 / bridgeSolid",
+ "horizon": 4,
+ "sims": 43499,
+ "states": 9959,
+ "par": 3,
+ "threeStar": 4,
+ "winningStates": 134,
+ "families": [
+  {
+   "family": "great stone tips the crane + drawbridge lowered by cannonballs in its basket + curb broken",
+   "minShots": 3,
+   "winningStates": 113,
+   "example": "curb > ledge > bridge"
+  },
+  {
+   "family": "great stone tips the crane + drawbridge lowered by cannonballs in its basket + curb broken + gem shoved",
+   "minShots": 4,
+   "winningStates": 8,
+   "example": "curb > ledge > chock > gem"
+  },
+  {
+   "family": "gate broken + drawbridge lowered by the great stone + curb broken",
+   "minShots": 4,
+   "winningStates": 3,
+   "example": "curb > chock > gate > gate"
+  },
+  {
+   "family": "cannonballs tip the crane + drawbridge lowered by the great stone + curb broken",
+   "minShots": 4,
+   "winningStates": 8,
+   "example": "curb > big > big > chock"
+  },
+  {
+   "family": "gate broken + drawbridge lowered by cannonballs in its basket + curb broken",
+   "minShots": 4,
+   "winningStates": 2,
+   "example": "curb > bridge > gate > gate"
+  }
+ ],
+ "familiesWithin3Star": 5,
+ "minimalPlans": [
+  "great stone tips the crane + drawbridge lowered by cannonballs in its basket + curb broken  (3 shots)",
+  "gate broken + drawbridge lowered by the great stone + curb broken  (4 shots)",
+  "cannonballs tip the crane + drawbridge lowered by the great stone + curb broken  (4 shots)",
+  "gate broken + drawbridge lowered by cannonballs in its basket + curb broken  (4 shots)"
+ ],
+ "targetsPerState": 13.3,
+ "targetsAtStart": 14,
+ "startOutcomes": {
+  "basinL": "no effect",
+  "curb": "progress",
+  "bridge": "detour +1",
+  "cranePost": "detour +1",
+  "crane": "detour +1",
+  "ledge": "progress",
+  "chock": "dead",
+  "big": "detour +1",
+  "hill": "detour +1",
+  "ravineL": "detour +1",
+  "stone2": "detour +1",
+  "stone1": "detour +1",
+  "causeway": "detour +1",
+  "pitFloor": "detour +1"
+ },
+ "strongStates": 200,
+ "targetRoles": {
+  "curb": "97 right / 10 wrong",
+  "bridge": "4 right / 196 wrong",
+  "cranePost": "0 right / 200 wrong",
+  "crane": "2 right / 198 wrong",
+  "ledge": "49 right / 66 wrong",
+  "chock": "15 right / 143 wrong",
+  "big": "13 right / 185 wrong",
+  "hill": "0 right / 200 wrong",
+  "ravineL": "0 right / 94 wrong",
+  "stone2": "0 right / 184 wrong",
+  "stone1": "0 right / 169 wrong",
+  "causeway": "0 right / 200 wrong",
+  "pitFloor": "0 right / 107 wrong",
+  "sill": "0 right / 91 wrong",
+  "shot1": "1 right / 28 wrong",
+  "gate": "8 right / 33 wrong",
+  "shot2": "1 right / 18 wrong",
+  "gem": "7 right / 58 wrong",
+  "terrace": "0 right / 51 wrong",
+  "shot3": "2 right / 18 wrong",
+  "basinL": "0 right / 2 wrong"
+ },
+ "contextSensitiveTargets": [
+  "curb",
+  "bridge",
+  "crane",
+  "ledge",
+  "chock",
+  "big",
+  "shot1",
+  "gate",
+  "shot2",
+  "gem",
+  "shot3"
+ ],
+ "consequentialDecisions": 162,
+ "consequentialShare": "81%",
+ "consequentialExamples": [
+  {
+   "after": "start",
+   "right": "curb, ledge",
+   "wrong": "bridge (detour +1), crane (detour +1), chock (dead), big (detour +1)"
+  },
+  {
+   "after": "curb",
+   "right": "ledge",
+   "wrong": "bridge (detour +1), crane (detour +1), chock (detour +1), big (detour +1)"
+  },
+  {
+   "after": "bridge",
+   "right": "curb",
+   "wrong": "bridge (dead), crane (dead), ledge (dead), chock (dead), big (dead)"
+  },
+  {
+   "after": "bridge",
+   "right": "curb, ledge",
+   "wrong": "bridge (detour +1), crane (dead), chock (dead), big (dead)"
+  }
+ ],
+ "effectiveOutcomesOnStrongLines": {
+  "progress": "8%",
+  "detour": "6%",
+  "dead": "86%",
+  "lost": "0%",
+  "effectiveTargets": 2450
+ },
+ "effectiveTargetsPerStrongState": 12.3,
+ "decisionPoints": 21,
+ "decisionPointsByDepth": {
+  "0": 1,
+  "1": 4,
+  "2": 9,
+  "3": 7
+ },
+ "decisionPointShare": "11%",
+ "goodTargetsOnStrongLines": 341,
+ "goodTargetsThatCommit": "26%",
+ "decisionExamples": [
+  {
+   "after": "start",
+   "choices": "curb → 4 plans; bridge → 1 plans; cranePost → 1 plans; crane → 1 plans; ledge → 1 plans; big → 2 plans; hill → 1 plans; ravineL → 1 plans; stone2 → 1 plans; stone1 → 1 plans; causeway → 1 plans; pitFloor → 1 plans"
+  },
+  {
+   "after": "curb",
+   "choices": "causeway → 1 plans; sill → 1 plans; hill → 1 plans; bridge → 1 plans; cranePost → 1 plans; crane → 1 plans; ledge → 1 plans; chock → 1 plans; big → 2 plans; ravineL → 1 plans; stone2 → 1 plans; stone1 → 1 plans"
+  },
+  {
+   "after": "big",
+   "choices": "curb → 2 plans; big → 1 plans"
+  },
+  {
+   "after": "ledge",
+   "choices": "curb → 2 plans; bridge → 1 plans; cranePost → 1 plans; chock → 1 plans; ravineL → 1 plans; stone2 → 1 plans; stone1 → 1 plans; causeway → 1 plans; pitFloor → 1 plans"
+  }
+ ],
+ "parRouteWindows": {
+  "min": 1,
+  "median": 4.5,
+  "max": 15.5
+ }
+}

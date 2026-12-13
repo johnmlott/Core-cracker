@@ -1,0 +1,5 @@
+{"depth":1,"states":15,"live":14,"sims":24,"sec":2}
+{"depth":2,"states":137,"live":119,"sims":360,"sec":11}
+{"depth":3,"states":885,"live":713,"sims":3157,"sec":96}
+{"depth":4,"states":4427,"live":3251,"sims":19710,"sec":607}
+saved out/probe-m24-hill.json (4427 states, 42 verified wins)

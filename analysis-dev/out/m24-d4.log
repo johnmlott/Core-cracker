@@ -1,0 +1,5 @@
+{"depth":1,"states":16,"live":15,"sims":30,"sec":1}
+{"depth":2,"states":207,"live":188,"sims":476,"sec":7}
+{"depth":3,"states":2002,"live":1729,"sims":6053,"sec":89}
+{"depth":4,"states":14434,"live":11774,"sims":57406,"sec":974}
+saved /home/claude/core-cracker/analysis-dev/out/m24-d4.json (14434 states, 154 verified wins)

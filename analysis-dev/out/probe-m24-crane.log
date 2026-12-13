@@ -1,0 +1,5 @@
+{"depth":1,"states":15,"live":14,"sims":24,"sec":2}
+{"depth":2,"states":143,"live":125,"sims":360,"sec":11}
+{"depth":3,"states":927,"live":739,"sims":3238,"sec":81}
+{"depth":4,"states":4539,"live":3297,"sims":20077,"sec":502}
+saved out/probe-m24-crane.json (4539 states, 42 verified wins)

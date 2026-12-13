@@ -1,0 +1,8 @@
+m24 — sub-goals and methods:
+  open the gate: gate broken
+  cross the ravine: great stone → bridge, cannonballs → bridge
+  clear the stones: curb broken
+fewest shots per combination (within the horizon of 4):
+  4  gate broken | great stone → bridge | curb broken
+  4  gate broken | cannonballs → bridge | curb broken
+combinations of the first two sub-goals that never win: none

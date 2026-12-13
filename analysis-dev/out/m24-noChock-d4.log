@@ -1,0 +1,5 @@
+{"depth":1,"states":15,"live":14,"sims":30,"sec":1}
+{"depth":2,"states":189,"live":171,"sims":465,"sec":6}
+{"depth":3,"states":1760,"live":1513,"sims":5895,"sec":98}
+{"depth":4,"states":12334,"live":9990,"sims":55040,"sec":1163}
+saved /home/claude/core-cracker/analysis-dev/out/m24-noChock-d4.json (12334 states, 190 verified wins)

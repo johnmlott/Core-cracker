@@ -1,0 +1,5 @@
+{"depth":1,"states":7,"live":6,"sims":17,"sec":2}
+{"depth":2,"states":48,"live":41,"sims":124,"sec":6}
+{"depth":3,"states":273,"live":225,"sims":872,"sec":27}
+{"depth":4,"states":1291,"live":1013,"sims":5030,"sec":135}
+saved out/probe-m24-chock.json (1291 states, 0 verified wins)

@@ -1,0 +1,5 @@
+{"depth":1,"states":14,"live":13,"sims":30,"sec":2}
+{"depth":2,"states":160,"live":146,"sims":416,"sec":7}
+{"depth":3,"states":1440,"live":1266,"sims":4809,"sec":73}
+{"depth":4,"states":9959,"live":8322,"sims":43499,"sec":740}
+saved /home/claude/core-cracker/analysis-dev/out/m24-bridgeSolid-d4.json (9959 states, 134 verified wins)

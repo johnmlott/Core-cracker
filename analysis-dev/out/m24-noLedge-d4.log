@@ -1,0 +1,5 @@
+{"depth":1,"states":14,"live":13,"sims":30,"sec":2}
+{"depth":2,"states":162,"live":148,"sims":408,"sec":10}
+{"depth":3,"states":1404,"live":1242,"sims":4584,"sec":99}
+{"depth":4,"states":9067,"live":7656,"sims":38720,"sec":936}
+saved /home/claude/core-cracker/analysis-dev/out/m24-noLedge-d4.json (9067 states, 5 verified wins)
