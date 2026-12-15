@@ -1,0 +1,876 @@
+{
+ "level": "M29C (kit: c-two-roads.json)",
+ "stars": {
+  "three": 4,
+  "two": 6
+ },
+ "maxShots": 10,
+ "horizon": 4,
+ "statesExplored": 5780,
+ "shotsSimulated": 18462,
+ "minimumShots": 3,
+ "winningStatesNaive": 92,
+ "families": [
+  {
+   "methods": {
+    "open the gate": "batter the gate down",
+    "route home": "high road"
+   },
+   "cost": 3,
+   "stars": 3,
+   "winningStates": 54,
+   "unintended": [],
+   "redundant": false
+  },
+  {
+   "methods": {
+    "open the gate": "batter the gate down",
+    "route home": "low road, stone fills the pit"
+   },
+   "cost": 3,
+   "stars": 3,
+   "winningStates": 34,
+   "unintended": [],
+   "redundant": false
+  },
+  {
+   "methods": {
+    "open the gate": "batter the gate down",
+    "route home": "low road, the gem leaps the empty pit"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 2,
+   "unintended": [],
+   "redundant": false
+  },
+  {
+   "methods": {
+    "open the gate": "batter the gate down",
+    "route home": "low road, cannonballs fill the pit"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 2,
+   "unintended": [],
+   "redundant": false
+  }
+ ],
+ "minimalFamilies": 4,
+ "minimalFamilyCosts": [
+  3,
+  4
+ ],
+ "familiesEarning3Stars": 4,
+ "methods": [
+  {
+   "subgoal": "open the gate",
+   "methods": [
+    {
+     "method": "batter the gate down",
+     "uses": [
+      "cannonballs"
+     ],
+     "cheapestPlan": 3
+    }
+   ]
+  },
+  {
+   "subgoal": "route home",
+   "methods": [
+    {
+     "method": "high road",
+     "uses": [],
+     "cheapestPlan": 3
+    },
+    {
+     "method": "low road, stone fills the pit",
+     "uses": [
+      "stone"
+     ],
+     "cheapestPlan": 3
+    },
+    {
+     "method": "low road, cannonballs fill the pit",
+     "uses": [
+      "cannonballs"
+     ],
+     "cheapestPlan": 4
+    },
+    {
+     "method": "half the high road, then down to the basin",
+     "uses": [],
+     "cheapestPlan": null
+    },
+    {
+     "method": "low road, the gem leaps the empty pit",
+     "uses": [],
+     "cheapestPlan": 4
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "resource": "stone",
+   "scarce": true,
+   "usableFor": [
+    "route home (low road, stone fills the pit)"
+   ],
+   "competing": false,
+   "winsUsingItTwice": 0
+  },
+  {
+   "resource": "cannonballs",
+   "scarce": false,
+   "usableFor": [
+    "open the gate (batter the gate down)",
+    "route home (low road, cannonballs fill the pit)"
+   ],
+   "competing": false,
+   "winsUsingItTwice": 2
+  }
+ ],
+ "competingResources": [],
+ "contextSensitiveTargets": [
+  "railL",
+  "railR",
+  "chock",
+  "stone",
+  "gate",
+  "terrace",
+  "pitFloor",
+  "shot1",
+  "shot2"
+ ],
+ "targetsWithAnEffect": 15,
+ "strongStates": 133,
+ "consequentialDecisions": 131,
+ "plausibleWrongMoves": {
+  "costs a shot": "6%",
+  "ends ★★★": "91%",
+  "gem lost": "3%"
+ },
+ "plausibleWrongMoveCount": 548,
+ "startMoves": {
+  "causeway": "costs a shot",
+  "hill": "costs a shot",
+  "railL": "costs a shot",
+  "railR": "costs a shot",
+  "chock": "costs a shot",
+  "stone": "costs a shot",
+  "gate": "right",
+  "terrace": "costs a shot",
+  "gem": "ends ★★★",
+  "pitFloor": "costs a shot"
+ },
+ "visibleAtStart": [
+  "basinL",
+  "causeway",
+  "hill",
+  "railL",
+  "railR",
+  "chock",
+  "stone",
+  "gate",
+  "terrace",
+  "gem",
+  "pitFloor"
+ ],
+ "routeWindows": [
+  {
+   "methods": "batter the gate down | high road",
+   "cost": 3,
+   "route": [
+    44.5,
+    34,
+    44
+   ],
+   "targets": [
+    "gate",
+    "railR",
+    "gate"
+   ],
+   "windows": [
+    {
+     "target": "gate",
+     "width": 5,
+     "fine": false
+    },
+    {
+     "target": "railR",
+     "width": 1.5,
+     "fine": false
+    },
+    {
+     "target": "gate",
+     "width": 5.5,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "25/27",
+   "narrowest": 1.5,
+   "effects": [
+    {
+     "shot": 44.5,
+     "hit": "gate",
+     "set": []
+    },
+    {
+     "shot": 34,
+     "hit": "railR",
+     "set": [
+      {
+       "body": "stone",
+       "moved": 18.5,
+       "turned": 185,
+       "broke": false,
+       "from": 2.6,
+       "linkedByJoint": false
+      },
+      {
+       "body": "chock",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 44,
+     "hit": "gate",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 24.7,
+       "turned": 2201,
+       "broke": false,
+       "from": 1.1,
+       "linkedByJoint": false
+      },
+      {
+       "body": "stone",
+       "moved": 1.8,
+       "turned": 111,
+       "broke": false,
+       "from": 24.1,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "methods": "batter the gate down | low road, stone fills the pit",
+   "cost": 3,
+   "route": [
+    44.5,
+    75,
+    44
+   ],
+   "targets": [
+    "gate",
+    "railR",
+    "gate"
+   ],
+   "windows": [
+    {
+     "target": "gate",
+     "width": 5,
+     "fine": false
+    },
+    {
+     "target": "railR",
+     "width": 1.5,
+     "fine": false
+    },
+    {
+     "target": "gate",
+     "width": 5.5,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "9/27",
+   "narrowest": 1.5,
+   "effects": [
+    {
+     "shot": 44.5,
+     "hit": "gate",
+     "set": []
+    },
+    {
+     "shot": 75,
+     "hit": "railR",
+     "set": [
+      {
+       "body": "stone",
+       "moved": 9.6,
+       "turned": 6,
+       "broke": false,
+       "from": 2.7,
+       "linkedByJoint": false
+      },
+      {
+       "body": "railR",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 44,
+     "hit": "gate",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 25.2,
+       "turned": 2417,
+       "broke": false,
+       "from": 1.1,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "methods": "batter the gate down | low road, the gem leaps the empty pit",
+   "cost": 4,
+   "route": [
+    34,
+    79.5,
+    44,
+    44
+   ],
+   "targets": [
+    "railR",
+    "railL",
+    "gate",
+    "gate"
+   ],
+   "windows": [
+    {
+     "target": "railR",
+     "width": 1.5,
+     "fine": false
+    },
+    {
+     "target": "railL",
+     "width": 7.5,
+     "fine": false
+    },
+    {
+     "target": "gate",
+     "width": 5.5,
+     "fine": false
+    },
+    {
+     "target": "gate",
+     "width": 5.5,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "24/24",
+   "narrowest": 1.5,
+   "effects": [
+    {
+     "shot": 34,
+     "hit": "railR",
+     "set": [
+      {
+       "body": "stone",
+       "moved": 16,
+       "turned": 749,
+       "broke": false,
+       "from": 2.6,
+       "linkedByJoint": false
+      },
+      {
+       "body": "chock",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 79.5,
+     "hit": "railL",
+     "set": [
+      {
+       "body": "stone",
+       "moved": 0.7,
+       "turned": 42,
+       "broke": false,
+       "from": 8.5,
+       "linkedByJoint": false
+      },
+      {
+       "body": "railL",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 44,
+     "hit": "gate",
+     "set": [
+      {
+       "body": "stone",
+       "moved": 0.4,
+       "turned": 25,
+       "broke": false,
+       "from": 22.2,
+       "linkedByJoint": false
+      }
+     ]
+    },
+    {
+     "shot": 44,
+     "hit": "gate",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 24.9,
+       "turned": 2367,
+       "broke": false,
+       "from": 1.1,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "methods": "batter the gate down | low road, cannonballs fill the pit",
+   "cost": 4,
+   "route": [
+    44.5,
+    72.5,
+    44.5,
+    34
+   ],
+   "targets": [
+    "gate",
+    "stone",
+    "gate",
+    "railR"
+   ],
+   "windows": [
+    {
+     "target": "gate",
+     "width": 5,
+     "fine": false
+    },
+    {
+     "target": "stone",
+     "width": 3,
+     "fine": false
+    },
+    {
+     "target": "gate",
+     "width": 5,
+     "fine": false
+    },
+    {
+     "target": "railR",
+     "width": 1.5,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "12/24",
+   "narrowest": 1.5,
+   "effects": [
+    {
+     "shot": 44.5,
+     "hit": "gate",
+     "set": []
+    },
+    {
+     "shot": 72.5,
+     "hit": "stone",
+     "set": []
+    },
+    {
+     "shot": 44.5,
+     "hit": "gate",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 4.2,
+       "turned": 403,
+       "broke": false,
+       "from": 1.2,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 34,
+     "hit": "railR",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 19.3,
+       "turned": 1909,
+       "broke": false,
+       "from": 4.9,
+       "linkedByJoint": false
+      },
+      {
+       "body": "stone",
+       "moved": 18.1,
+       "turned": 1059,
+       "broke": false,
+       "from": 2.6,
+       "linkedByJoint": false
+      },
+      {
+       "body": "railR",
+       "broke": true,
+       "from": 0
+      },
+      {
+       "body": "chock",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "shortcuts": {
+  "winsInTwoOrFewer": [],
+  "unintendedFamilies": []
+ },
+ "discovery": [
+  {
+   "physical": "broke chock + broke gate + stone → basin",
+   "cost": 3,
+   "route": "gate > railR > gate",
+   "angles": [
+    44.5,
+    34,
+    44
+   ],
+   "winningStates": 54,
+   "designerFamilies": [
+    "batter the gate down | high road"
+   ],
+   "cannonballsEndedIn": [
+    "none",
+    "cannonballs in pit",
+    "cannonballs in terrace"
+   ],
+   "verdict": "matches the design model"
+  },
+  {
+   "physical": "broke gate + broke railR + stone → pit",
+   "cost": 3,
+   "route": "gate > railR > gate",
+   "angles": [
+    44.5,
+    75,
+    44
+   ],
+   "winningStates": 20,
+   "designerFamilies": [
+    "batter the gate down | low road, stone fills the pit"
+   ],
+   "cannonballsEndedIn": [
+    "cannonballs in hill",
+    "cannonballs in pit",
+    "cannonballs in hill, cannonballs in pit",
+    "cannonballs in hill, cannonballs in terrace",
+    "cannonballs in pit, cannonballs in terrace"
+   ],
+   "verdict": "matches the design model"
+  },
+  {
+   "physical": "broke chock + broke gate + broke railL + stone → basin",
+   "cost": 4,
+   "route": "railR > railL > gate > gate",
+   "angles": [
+    34,
+    79.5,
+    44,
+    44
+   ],
+   "winningStates": 2,
+   "designerFamilies": [
+    "batter the gate down | low road, the gem leaps the empty pit"
+   ],
+   "cannonballsEndedIn": [
+    "none"
+   ],
+   "verdict": "matches the design model"
+  },
+  {
+   "physical": "broke chock + broke gate + broke railR + stone → pit",
+   "cost": 4,
+   "route": "stone > gate > chock > gate",
+   "angles": [
+    39.5,
+    44.5,
+    36,
+    44
+   ],
+   "winningStates": 8,
+   "designerFamilies": [
+    "batter the gate down | low road, stone fills the pit"
+   ],
+   "cannonballsEndedIn": [
+    "cannonballs in pit",
+    "cannonballs in hill",
+    "cannonballs in hill, cannonballs in pit"
+   ],
+   "verdict": "matches the design model"
+  },
+  {
+   "physical": "broke chock + broke gate + broke railL + stone → pit",
+   "cost": 4,
+   "route": "gate > gate > railL > chock",
+   "angles": [
+    44.5,
+    44.5,
+    79.5,
+    36
+   ],
+   "winningStates": 1,
+   "designerFamilies": [
+    "batter the gate down | low road, stone fills the pit"
+   ],
+   "cannonballsEndedIn": [
+    "cannonballs in pit"
+   ],
+   "verdict": "matches the design model"
+  },
+  {
+   "physical": "broke chock + broke gate + broke railR + stone → basin",
+   "cost": 4,
+   "route": "gate > stone > gate > railR",
+   "angles": [
+    44.5,
+    72.5,
+    44.5,
+    34
+   ],
+   "winningStates": 2,
+   "designerFamilies": [
+    "batter the gate down | low road, cannonballs fill the pit"
+   ],
+   "cannonballsEndedIn": [
+    "cannonballs in pit"
+   ],
+   "verdict": "matches the design model"
+  },
+  {
+   "physical": "broke gate + broke railL + broke railR + stone → pit",
+   "cost": 4,
+   "route": "gate > railR > railL > gate",
+   "angles": [
+    44.5,
+    75,
+    79.5,
+    44
+   ],
+   "winningStates": 5,
+   "designerFamilies": [
+    "batter the gate down | low road, stone fills the pit"
+   ],
+   "cannonballsEndedIn": [
+    "cannonballs in hill",
+    "cannonballs in pit"
+   ],
+   "verdict": "matches the design model"
+  }
+ ],
+ "designFamiliesSplit": [
+  {
+   "designFamily": "batter the gate down | low road, stone fills the pit",
+   "physicalStrategies": 4
+  }
+ ],
+ "searchBounds": {
+  "depth": 4,
+  "targets": "every part the aim preview can hit (1°–89°, 0.5° steps, windows ≥ 1°) except [\"table\",\"tableL\",\"wallL\",\"wallR\"], fired at each window centre plus quarter points on pitL",
+  "merging": "states merge when the level's state signature matches (broken parts with damage in thirds, listed bodies to 1 m, mechanism angles, cannonballs per zone)",
+  "notSearched": "plans longer than 4 shots; angles between window centres and quarter points; power is fixed in this game"
+ },
+ "mistakeProbes": [
+  {
+   "after": "railL",
+   "where": "first shot",
+   "bestBefore": 3,
+   "result": "best finish 3 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 0
+  },
+  {
+   "after": "railR",
+   "where": "first shot",
+   "bestBefore": 3,
+   "result": "best finish 3 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 0
+  },
+  {
+   "after": "stone",
+   "where": "first shot",
+   "bestBefore": 3,
+   "result": "best finish 4 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "gate > railL",
+   "where": "after gate",
+   "bestBefore": 3,
+   "result": "best finish 3 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 0
+  },
+  {
+   "after": "gate > stone",
+   "where": "after gate",
+   "bestBefore": 3,
+   "result": "best finish 4 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "railR > railR",
+   "where": "after railR",
+   "bestBefore": 4,
+   "result": "no win within 6 shots (plan-relevant targets only), and the level does not say it is lost",
+   "recoverable": false,
+   "announced": false,
+   "extraShots": null
+  }
+ ],
+ "mistakeCosts": {
+  "+1 shot": 5,
+  "no win found (silent)": 1
+ },
+ "readabilityRisks": [
+  {
+   "risk": "narrow target",
+   "detail": "railR is 1.5° wide on a ★★★ plan (batter the gate down | high road)"
+  },
+  {
+   "risk": "effect far from the impact",
+   "detail": "hitting gate moves stone 22.2–24.1 m from the impact, with no joint linking them (through falling, rolling or floating bodies)"
+  },
+  {
+   "risk": "narrow target",
+   "detail": "railR is 1.5° wide on a ★★★ plan (batter the gate down | low road, stone fills the pit)"
+  },
+  {
+   "risk": "narrow target",
+   "detail": "railR is 1.5° wide on a ★★★ plan (batter the gate down | low road, the gem leaps the empty pit)"
+  },
+  {
+   "risk": "effect far from the impact",
+   "detail": "hitting railL moves stone 8.5 m from the impact, with no joint linking them (through falling, rolling or floating bodies)"
+  },
+  {
+   "risk": "narrow target",
+   "detail": "railR is 1.5° wide on a ★★★ plan (batter the gate down | low road, cannonballs fill the pit)"
+  },
+  {
+   "risk": "silent dead end",
+   "detail": "after railR > railR no win was found within the probe, but the level does not tell the player"
+  }
+ ],
+ "contextSensitiveWithConsequence": [
+  "railR"
+ ],
+ "diagnostics": [
+  {
+   "name": "Minimal strategy families",
+   "status": "ok",
+   "value": 4,
+   "note": "M24 has 5. One or two usually means a single intended answer."
+  },
+  {
+   "name": "Different costs between plans",
+   "status": "ok",
+   "value": "3, 4 shots",
+   "note": "When every plan costs the same, choosing between them carries no stakes."
+  },
+  {
+   "name": "Scarce resource with competing uses",
+   "status": "watch",
+   "value": "none",
+   "note": "M24's central decision: where to spend the great stone."
+  },
+  {
+   "name": "Context-sensitive targets whose wrong use costs 2+ shots or the plan",
+   "status": "watch",
+   "value": "railR",
+   "note": "Right in one situation, costly in another: the player must read the state. (9 targets are right somewhere and wrong somewhere, at any cost.)"
+  },
+  {
+   "name": "Probed mistakes costing 2+ shots, the plan or the gem",
+   "status": "watch",
+   "value": "1 of 6 (5 +1 shot, 1 no win found (silent))",
+   "note": "If every mistake costs one shot, decisions carry little weight."
+  },
+  {
+   "name": "Some probed mistakes are recoverable",
+   "status": "ok",
+   "value": "5 of 6",
+   "note": "Players learn more from mistakes they can still recover from."
+  },
+  {
+   "name": "★★★ plans needing a target under 3°",
+   "status": "watch",
+   "value": "4 of 4",
+   "note": "Precision should decide at most the cleverest plan."
+  },
+  {
+   "name": "Unintended shortcuts",
+   "status": "ok",
+   "value": "0 two-shot wins, 0 unintended families",
+   "note": ""
+  },
+  {
+   "name": "Readability risks flagged",
+   "status": "info",
+   "value": 7,
+   "note": "Risks to check in playtesting, not verdicts."
+  },
+  {
+   "name": "Winning shot sequences found (not a depth measure)",
+   "status": "info",
+   "value": 92,
+   "note": "Reported only to show it is NOT depth: it mostly counts reorderings and wasted shots."
+  }
+ ],
+ "seconds": 249
+}

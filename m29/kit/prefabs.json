@@ -1,0 +1,638 @@
+{
+  "format": "core-cracker-prefabs",
+  "version": 1,
+  "doc": "Reusable physical components for the Core Cracker parts kit. Each prefab is a recipe: parameters (with defaults; null = required), optional derived values ('let'), and an ordered 'build' list of bodies and joints. Values may be numbers or '=expressions' (see kit/expr.js). Bare names are this part's parameters and derived values, 'key.prop' reads a body built earlier in the same recipe, and '@other.name' reads another part. Body names default to the patterns below with {id} replaced by the part id; a level may rename any body with 'names'. 'surfaces' are top edges other parts can rest on; 'anchors' are named points other parts can attach to. Roles describe what the component is FOR, for the scorecard and the future Workshop palette.",
+  "prefabs": {
+    "sunkBasin": {
+      "doc": "The table with the collection basin sunk into it, plus the board's side walls. The basin is where the gem must come to rest.",
+      "roles": [
+        "goal"
+      ],
+      "params": {
+        "x0": null,
+        "x1": null,
+        "pit": null,
+        "lip": null,
+        "wall": 0.4
+      },
+      "build": [
+        {
+          "key": "table",
+          "name": "table",
+          "prim": "box",
+          "x": "=(x1 + W + 1) / 2",
+          "y": "=FLOOR + 1",
+          "w": "=W + 1 - x1",
+          "h": 2,
+          "static": true,
+          "mat": "stone",
+          "kind": "table"
+        },
+        {
+          "key": "tableL",
+          "name": "tableL",
+          "prim": "box",
+          "x": "=(x0 - 1) / 2",
+          "y": "=FLOOR + 1",
+          "w": "=x0 + 1",
+          "h": 2,
+          "static": true,
+          "mat": "stone",
+          "kind": "table"
+        },
+        {
+          "key": "pit",
+          "name": "pitFloor",
+          "prim": "box",
+          "x": "=(x0 + x1) / 2",
+          "y": "=pit + 0.5",
+          "w": "=x1 - x0",
+          "h": 1,
+          "static": true,
+          "mat": "stone",
+          "kind": "table"
+        },
+        {
+          "key": "wallL",
+          "name": "wallL",
+          "prim": "box",
+          "x": -0.5,
+          "y": "=H / 2",
+          "w": 1,
+          "h": "=H * 3",
+          "static": true,
+          "mat": "stone",
+          "kind": "hidden"
+        },
+        {
+          "key": "wallR",
+          "name": "wallR",
+          "prim": "box",
+          "x": "=W + 0.5",
+          "y": "=H / 2",
+          "w": 1,
+          "h": "=H * 3",
+          "static": true,
+          "mat": "stone",
+          "kind": "hidden"
+        },
+        {
+          "key": "rim",
+          "name": "basinL",
+          "prim": "box",
+          "x": "=x0 - wall / 2",
+          "y": "=(lip + FLOOR) / 2",
+          "w": "=wall",
+          "h": "=FLOOR - lip",
+          "static": true,
+          "mat": "stone",
+          "kind": "stone"
+        }
+      ]
+    },
+    "ground": {
+      "doc": "A solid piece of terrain: a straight top edge from (x0, y0) to (x1, y1), filled down to the table. Other parts can rest on its top surface.",
+      "roles": [
+        "terrain"
+      ],
+      "params": {
+        "x0": null,
+        "y0": null,
+        "x1": null,
+        "y1": null,
+        "base": "=FLOOR",
+        "group": 0
+      },
+      "surfaces": {
+        "surface": [
+          "=x0",
+          "=y0",
+          "=x1",
+          "=y1"
+        ]
+      },
+      "build": [
+        {
+          "key": "body",
+          "name": "{id}",
+          "prim": "poly",
+          "x": 0,
+          "y": 0,
+          "points": [
+            [
+              "=x0",
+              "=base"
+            ],
+            [
+              "=x0",
+              "=y0"
+            ],
+            [
+              "=x1",
+              "=y1"
+            ],
+            [
+              "=x1",
+              "=base"
+            ]
+          ],
+          "static": true,
+          "mat": "stone",
+          "kind": "stone",
+          "group": "=group"
+        }
+      ]
+    },
+    "block": {
+      "doc": "A plain stone block (static unless 'static' is false): sills, trench floors, slot floors.",
+      "roles": [
+        "terrain"
+      ],
+      "params": {
+        "x": null,
+        "y": null,
+        "w": null,
+        "h": null,
+        "group": 0,
+        "static": true,
+        "mat": "stone",
+        "kind": "stone"
+      },
+      "build": [
+        {
+          "key": "body",
+          "name": "{id}",
+          "prim": "box",
+          "x": "=x",
+          "y": "=y",
+          "w": "=w",
+          "h": "=h",
+          "static": "=static",
+          "mat": "=mat",
+          "kind": "=kind",
+          "group": "=group"
+        }
+      ]
+    },
+    "ravine": {
+      "doc": "A gap the gem cannot roll across: a stone trench floor, and a stone sill on the near lip for a lowered bridge to rest on. Its lips are the ends of the grounds on either side.",
+      "roles": [
+        "obstacle"
+      ],
+      "params": {
+        "x0": null,
+        "x1": null,
+        "bottom": null,
+        "yL": null,
+        "yR": null,
+        "sill": {
+          "dx": -0.7,
+          "dy": 0.1,
+          "w": 0.6,
+          "h": 0.4
+        },
+        "group": -7
+      },
+      "build": [
+        {
+          "key": "sill",
+          "name": "sill",
+          "prim": "box",
+          "x": "=x0 + sill.dx",
+          "y": "=yL + sill.dy",
+          "w": "=sill.w",
+          "h": "=sill.h",
+          "static": true,
+          "mat": "stone",
+          "kind": "stone"
+        },
+        {
+          "key": "floor",
+          "name": "{id}L",
+          "prim": "box",
+          "x": "=(x0 + x1) / 2",
+          "y": "=(bottom + FLOOR) / 2",
+          "w": "=x1 - x0",
+          "h": "=FLOOR - bottom",
+          "static": true,
+          "mat": "stone",
+          "kind": "stone",
+          "group": "=group"
+        }
+      ]
+    },
+    "crane": {
+      "doc": "A lever crane on a stone post: a counterweight on the short arm holds the long arm up; a bucket near the long arm's end tips it down when enough weight lands in it. Anything hung from its rod point moves with it.",
+      "roles": [
+        "receiver"
+      ],
+      "main": "beam",
+      "params": {
+        "x": null,
+        "py": null,
+        "postTop": null,
+        "postBase": null,
+        "postW": 0.7,
+        "left": 6.8,
+        "right": 2.8,
+        "t": 0.35,
+        "density": 0.6,
+        "counter": 9.0,
+        "damping": 1.5,
+        "bucket": [
+          3.9,
+          6.0
+        ],
+        "bucketH": 1.2,
+        "tilt": 12,
+        "rodAt": 4.0,
+        "group": -3
+      },
+      "let": {
+        "a": "=tilt * D2R"
+      },
+      "anchors": {
+        "rod": [
+          "=-rodAt",
+          0
+        ]
+      },
+      "build": [
+        {
+          "key": "post",
+          "name": "{id}Post",
+          "prim": "box",
+          "x": "=x",
+          "y": "=(postTop + postBase) / 2",
+          "w": "=postW",
+          "h": "=postBase - postTop",
+          "static": true,
+          "mat": "stone",
+          "kind": "post",
+          "group": "=group"
+        },
+        {
+          "key": "beam",
+          "name": "{id}",
+          "prim": "compound",
+          "x": "=x",
+          "y": "=py",
+          "angle": "=a",
+          "density": "=density",
+          "kind": "lever",
+          "group": "=group",
+          "angularDamping": "=damping",
+          "art": {
+            "scoops": [
+              [
+                "=-(bucket.0 + bucket.1) / 2",
+                "=bucket.1 - bucket.0",
+                "=bucketH"
+              ]
+            ]
+          },
+          "shapes": [
+            [
+              "=left + right",
+              "=t",
+              "=(right - left) / 2",
+              0
+            ],
+            [
+              0.15,
+              "=bucketH",
+              "=-bucket.0",
+              "=-t / 2 - bucketH / 2"
+            ],
+            [
+              0.15,
+              "=bucketH",
+              "=-bucket.1",
+              "=-t / 2 - bucketH / 2"
+            ]
+          ]
+        },
+        {
+          "joint": "hinge",
+          "a": "post",
+          "b": "beam",
+          "at": [
+            "=x",
+            "=py"
+          ],
+          "enableLimit": true,
+          "lowerAngle": "=-2 * a",
+          "upperAngle": 0
+        },
+        {
+          "do": "neverSleep",
+          "body": "beam"
+        },
+        {
+          "key": "counterweight",
+          "name": "{id}Counterweight",
+          "prim": "box",
+          "x": "=wx(beam, right - 0.5, t / 2 + 0.35)",
+          "y": "=wy(beam, right - 0.5, t / 2 + 0.35)",
+          "w": 0.9,
+          "h": 0.7,
+          "mat": "iron",
+          "kind": "ballast",
+          "angle": "=a",
+          "group": "=group",
+          "density": "=counter / 0.63"
+        },
+        {
+          "joint": "weld",
+          "a": "counterweight",
+          "b": "beam",
+          "at": [
+            "=counterweight.x",
+            "=counterweight.y"
+          ],
+          "breakForce": 1000000000.0,
+          "name": "counterweight"
+        }
+      ]
+    },
+    "slidingGate": {
+      "doc": "A gate standing in a slot in the ground. It can only slide straight down, and an iron rod ties its top to a crane's rod point, so when the crane tips the gate sinks out of the way. Breakable.",
+      "roles": [
+        "barrier",
+        "fallback"
+      ],
+      "params": {
+        "crane": null,
+        "slot": null,
+        "x": null,
+        "groundY": null,
+        "t": 0.3,
+        "up": 1.3,
+        "below": 1.5,
+        "sink": 1.8,
+        "density": 1.5,
+        "hp": 70
+      },
+      "let": {
+        "gh": "=up + below",
+        "gy": "=groundY - up + gh / 2"
+      },
+      "build": [
+        {
+          "key": "body",
+          "name": "{id}",
+          "prim": "box",
+          "x": "=x",
+          "y": "=gy",
+          "w": "=t",
+          "h": "=gh",
+          "kind": "gate",
+          "density": "=density",
+          "hp": "=hp"
+        },
+        {
+          "joint": "prismatic",
+          "a": "=slot",
+          "b": "body",
+          "at": [
+            "=x",
+            "=gy"
+          ],
+          "axis": [
+            0,
+            1
+          ],
+          "enableLimit": true,
+          "lowerTranslation": -0.02,
+          "upperTranslation": "=sink"
+        },
+        {
+          "do": "neverSleep",
+          "body": "body"
+        },
+        {
+          "joint": "rod",
+          "a": "=crane",
+          "b": "body",
+          "localA": "=crane.rod",
+          "worldB": [
+            "=x",
+            "=groundY - up"
+          ]
+        }
+      ]
+    },
+    "gem": {
+      "doc": "The gem the player must deliver to the basin.",
+      "roles": [
+        "gem"
+      ],
+      "params": {
+        "x": null,
+        "y": null,
+        "r": 0.6
+      },
+      "build": [
+        {
+          "key": "body",
+          "name": "{id}",
+          "prim": "ball",
+          "x": "=x",
+          "y": "=y",
+          "r": "=r",
+          "mat": "gem",
+          "kind": "gem"
+        }
+      ]
+    },
+    "ledge": {
+      "doc": "A breakable timber ledge, fixed in place, sloping very slightly from x0 to x1. Whatever rests on it falls when it breaks.",
+      "roles": [
+        "release"
+      ],
+      "params": {
+        "x0": null,
+        "x1": null,
+        "top": null,
+        "drop": 0.1,
+        "t": 0.8,
+        "hp": 30,
+        "group": -3
+      },
+      "let": {
+        "lga": "=atan2(-drop, x1 - x0)",
+        "llen": "=hypot(x1 - x0, drop)"
+      },
+      "surfaces": {
+        "surface": [
+          "=x0",
+          "=top + drop",
+          "=x1",
+          "=top"
+        ]
+      },
+      "build": [
+        {
+          "key": "body",
+          "name": "{id}",
+          "prim": "box",
+          "x": "=(x0 + x1) / 2 - sin(lga) * t / 2",
+          "y": "=top + drop / 2 + cos(lga) * t / 2",
+          "w": "=llen",
+          "h": "=t",
+          "static": true,
+          "kind": "rail",
+          "mat": "wood",
+          "angle": "=lga",
+          "group": "=group",
+          "hp": "=hp"
+        }
+      ]
+    },
+    "boulder": {
+      "doc": "A heavy stone ball resting on a surface. 'fit' chooses how its height is set: 'level' (radius above the surface) or 'slope' (radius / cos(slope), for a resting point on an incline).",
+      "roles": [
+        "resource"
+      ],
+      "params": {
+        "on": null,
+        "x": null,
+        "r": null,
+        "density": 2.5,
+        "friction": 0.8,
+        "fit": "level",
+        "gap": 0.01
+      },
+      "build": [
+        {
+          "key": "body",
+          "name": "{id}",
+          "prim": "ball",
+          "x": "=x",
+          "y": {
+            "level": "=surf(on, x) - r - gap",
+            "slope": "=surf(on, x) - r / cos(atan((on.y0 - on.y1) / (on.x1 - on.x0))) - gap"
+          },
+          "select": {
+            "y": "fit"
+          },
+          "r": "=r",
+          "mat": "rock",
+          "kind": "boulder",
+          "density": "=density",
+          "friction": "=friction"
+        }
+      ]
+    },
+    "post": {
+      "doc": "A short breakable timber post set into a surface (a chock under a stone, a curb holding stones back). Fixed in place until broken.",
+      "roles": [
+        "release"
+      ],
+      "params": {
+        "on": null,
+        "x": null,
+        "w": 0.45,
+        "h": 0.9,
+        "hp": 15,
+        "sink": 0.05,
+        "mat": "wood",
+        "kind": "chock"
+      },
+      "build": [
+        {
+          "key": "body",
+          "name": "{id}",
+          "prim": "box",
+          "x": "=x",
+          "y": "=surf(on, x) - h / 2 + sink",
+          "w": "=w",
+          "h": "=h",
+          "static": true,
+          "kind": "=kind",
+          "mat": "=mat",
+          "hp": "=hp"
+        }
+      ]
+    },
+    "drawbridge": {
+      "doc": "A drawbridge hinged on a lip, standing up and leaning back by 'lean' degrees. A basket is fixed to its far side; enough weight in it tips the bridge down across the gap. Breakable.",
+      "roles": [
+        "receiver",
+        "bridge"
+      ],
+      "params": {
+        "hingeOn": null,
+        "hx": null,
+        "hy": null,
+        "len": 4.45,
+        "t": 0.35,
+        "lean": 16,
+        "density": 5.0,
+        "hp": 70,
+        "basket": {
+          "at": 1.6,
+          "w": 1.8,
+          "h": 0.8
+        },
+        "openLimit": 95,
+        "group": -7
+      },
+      "let": {
+        "la": "=lean * D2R",
+        "hyb": "=hy + t / 2",
+        "by": "=-len / 2 + basket.at"
+      },
+      "build": [
+        {
+          "key": "body",
+          "name": "{id}",
+          "prim": "compound",
+          "x": "=hx + sin(la) * len / 2",
+          "y": "=hyb - cos(la) * len / 2",
+          "angle": "=la",
+          "density": "=density",
+          "kind": "drawbridge",
+          "group": "=group",
+          "hp": "=hp",
+          "art": {
+            "w": "=t",
+            "h": "=len"
+          },
+          "shapes": [
+            [
+              "=t",
+              "=len",
+              0,
+              0
+            ],
+            [
+              "=basket.w",
+              0.16,
+              "=-t / 2 - basket.w / 2",
+              "=by"
+            ],
+            [
+              0.16,
+              "=basket.h",
+              "=-t / 2 - basket.w + 0.08",
+              "=by - basket.h / 2 + 0.08"
+            ]
+          ]
+        },
+        {
+          "joint": "hinge",
+          "a": "=hingeOn",
+          "b": "body",
+          "at": [
+            "=hx",
+            "=hyb"
+          ],
+          "enableLimit": true,
+          "lowerAngle": "=-openLimit * D2R - la",
+          "upperAngle": 0
+        }
+      ]
+    }
+  }
+}

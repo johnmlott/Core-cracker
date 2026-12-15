@@ -1,0 +1,12 @@
+13:11:54 M29C (kit: c-two-roads.json): exhaustive search to 4 shots (the level's ★★★ threshold)
+13:11:55 {"depth":1,"states":13,"live":12,"sims":19,"sec":1}
+13:11:57 {"depth":2,"states":138,"live":125,"sims":242,"sec":3}
+13:12:17 {"depth":3,"states":1048,"live":903,"sims":2499,"sec":23}
+13:14:33 {"depth":4,"states":5780,"live":4624,"sims":18462,"sec":159}
+13:14:50 probe railL: best finish 3 shots (★★★)
+13:15:00 probe railR: best finish 3 shots (★★★)
+13:15:17 probe stone: best finish 4 shots (★★★)
+13:15:27 probe gate > railL: best finish 3 shots (★★★)
+13:15:51 probe gate > stone: best finish 4 shots (★★★)
+13:15:55 probe railR > railR: no win within 6 shots (plan-relevant targets only), and the level does not say it is lost
+13:16:03 done in 249 s → /home/claude/core-cracker/m29-dev/scorecards/c-two-roads.scorecard.md

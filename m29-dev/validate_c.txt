@@ -1,0 +1,19 @@
+PASS Stable: nothing moves in 30 s before the first shot  — max drift 0.00e+0
+PASS Strategy "batter the gate down | high road" wins in 3 shots, bit-identically twice
+PASS   …and the win is geometric: the gem rests inside the basin  — gem at 6.76, 19.80
+PASS Strategy "batter the gate down | low road, stone fills the pit" wins in 3 shots, bit-identically twice
+PASS   …and the win is geometric: the gem rests inside the basin  — gem at 6.21, 19.80
+PASS Strategy "batter the gate down | low road, the gem leaps the empty pit" wins in 4 shots, bit-identically twice
+PASS   …and the win is geometric: the gem rests inside the basin  — gem at 6.30, 19.28
+PASS Strategy "batter the gate down | low road, cannonballs fill the pit" wins in 4 shots, bit-identically twice
+PASS   …and the win is geometric: the gem rests inside the basin  — gem at 8.50, 19.79
+PASS Strategy "batter the gate down | high road" still wins when the player pauses between shots  — 0.5 s win, 1 s win, 2 s win, 4 s win
+PASS Strategy "batter the gate down | low road, stone fills the pit" still wins when the player pauses between shots  — 0.5 s win, 1 s win, 2 s win, 4 s win
+PASS Strategy "batter the gate down | low road, the gem leaps the empty pit" still wins when the player pauses between shots  — 0.5 s win, 1 s win, 2 s win, 4 s win
+PASS Strategy "batter the gate down | low road, cannonballs fill the pit" still wins when the player pauses between shots  — 0.5 s win, 1 s win, 2 s win, 4 s win
+PASS No one-shot win at any angle (1°–89°, every 0.25°)  — none
+PASS No two-shot win (scorecard: every hittable target, exhaustively)  — none
+PASS Shots are counted per firing and map to the level's own stars  — 3 shots → ★★★ (★★★ ≤ 4, ★★ ≤ 6)
+PASS Mistakes were probed (recoverable and not)  — railL: best finish 3 shots (★★★) | railR: best finish 3 shots (★★★) | stone: best finish 4 shots (★★★) | gate > railL: best finish 3 shots (★★★) | gate > stone: best finish 4 shots (★★★) | railR > railR: no win within 6 shots (plan-relevant targets only), and the level does not say it is lost
+
+17 passed, 0 failed

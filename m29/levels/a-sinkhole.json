@@ -1,0 +1,367 @@
+{
+ "format": "core-cracker-level",
+ "version": 1,
+ "id": "M29A",
+ "title": "The Sinkhole",
+ "goal": "Get the gem into the basin.",
+ "source": "M29 candidate A (competing uses).",
+ "maxShots": 10,
+ "stars": {
+  "three": 4,
+  "two": 6
+ },
+ "quietV": 0.004,
+ "parts": [
+  {
+   "id": "board",
+   "type": "sunkBasin",
+   "params": {
+    "x0": 5.6,
+    "x1": 10.4,
+    "pit": 20.4,
+    "lip": 18.2,
+    "wall": 0.4
+   }
+  },
+  {
+   "id": "causeway",
+   "type": "ground",
+   "params": {
+    "x0": "=@board.x1",
+    "y0": 18.3,
+    "x1": "=@sinkhole.x0",
+    "y1": "=@sinkhole.yL",
+    "group": -7
+   }
+  },
+  {
+   "id": "sinkhole",
+   "type": "ravine",
+   "params": {
+    "x0": 17.4,
+    "x1": 19.7,
+    "bottom": 18.0,
+    "yL": 16.6,
+    "yR": 16.0,
+    "sill": {
+     "dx": -0.7,
+     "dy": 0.35,
+     "w": 0.2,
+     "h": 0.2
+    }
+   }
+  },
+  {
+   "id": "hill",
+   "type": "ground",
+   "params": {
+    "x0": "=@sinkhole.x1",
+    "y0": "=@sinkhole.yR",
+    "x1": "=@gate.x - 0.22",
+    "y1": "=@terrace.y0 + 0.05",
+    "group": -7
+   }
+  },
+  {
+   "id": "terrace",
+   "type": "ground",
+   "params": {
+    "x0": "=@gate.x + 0.23",
+    "y0": 14.0,
+    "x1": 34.5,
+    "y1": 13.85,
+    "group": -3
+   }
+  },
+  {
+   "id": "slotFloor",
+   "type": "block",
+   "params": {
+    "x": "=(@hill.x1 + @terrace.x0) / 2",
+    "y": "=@terrace.y0 + 3.4 + 0.5",
+    "w": "=@terrace.x0 - @hill.x1",
+    "h": 1
+   }
+  },
+  {
+   "id": "crane",
+   "type": "crane",
+   "params": {
+    "x": 31.0,
+    "py": 10.3,
+    "postTop": 6.0,
+    "postBase": "=@terrace.y1",
+    "counter": 16.0
+   },
+   "names": {
+    "counterweight": "counterweight"
+   }
+  },
+  {
+   "id": "gate",
+   "type": "slidingGate",
+   "params": {
+    "crane": "@crane",
+    "slot": "@terrace",
+    "x": "=@crane.x - @crane.rodAt * cos(@crane.a)",
+    "groundY": "=@terrace.y0",
+    "hp": 100
+   }
+  },
+  {
+   "id": "gem",
+   "type": "gem",
+   "params": {
+    "x": "=@gate.x + @gate.t / 2 + 0.63",
+    "y": "=surf(@terrace.surface, @gate.x + 0.8) - 0.62"
+   }
+  },
+  {
+   "id": "ledge",
+   "type": "ledge",
+   "params": {
+    "x0": 20.6,
+    "x1": "=@crane.x - 0.35",
+    "top": 6.0,
+    "drop": 0.1,
+    "hp": 15
+   }
+  },
+  {
+   "id": "stone",
+   "type": "boulder",
+   "params": {
+    "on": "@ledge.surface",
+    "x": 26.1,
+    "r": 1.0,
+    "density": 7.0,
+    "friction": 0.7
+   }
+  },
+  {
+   "id": "chock",
+   "type": "post",
+   "params": {
+    "on": "@ledge.surface",
+    "x": "=@stone.x - @stone.r - w / 2 - 0.02",
+    "w": 0.45,
+    "h": 0.9,
+    "hp": 15,
+    "sink": 0.05
+   }
+  }
+ ],
+ "win": {
+  "type": "restInBasin",
+  "gem": "gem",
+  "basin": "@board",
+  "below": "=FLOOR - 1.4",
+  "maxSpeed": 1,
+  "steps": 20
+ },
+ "lose": [
+  {
+   "say": "The gem left the board.",
+   "body": "gem",
+   "inactive": true
+  },
+  {
+   "say": "The gem fell into the sinkhole.",
+   "body": "gem",
+   "xGt": "=@sinkhole.x0",
+   "xLt": "=@sinkhole.x1",
+   "yGt": "=max(@sinkhole.yL, @sinkhole.yR) + 0.7"
+  },
+  {
+   "say": "The gem bounced out of the basin.",
+   "body": "gem",
+   "xLt": "=@board.x0 - 0.3",
+   "yGt": "=FLOOR - 1.3"
+  }
+ ],
+ "analysis": {
+  "ignoreTargets": [
+   "table",
+   "tableL",
+   "wallL",
+   "wallR"
+  ],
+  "fineTargets": [
+   "crane",
+   "counterweight",
+   "sinkholeL"
+  ],
+  "zones": [
+   {
+    "name": "bucket",
+    "body": "crane",
+    "x": [
+     "=-@crane.bucket.1",
+     "=-@crane.bucket.0"
+    ],
+    "y": [
+     "=-@crane.bucketH - 1.5",
+     0
+    ]
+   },
+   {
+    "name": "sinkhole",
+    "x": [
+     "=@sinkhole.x0",
+     "=@sinkhole.x1"
+    ],
+    "y": [
+     "=@sinkhole.yR - 0.3",
+     null
+    ]
+   },
+   {
+    "name": "basin",
+    "x": [
+     "=@board.x0",
+     "=@board.x1"
+    ]
+   },
+   {
+    "name": "causeway",
+    "x": [
+     "=@board.x1",
+     "=@sinkhole.x0"
+    ]
+   },
+   {
+    "name": "hill",
+    "x": [
+     "=@sinkhole.x1",
+     "=@hill.x1"
+    ]
+   },
+   {
+    "name": "terrace",
+    "x": [
+     "=@hill.x1",
+     null
+    ]
+   }
+  ],
+  "state": {
+   "breakables": [
+    "gate",
+    "ledge",
+    "chock"
+   ],
+   "positions": [
+    "gem",
+    "stone"
+   ],
+   "angles": [
+    [
+     "crane",
+     6
+    ]
+   ]
+  },
+  "resources": [
+   {
+    "id": "stone",
+    "body": "stone",
+    "scarce": true
+   },
+   {
+    "id": "cannonballs",
+    "scarce": false
+   }
+  ],
+  "subgoals": [
+   {
+    "id": "open the gate",
+    "methods": [
+     {
+      "name": "batter the gate down",
+      "when": [
+       {
+        "broken": "gate"
+       }
+      ],
+      "uses": [
+       "cannonballs"
+      ]
+     },
+     {
+      "name": "stone into the crane bucket",
+      "when": [
+       {
+        "angleBelow": [
+         "crane",
+         0
+        ]
+       },
+       {
+        "zone": [
+         "stone",
+         "bucket"
+        ]
+       }
+      ],
+      "uses": [
+       "stone"
+      ]
+     },
+     {
+      "name": "cannonballs into the crane bucket",
+      "when": [
+       {
+        "angleBelow": [
+         "crane",
+         0
+        ]
+       }
+      ],
+      "uses": [
+       "cannonballs"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cross the sinkhole",
+    "methods": [
+     {
+      "name": "stone fills the sinkhole",
+      "when": [
+       {
+        "zone": [
+         "stone",
+         "sinkhole"
+        ]
+       }
+      ],
+      "uses": [
+       "stone"
+      ]
+     },
+     {
+      "name": "cannonballs fill the sinkhole",
+      "when": [
+       {
+        "ballsIn": [
+         "sinkhole",
+         1
+        ]
+       }
+      ],
+      "uses": [
+       "cannonballs"
+      ]
+     },
+     {
+      "name": "crossed some other way",
+      "when": [],
+      "uses": [],
+      "intended": false
+     }
+    ]
+   }
+  ]
+ }
+}

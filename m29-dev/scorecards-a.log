@@ -1,0 +1,10 @@
+13:16:03 M29A (kit: a-sinkhole.json): exhaustive search to 4 shots (the level's ★★★ threshold)
+13:16:04 {"depth":1,"states":11,"live":7,"sims":19,"sec":1}
+13:16:07 {"depth":2,"states":73,"live":55,"sims":149,"sec":5}
+13:16:26 {"depth":3,"states":401,"live":307,"sims":1239,"sec":23}
+13:18:31 {"depth":4,"states":1726,"live":1272,"sims":7568,"sec":149}
+13:20:03 probe crane: best finish 5 shots (★★)
+13:21:09 probe causeway > causeway: best finish 5 shots (★★)
+13:21:58 probe causeway > chock: best finish 5 shots (★★)
+13:22:26 probe chock > causeway: best finish 5 shots (★★)
+13:22:35 done in 392 s → /home/claude/core-cracker/m29-dev/scorecards/a-sinkhole.scorecard.md

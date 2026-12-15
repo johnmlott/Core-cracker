@@ -1,0 +1,208 @@
+{
+  "doc": "Scorecard analysis for the hand-written M26 The Sluice Lock, in the level-file vocabulary. Expressions read the level's own P block.",
+  "zones": [
+    {
+      "name": "on the pool raft",
+      "body": "poolRaft",
+      "x": [
+        "=-P.raft.w / 2",
+        "=P.raft.w / 2"
+      ],
+      "y": [
+        "=-P.raft.h / 2 - 1.0",
+        "=-P.raft.h / 2 + 0.05"
+      ]
+    },
+    {
+      "name": "on the lock raft",
+      "body": "lockRaft",
+      "x": [
+        "=-P.raft.w / 2",
+        "=P.raft.w / 2"
+      ],
+      "y": [
+        "=-P.raft.h / 2 - 1.0",
+        "=-P.raft.h / 2 + 0.05"
+      ]
+    },
+    {
+      "name": "basin",
+      "x": [
+        "=P.basin.x0",
+        "=P.basin.x1"
+      ],
+      "y": [
+        "=FLOOR - 1.6",
+        null
+      ]
+    },
+    {
+      "name": "pool",
+      "x": [
+        "=P.pool.x0",
+        "=P.pool.x1"
+      ]
+    },
+    {
+      "name": "lock",
+      "x": [
+        "=P.lock.x0",
+        "=P.lock.x1"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "pool water",
+      "scarce": true
+    },
+    {
+      "id": "cannonballs",
+      "scarce": false
+    }
+  ],
+  "subgoals": [
+    {
+      "id": "line up the pool raft",
+      "methods": [
+        {
+          "name": "upper spout lowers the pool",
+          "when": [
+            {
+              "broken": "spoutHi"
+            }
+          ],
+          "uses": [
+            "pool water"
+          ]
+        },
+        {
+          "name": "ballast cannonball on the raft",
+          "when": [
+            {
+              "ballsIn": [
+                "on the pool raft",
+                1
+              ]
+            }
+          ],
+          "uses": [
+            "cannonballs"
+          ]
+        },
+        {
+          "name": "ballast cannonball on the raft",
+          "when": [
+            {
+              "hit": "poolWall"
+            }
+          ],
+          "uses": [
+            "cannonballs"
+          ],
+          "note": "a lob off the pool wall that lands on the raft; the ball may roll off later"
+        },
+        {
+          "name": "ballast cannonball on the raft",
+          "when": [
+            {
+              "hit": "poolRaft"
+            }
+          ],
+          "uses": [
+            "cannonballs"
+          ]
+        },
+        {
+          "name": "push the gem with a shot",
+          "when": [
+            {
+              "hit": "gem"
+            }
+          ],
+          "uses": [
+            "cannonballs"
+          ],
+          "intended": false
+        },
+        {
+          "name": "lock gate opened first (pool drains to the sill)",
+          "when": [],
+          "uses": [
+            "pool water"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raise the Lock",
+      "methods": [
+        {
+          "name": "lower spout and equaliser",
+          "when": [
+            {
+              "broken": "spoutLo"
+            },
+            {
+              "broken": "equaliser"
+            }
+          ],
+          "uses": [
+            "pool water"
+          ],
+          "redundant": true
+        },
+        {
+          "name": "lower spout",
+          "when": [
+            {
+              "broken": "spoutLo"
+            }
+          ],
+          "uses": [
+            "pool water"
+          ]
+        },
+        {
+          "name": "equaliser",
+          "when": [
+            {
+              "broken": "equaliser"
+            }
+          ],
+          "uses": [
+            "pool water"
+          ]
+        },
+        {
+          "name": "neither",
+          "when": [],
+          "uses": [],
+          "intended": false
+        }
+      ]
+    },
+    {
+      "id": "leave the Lock",
+      "methods": [
+        {
+          "name": "break the exit gate",
+          "when": [
+            {
+              "broken": "exitGate"
+            }
+          ],
+          "uses": [
+            "cannonballs"
+          ]
+        },
+        {
+          "name": "other",
+          "when": [],
+          "uses": [],
+          "intended": false
+        }
+      ]
+    }
+  ]
+}

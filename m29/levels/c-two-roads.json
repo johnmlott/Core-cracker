@@ -1,0 +1,365 @@
+{
+ "format": "core-cracker-level",
+ "version": 1,
+ "id": "M29C",
+ "title": "The Two Roads",
+ "goal": "Get the gem into the basin.",
+ "source": "M29 candidate C (changing opportunities).",
+ "maxShots": 10,
+ "stars": {
+  "three": 4,
+  "two": 6
+ },
+ "quietV": 0.004,
+ "parts": [
+  {
+   "id": "board",
+   "type": "sunkBasin",
+   "params": {
+    "x0": 5.6,
+    "x1": 10.4,
+    "pit": 20.4,
+    "lip": 18.2,
+    "wall": 0.4
+   }
+  },
+  {
+   "id": "causeway",
+   "type": "ground",
+   "params": {
+    "x0": "=@board.x1",
+    "y0": 18.3,
+    "x1": "=@pit.x0",
+    "y1": "=@pit.yL",
+    "group": -7
+   }
+  },
+  {
+   "id": "pit",
+   "type": "ravine",
+   "params": {
+    "x0": 15.0,
+    "x1": 17.0,
+    "bottom": 18.2,
+    "yL": 16.6,
+    "yR": 16.4,
+    "sill": {
+     "dx": -0.7,
+     "dy": 0.35,
+     "w": 0.2,
+     "h": 0.2
+    }
+   }
+  },
+  {
+   "id": "hill",
+   "type": "ground",
+   "params": {
+    "x0": "=@pit.x1",
+    "y0": "=@pit.yR",
+    "x1": "=@terrace.x0",
+    "y1": 13.0,
+    "group": -7
+   }
+  },
+  {
+   "id": "terrace",
+   "type": "ground",
+   "params": {
+    "x0": 26.2,
+    "y0": 10.05,
+    "x1": 34.5,
+    "y1": 9.9,
+    "group": -3
+   }
+  },
+  {
+   "id": "gate",
+   "type": "post",
+   "params": {
+    "on": "@terrace.surface",
+    "x": "=@terrace.x0 + 2.2",
+    "w": 0.35,
+    "h": 1.7,
+    "hp": 70,
+    "sink": 0.1,
+    "kind": "gate"
+   }
+  },
+  {
+   "id": "gem",
+   "type": "gem",
+   "params": {
+    "x": "=@gate.x + @gate.w / 2 + 0.65",
+    "y": "=surf(@terrace.surface, @gate.x + 0.8) - 0.62"
+   }
+  },
+  {
+   "id": "railR",
+   "type": "ledge",
+   "params": {
+    "x0": 19.5,
+    "x1": "=@terrace.x0",
+    "top": "=@terrace.y0 + 0.02",
+    "drop": 2.2,
+    "t": 0.5,
+    "hp": 25
+   }
+  },
+  {
+   "id": "railL",
+   "type": "ledge",
+   "params": {
+    "x0": 11.5,
+    "x1": "=@railR.x0",
+    "top": "=@railR.top + @railR.drop",
+    "drop": 2.7,
+    "t": 0.5,
+    "hp": 25
+   }
+  },
+  {
+   "id": "stone",
+   "type": "boulder",
+   "params": {
+    "on": "@railR.surface",
+    "x": 22.8,
+    "r": 0.95,
+    "density": 5.0,
+    "friction": 0.7,
+    "fit": "slope"
+   }
+  },
+  {
+   "id": "chock",
+   "type": "post",
+   "params": {
+    "on": "@railR.surface",
+    "x": "=@stone.x - @stone.r - w / 2 - 0.05",
+    "w": 0.45,
+    "h": 0.9,
+    "hp": 25,
+    "sink": 0.15
+   }
+  }
+ ],
+ "win": {
+  "type": "restInBasin",
+  "gem": "gem",
+  "basin": "@board",
+  "below": "=FLOOR - 1.4",
+  "maxSpeed": 1,
+  "steps": 20
+ },
+ "lose": [
+  {
+   "say": "The gem left the board.",
+   "body": "gem",
+   "inactive": true
+  },
+  {
+   "say": "The gem fell into the pit.",
+   "body": "gem",
+   "xGt": "=@pit.x0",
+   "xLt": "=@pit.x1",
+   "yGt": "=max(@pit.yL, @pit.yR) + 0.7"
+  },
+  {
+   "say": "The gem bounced out of the basin.",
+   "body": "gem",
+   "xLt": "=@board.x0 - 0.3",
+   "yGt": "=FLOOR - 1.3"
+  }
+ ],
+ "analysis": {
+  "ignoreTargets": [
+   "table",
+   "tableL",
+   "wallL",
+   "wallR"
+  ],
+  "fineTargets": [
+   "pitL"
+  ],
+  "zones": [
+   {
+    "name": "pit",
+    "x": [
+     "=@pit.x0",
+     "=@pit.x1"
+    ],
+    "y": [
+     "=@pit.yR - 0.3",
+     null
+    ]
+   },
+   {
+    "name": "basin",
+    "x": [
+     "=@board.x0",
+     "=@board.x1"
+    ],
+    "y": [
+     17.0,
+     null
+    ]
+   },
+   {
+    "name": "high road",
+    "x": [
+     "=@railL.x0",
+     "=@railR.x1"
+    ],
+    "y": [
+     null,
+     15.3
+    ]
+   },
+   {
+    "name": "causeway",
+    "x": [
+     "=@board.x1",
+     "=@pit.x0"
+    ]
+   },
+   {
+    "name": "hill",
+    "x": [
+     "=@pit.x1",
+     "=@terrace.x0"
+    ]
+   },
+   {
+    "name": "terrace",
+    "x": [
+     "=@terrace.x0",
+     null
+    ]
+   }
+  ],
+  "state": {
+   "breakables": [
+    "gate",
+    "railR",
+    "railL",
+    "chock"
+   ],
+   "positions": [
+    "gem",
+    "stone"
+   ],
+   "angles": []
+  },
+  "resources": [
+   {
+    "id": "stone",
+    "body": "stone",
+    "scarce": true
+   },
+   {
+    "id": "cannonballs",
+    "scarce": false
+   }
+  ],
+  "subgoals": [
+   {
+    "id": "open the gate",
+    "methods": [
+     {
+      "name": "batter the gate down",
+      "when": [
+       {
+        "broken": "gate"
+       }
+      ],
+      "uses": [
+       "cannonballs"
+      ]
+     },
+     {
+      "name": "other",
+      "when": [],
+      "uses": [],
+      "intended": false
+     }
+    ]
+   },
+   {
+    "id": "route home",
+    "methods": [
+     {
+      "name": "high road",
+      "when": [
+       {
+        "notBroken": "railR"
+       },
+       {
+        "notBroken": "railL"
+       }
+      ],
+      "uses": []
+     },
+     {
+      "name": "low road, stone fills the pit",
+      "when": [
+       {
+        "zone": [
+         "stone",
+         "pit"
+        ]
+       }
+      ],
+      "uses": [
+       "stone"
+      ]
+     },
+     {
+      "name": "low road, cannonballs fill the pit",
+      "when": [
+       {
+        "ballsIn": [
+         "pit",
+         1
+        ]
+       }
+      ],
+      "uses": [
+       "cannonballs"
+      ]
+     },
+     {
+      "name": "half the high road, then down to the basin",
+      "when": [
+       {
+        "notBroken": "railL"
+       }
+      ],
+      "uses": []
+     },
+     {
+      "name": "low road, the gem leaps the empty pit",
+      "when": [
+       {
+        "broken": "railL"
+       },
+       {
+        "notZone": [
+         "stone",
+         "pit"
+        ]
+       }
+      ],
+      "uses": [],
+      "note": "added after the solver found it: from the end of a broken high road the gem flies across the empty pit"
+     },
+     {
+      "name": "other",
+      "when": [],
+      "uses": [],
+      "intended": false
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,586 @@
+{
+ "level": "M29A (kit: a-sinkhole.json)",
+ "stars": {
+  "three": 4,
+  "two": 6
+ },
+ "maxShots": 10,
+ "horizon": 4,
+ "statesExplored": 1726,
+ "shotsSimulated": 7568,
+ "minimumShots": 4,
+ "winningStatesNaive": 2,
+ "families": [
+  {
+   "methods": {
+    "open the gate": "stone into the crane bucket",
+    "cross the sinkhole": "cannonballs fill the sinkhole"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 1,
+   "unintended": [],
+   "redundant": false
+  },
+  {
+   "methods": {
+    "open the gate": "cannonballs into the crane bucket",
+    "cross the sinkhole": "stone fills the sinkhole"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 1,
+   "unintended": [],
+   "redundant": false
+  }
+ ],
+ "minimalFamilies": 2,
+ "minimalFamilyCosts": [
+  4
+ ],
+ "familiesEarning3Stars": 2,
+ "methods": [
+  {
+   "subgoal": "open the gate",
+   "methods": [
+    {
+     "method": "batter the gate down",
+     "uses": [
+      "cannonballs"
+     ],
+     "cheapestPlan": null
+    },
+    {
+     "method": "stone into the crane bucket",
+     "uses": [
+      "stone"
+     ],
+     "cheapestPlan": 4
+    },
+    {
+     "method": "cannonballs into the crane bucket",
+     "uses": [
+      "cannonballs"
+     ],
+     "cheapestPlan": 4
+    }
+   ]
+  },
+  {
+   "subgoal": "cross the sinkhole",
+   "methods": [
+    {
+     "method": "stone fills the sinkhole",
+     "uses": [
+      "stone"
+     ],
+     "cheapestPlan": 4
+    },
+    {
+     "method": "cannonballs fill the sinkhole",
+     "uses": [
+      "cannonballs"
+     ],
+     "cheapestPlan": 4
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "resource": "stone",
+   "scarce": true,
+   "usableFor": [
+    "open the gate (stone into the crane bucket)",
+    "cross the sinkhole (stone fills the sinkhole)"
+   ],
+   "competing": true,
+   "winsUsingItTwice": 0,
+   "spendOptions": [
+    {
+     "on": "open the gate",
+     "cheapestPlan": 4
+    },
+    {
+     "on": "cross the sinkhole",
+     "cheapestPlan": 4
+    }
+   ],
+   "exclusive": true
+  },
+  {
+   "resource": "cannonballs",
+   "scarce": false,
+   "usableFor": [
+    "open the gate (batter the gate down, cannonballs into the crane bucket)",
+    "cross the sinkhole (cannonballs fill the sinkhole)"
+   ],
+   "competing": false,
+   "winsUsingItTwice": 0
+  }
+ ],
+ "competingResources": [
+  "stone"
+ ],
+ "contextSensitiveTargets": [
+  "causeway",
+  "gate",
+  "crane",
+  "ledge",
+  "chock",
+  "shot3"
+ ],
+ "targetsWithAnEffect": 12,
+ "strongStates": 10,
+ "consequentialDecisions": 8,
+ "plausibleWrongMoves": {
+  "ends ★★★": "88%",
+  "gem lost": "12%"
+ },
+ "plausibleWrongMoveCount": 34,
+ "startMoves": {
+  "causeway": "right",
+  "hill": "ends ★★★",
+  "gate": "right",
+  "cranePost": "ends ★★★",
+  "crane": "ends ★★★",
+  "ledge": "gem lost",
+  "chock": "right",
+  "stone": "ends ★★★",
+  "sinkholeL": "right",
+  "pitFloor": "ends ★★★"
+ },
+ "visibleAtStart": [
+  "basinL",
+  "causeway",
+  "hill",
+  "gate",
+  "cranePost",
+  "crane",
+  "ledge",
+  "chock",
+  "stone",
+  "sinkholeL",
+  "pitFloor"
+ ],
+ "routeWindows": [
+  {
+   "methods": "stone into the crane bucket | cannonballs fill the sinkhole",
+   "cost": 4,
+   "route": [
+    14.5,
+    32,
+    43.5,
+    70.5
+   ],
+   "targets": [
+    "causeway",
+    "gate",
+    "crane",
+    "ledge"
+   ],
+   "windows": [
+    {
+     "target": "causeway",
+     "width": 8,
+     "fine": false
+    },
+    {
+     "target": "gate",
+     "width": 4,
+     "fine": false
+    },
+    {
+     "target": "crane",
+     "width": 6,
+     "fine": false
+    },
+    {
+     "target": "ledge",
+     "width": 6,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "2/24",
+   "narrowest": 4,
+   "effects": [
+    {
+     "shot": 14.5,
+     "hit": "causeway",
+     "set": []
+    },
+    {
+     "shot": 32,
+     "hit": "gate",
+     "set": []
+    },
+    {
+     "shot": 43.5,
+     "hit": "crane",
+     "set": []
+    },
+    {
+     "shot": 70.5,
+     "hit": "ledge",
+     "set": [
+      {
+       "body": "crane",
+       "moved": 0,
+       "turned": 26,
+       "broke": false,
+       "from": 9.9,
+       "linkedByJoint": false
+      },
+      {
+       "body": "counterweight",
+       "moved": 1,
+       "turned": 26,
+       "broke": false,
+       "from": 12.3,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gate",
+       "moved": 1.8,
+       "turned": 0,
+       "broke": false,
+       "from": 9.5,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gem",
+       "moved": 22.6,
+       "turned": 2257,
+       "broke": false,
+       "from": 9.3,
+       "linkedByJoint": false
+      },
+      {
+       "body": "stone",
+       "moved": 4.9,
+       "turned": 4,
+       "broke": false,
+       "from": 4.2,
+       "linkedByJoint": false
+      },
+      {
+       "body": "ledge",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "methods": "cannonballs into the crane bucket | stone fills the sinkhole",
+   "cost": 4,
+   "route": [
+    53,
+    60,
+    67,
+    66.5
+   ],
+   "targets": [
+    "chock",
+    "ledge",
+    "crane",
+    "shot3"
+   ],
+   "windows": [
+    {
+     "target": "chock",
+     "width": 3,
+     "fine": false
+    },
+    {
+     "target": "ledge",
+     "width": 27,
+     "fine": false
+    },
+    {
+     "target": "crane",
+     "width": 7,
+     "fine": false
+    },
+    {
+     "target": "shot3",
+     "width": 1.5,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "24/24",
+   "narrowest": 1.5,
+   "effects": [
+    {
+     "shot": 53,
+     "hit": "chock",
+     "set": [
+      {
+       "body": "stone",
+       "moved": 13.9,
+       "turned": 478,
+       "broke": false,
+       "from": 1.5,
+       "linkedByJoint": false
+      },
+      {
+       "body": "chock",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 60,
+     "hit": "ledge",
+     "set": [
+      {
+       "body": "ledge",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 67,
+     "hit": "crane",
+     "set": []
+    },
+    {
+     "shot": 66.5,
+     "hit": "crane",
+     "set": [
+      {
+       "body": "crane",
+       "moved": 0,
+       "turned": 24,
+       "broke": false,
+       "from": 4.1,
+       "linkedByJoint": true
+      },
+      {
+       "body": "counterweight",
+       "moved": 1,
+       "turned": 24,
+       "broke": false,
+       "from": 6.5,
+       "linkedByJoint": true
+      },
+      {
+       "body": "gate",
+       "moved": 1.7,
+       "turned": 0,
+       "broke": false,
+       "from": 5.5,
+       "linkedByJoint": true
+      },
+      {
+       "body": "gem",
+       "moved": 22.6,
+       "turned": 2262,
+       "broke": false,
+       "from": 4.8,
+       "linkedByJoint": false
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "shortcuts": {
+  "winsInTwoOrFewer": [],
+  "unintendedFamilies": []
+ },
+ "discovery": [
+  {
+   "physical": "broke ledge + counterweight moved (-30°) + crane moved (-30°) + gate moved (1.8 m) + stone → bucket",
+   "cost": 4,
+   "route": "causeway > gate > crane > ledge",
+   "angles": [
+    14.5,
+    32,
+    43.5,
+    70.5
+   ],
+   "winningStates": 1,
+   "designerFamilies": [
+    "stone into the crane bucket | cannonballs fill the sinkhole"
+   ],
+   "cannonballsEndedIn": [
+    "cannonballs in sinkhole"
+   ],
+   "verdict": "matches the design model"
+  },
+  {
+   "physical": "broke chock + broke ledge + counterweight moved (-30°) + crane moved (-30°) + gate moved (1.7 m) + stone → sinkhole",
+   "cost": 4,
+   "route": "chock > ledge > crane > shot3",
+   "angles": [
+    53,
+    60,
+    67,
+    66.5
+   ],
+   "winningStates": 1,
+   "designerFamilies": [
+    "cannonballs into the crane bucket | stone fills the sinkhole"
+   ],
+   "cannonballsEndedIn": [
+    "cannonballs in bucket, cannonballs in sinkhole, cannonballs in terrace"
+   ],
+   "verdict": "matches the design model"
+  }
+ ],
+ "designFamiliesSplit": [],
+ "searchBounds": {
+  "depth": 4,
+  "targets": "every part the aim preview can hit (1°–89°, 0.5° steps, windows ≥ 1°) except [\"table\",\"tableL\",\"wallL\",\"wallR\"], fired at each window centre plus quarter points on crane, counterweight, sinkholeL",
+  "merging": "states merge when the level's state signature matches (broken parts with damage in thirds, listed bodies to 1 m, mechanism angles, cannonballs per zone)",
+  "notSearched": "plans longer than 4 shots; angles between window centres and quarter points; power is fixed in this game"
+ },
+ "mistakeProbes": [
+  {
+   "after": "crane",
+   "where": "first shot",
+   "bestBefore": 4,
+   "result": "best finish 5 shots (★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "ledge",
+   "where": "first shot",
+   "bestBefore": 4,
+   "result": "gem lost (the level says so)",
+   "recoverable": false,
+   "announced": true,
+   "extraShots": null
+  },
+  {
+   "after": "causeway > causeway",
+   "where": "after causeway",
+   "bestBefore": 4,
+   "result": "best finish 5 shots (★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "causeway > ledge",
+   "where": "after causeway",
+   "bestBefore": 4,
+   "result": "gem lost (the level says so)",
+   "recoverable": false,
+   "announced": true,
+   "extraShots": null
+  },
+  {
+   "after": "causeway > chock",
+   "where": "after causeway",
+   "bestBefore": 4,
+   "result": "best finish 5 shots (★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "chock > causeway",
+   "where": "after chock",
+   "bestBefore": 4,
+   "result": "best finish 5 shots (★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  }
+ ],
+ "mistakeCosts": {
+  "+1 shot": 4,
+  "gem lost": 2
+ },
+ "readabilityRisks": [
+  {
+   "risk": "effect far from the impact",
+   "detail": "hitting ledge moves crane, counterweight, gate, gem 9.3–12.3 m from the impact, with no joint linking them (through falling, rolling or floating bodies)"
+  },
+  {
+   "risk": "long chain reaction",
+   "detail": "hitting ledge sets 4 parts moving (crane, counterweight, gate, stone)"
+  },
+  {
+   "risk": "narrow target",
+   "detail": "shot3 is 1.5° wide on a ★★★ plan (cannonballs into the crane bucket | stone fills the sinkhole)"
+  },
+  {
+   "risk": "long chain reaction",
+   "detail": "hitting crane sets 3 parts moving (crane, counterweight, gate)"
+  }
+ ],
+ "contextSensitiveWithConsequence": [
+  "ledge"
+ ],
+ "diagnostics": [
+  {
+   "name": "Minimal strategy families",
+   "status": "watch",
+   "value": 2,
+   "note": "M24 has 5. One or two usually means a single intended answer."
+  },
+  {
+   "name": "Different costs between plans",
+   "status": "watch",
+   "value": "4 shots",
+   "note": "When every plan costs the same, choosing between them carries no stakes."
+  },
+  {
+   "name": "Scarce resource with competing uses",
+   "status": "ok",
+   "value": "stone",
+   "note": "M24's central decision: where to spend the great stone."
+  },
+  {
+   "name": "Context-sensitive targets whose wrong use costs 2+ shots or the plan",
+   "status": "watch",
+   "value": "ledge",
+   "note": "Right in one situation, costly in another: the player must read the state. (6 targets are right somewhere and wrong somewhere, at any cost.)"
+  },
+  {
+   "name": "Probed mistakes costing 2+ shots, the plan or the gem",
+   "status": "ok",
+   "value": "2 of 6 (4 +1 shot, 2 gem lost)",
+   "note": "If every mistake costs one shot, decisions carry little weight."
+  },
+  {
+   "name": "Some probed mistakes are recoverable",
+   "status": "ok",
+   "value": "4 of 6",
+   "note": "Players learn more from mistakes they can still recover from."
+  },
+  {
+   "name": "★★★ plans needing a target under 3°",
+   "status": "ok",
+   "value": "1 of 2",
+   "note": "Precision should decide at most the cleverest plan."
+  },
+  {
+   "name": "Unintended shortcuts",
+   "status": "ok",
+   "value": "0 two-shot wins, 0 unintended families",
+   "note": ""
+  },
+  {
+   "name": "Readability risks flagged",
+   "status": "info",
+   "value": 4,
+   "note": "Risks to check in playtesting, not verdicts."
+  },
+  {
+   "name": "Winning shot sequences found (not a depth measure)",
+   "status": "info",
+   "value": 2,
+   "note": "Reported only to show it is NOT depth: it mostly counts reorderings and wasted shots."
+  }
+ ],
+ "seconds": 392
+}

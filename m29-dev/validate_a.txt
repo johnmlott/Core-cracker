@@ -1,0 +1,14 @@
+PASS Stable: nothing moves in 30 s before the first shot  — max drift 0.00e+0
+PASS Strategy "stone into the crane bucket | cannonballs fill the sinkhole" wins in 4 shots, bit-identically twice
+PASS   …and the win is geometric: the gem rests inside the basin  — gem at 6.21, 19.80
+PASS Strategy "cannonballs into the crane bucket | stone fills the sinkhole" wins in 4 shots, bit-identically twice
+PASS   …and the win is geometric: the gem rests inside the basin  — gem at 6.21, 19.79
+FAIL Strategy "stone into the crane bucket | cannonballs fill the sinkhole" still wins when the player pauses between shots  — 0.5 s win, 1 s NO WIN, 2 s NO WIN, 4 s NO WIN
+PASS Strategy "cannonballs into the crane bucket | stone fills the sinkhole" still wins when the player pauses between shots  — 0.5 s win, 1 s win, 2 s win, 4 s win
+PASS No one-shot win at any angle (1°–89°, every 0.25°)  — none
+PASS No two-shot win (scorecard: every hittable target, exhaustively)  — none
+PASS Shots are counted per firing and map to the level's own stars  — 4 shots → ★★★ (★★★ ≤ 4, ★★ ≤ 6)
+PASS Resource "stone" has competing uses and no win spends it twice  — open the gate (stone into the crane bucket); cross the sinkhole (stone fills the sinkhole)
+PASS Mistakes were probed (recoverable and not)  — crane: best finish 5 shots (★★) | ledge: gem lost (the level says so) | causeway > causeway: best finish 5 shots (★★) | causeway > ledge: gem lost (the level says so) | causeway > chock: best finish 5 shots (★★) | chock > causeway: best finish 5 shots (★★)
+
+11 passed, 1 failed

@@ -1,0 +1,22 @@
+{
+ "844x390": {
+  "errors": [],
+  "fits": true,
+  "won": true,
+  "shots": 3,
+  "winCard": "\u2605\u2605\u2605",
+  "starsShown": 3,
+  "starsExpected": 3,
+  "retryResets": true,
+  "outOfShotsCard": true
+ },
+ "667x375": {
+  "errors": [],
+  "fits": true
+ },
+ "390x844": {
+  "errors": [],
+  "fits": true
+ }
+}
+ALL OK
