@@ -1,0 +1,1168 @@
+{
+ "level": "M24 (kit: m24-stone-orchard.json)",
+ "stars": {
+  "three": 4,
+  "two": 5
+ },
+ "maxShots": 10,
+ "horizon": 4,
+ "statesExplored": 14434,
+ "shotsSimulated": 57406,
+ "minimumShots": 3,
+ "winningStatesNaive": 154,
+ "families": [
+  {
+   "methods": {
+    "open the gate": "great stone into the crane bucket",
+    "cross the ravine": "cannonballs into the bridge basket",
+    "clear the stones": "break the curb"
+   },
+   "cost": 3,
+   "stars": 3,
+   "winningStates": 140,
+   "unintended": [],
+   "redundant": false
+  },
+  {
+   "methods": {
+    "open the gate": "break the gate",
+    "cross the ravine": "great stone into the bridge basket",
+    "clear the stones": "break the curb"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 3,
+   "unintended": [],
+   "redundant": false
+  },
+  {
+   "methods": {
+    "open the gate": "cannonballs into the crane bucket",
+    "cross the ravine": "great stone into the bridge basket",
+    "clear the stones": "break the curb"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 8,
+   "unintended": [],
+   "redundant": false
+  },
+  {
+   "methods": {
+    "open the gate": "break the gate",
+    "cross the ravine": "cannonballs into the bridge basket",
+    "clear the stones": "break the curb"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 2,
+   "unintended": [],
+   "redundant": false
+  },
+  {
+   "methods": {
+    "open the gate": "great stone into the crane bucket",
+    "cross the ravine": "break the bridge",
+    "clear the stones": "break the curb"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 1,
+   "unintended": [],
+   "redundant": false
+  }
+ ],
+ "minimalFamilies": 5,
+ "minimalFamilyCosts": [
+  3,
+  4
+ ],
+ "familiesEarning3Stars": 5,
+ "methods": [
+  {
+   "subgoal": "open the gate",
+   "methods": [
+    {
+     "method": "break the gate",
+     "uses": [
+      "cannonballs"
+     ],
+     "cheapestPlan": 4
+    },
+    {
+     "method": "great stone into the crane bucket",
+     "uses": [
+      "great stone"
+     ],
+     "cheapestPlan": 3
+    },
+    {
+     "method": "cannonballs into the crane bucket",
+     "uses": [
+      "cannonballs"
+     ],
+     "cheapestPlan": 4
+    }
+   ]
+  },
+  {
+   "subgoal": "cross the ravine",
+   "methods": [
+    {
+     "method": "break the bridge",
+     "uses": [
+      "cannonballs"
+     ],
+     "cheapestPlan": 4
+    },
+    {
+     "method": "great stone into the bridge basket",
+     "uses": [
+      "great stone"
+     ],
+     "cheapestPlan": 4
+    },
+    {
+     "method": "cannonballs into the bridge basket",
+     "uses": [
+      "cannonballs"
+     ],
+     "cheapestPlan": 3
+    }
+   ]
+  },
+  {
+   "subgoal": "clear the stones",
+   "methods": [
+    {
+     "method": "break the curb",
+     "uses": [
+      "cannonballs"
+     ],
+     "cheapestPlan": 3
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "resource": "great stone",
+   "scarce": true,
+   "usableFor": [
+    "open the gate (great stone into the crane bucket)",
+    "cross the ravine (great stone into the bridge basket)"
+   ],
+   "competing": true,
+   "winsUsingItTwice": 0,
+   "spendOptions": [
+    {
+     "on": "open the gate",
+     "cheapestPlan": 3
+    },
+    {
+     "on": "cross the ravine",
+     "cheapestPlan": 4
+    }
+   ],
+   "exclusive": true
+  },
+  {
+   "resource": "cannonballs",
+   "scarce": false,
+   "usableFor": [
+    "open the gate (break the gate, cannonballs into the crane bucket)",
+    "cross the ravine (break the bridge, cannonballs into the bridge basket)",
+    "clear the stones (break the curb)"
+   ],
+   "competing": false,
+   "winsUsingItTwice": 154
+  }
+ ],
+ "competingResources": [
+  "great stone"
+ ],
+ "contextSensitiveTargets": [
+  "curb",
+  "bridge",
+  "crane",
+  "ledge",
+  "chock",
+  "big",
+  "shot1",
+  "gate",
+  "shot2",
+  "gem",
+  "shot3"
+ ],
+ "targetsWithAnEffect": 21,
+ "strongStates": 216,
+ "consequentialDecisions": 180,
+ "plausibleWrongMoves": {
+  "costs a shot": "4%",
+  "ends ★★★": "87%",
+  "gem lost": "9%"
+ },
+ "plausibleWrongMoveCount": 1019,
+ "startMoves": {
+  "curb": "right",
+  "bridge": "costs a shot",
+  "cranePost": "costs a shot",
+  "crane": "ends ★★★",
+  "ledge": "right",
+  "chock": "ends ★★★",
+  "big": "costs a shot",
+  "hill": "ends ★★★",
+  "ravineL": "costs a shot",
+  "stone2": "costs a shot",
+  "stone1": "costs a shot",
+  "causeway": "costs a shot",
+  "pitFloor": "costs a shot"
+ },
+ "visibleAtStart": [
+  "basinL",
+  "curb",
+  "bridge",
+  "cranePost",
+  "crane",
+  "ledge",
+  "chock",
+  "big",
+  "hill",
+  "ravineL",
+  "stone2",
+  "stone1",
+  "causeway",
+  "pitFloor"
+ ],
+ "routeWindows": [
+  {
+   "methods": "great stone into the crane bucket | cannonballs into the bridge basket | break the curb",
+   "cost": 3,
+   "route": [
+    16.5,
+    49,
+    28
+   ],
+   "targets": [
+    "curb",
+    "ledge",
+    "bridge"
+   ],
+   "windows": [
+    {
+     "target": "curb",
+     "width": 11.5,
+     "fine": false
+    },
+    {
+     "target": "ledge",
+     "width": 4.5,
+     "fine": false
+    },
+    {
+     "target": "bridge",
+     "width": 15.5,
+     "fine": true
+    }
+   ],
+   "survivesHalfDegree": "9/27",
+   "narrowest": 4.5,
+   "effects": [
+    {
+     "shot": 16.5,
+     "hit": "curb",
+     "set": [
+      {
+       "body": "stone1",
+       "moved": 6.4,
+       "turned": 423,
+       "broke": false,
+       "from": 1.3,
+       "linkedByJoint": false
+      },
+      {
+       "body": "stone2",
+       "moved": 6.6,
+       "turned": 241,
+       "broke": false,
+       "from": 2.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "curb",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 49,
+     "hit": "ledge",
+     "set": [
+      {
+       "body": "crane",
+       "moved": 0,
+       "turned": 25,
+       "broke": false,
+       "from": 8.5,
+       "linkedByJoint": false
+      },
+      {
+       "body": "counterweight",
+       "moved": 1,
+       "turned": 25,
+       "broke": false,
+       "from": 10.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gate",
+       "moved": 1.8,
+       "turned": 0,
+       "broke": false,
+       "from": 8.6,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gem",
+       "moved": 6.1,
+       "turned": 587,
+       "broke": false,
+       "from": 8.3,
+       "linkedByJoint": false
+      },
+      {
+       "body": "big",
+       "moved": 4.8,
+       "turned": 7,
+       "broke": false,
+       "from": 2.9,
+       "linkedByJoint": false
+      },
+      {
+       "body": "ledge",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 28,
+     "hit": "bridge",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 16,
+       "turned": 1534,
+       "broke": false,
+       "from": 2.1,
+       "linkedByJoint": false
+      },
+      {
+       "body": "bridge",
+       "moved": 3.6,
+       "turned": 107,
+       "broke": false,
+       "from": 1,
+       "linkedByJoint": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "methods": "break the gate | great stone into the bridge basket | break the curb",
+   "cost": 4,
+   "route": [
+    16.5,
+    52.75,
+    31.75,
+    31.75
+   ],
+   "targets": [
+    "curb",
+    "chock",
+    "gate",
+    "gate"
+   ],
+   "windows": [
+    {
+     "target": "curb",
+     "width": 11.5,
+     "fine": false
+    },
+    {
+     "target": "chock",
+     "width": 3,
+     "fine": false
+    },
+    {
+     "target": "gate",
+     "width": 4,
+     "fine": false
+    },
+    {
+     "target": "gate",
+     "width": 4,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "14/24",
+   "narrowest": 3,
+   "effects": [
+    {
+     "shot": 16.5,
+     "hit": "curb",
+     "set": [
+      {
+       "body": "stone1",
+       "moved": 6.4,
+       "turned": 423,
+       "broke": false,
+       "from": 1.3,
+       "linkedByJoint": false
+      },
+      {
+       "body": "stone2",
+       "moved": 6.6,
+       "turned": 241,
+       "broke": false,
+       "from": 2.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "curb",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 52.75,
+     "hit": "chock",
+     "set": [
+      {
+       "body": "big",
+       "moved": 28.4,
+       "turned": 1308,
+       "broke": false,
+       "from": 1.5,
+       "linkedByJoint": false
+      },
+      {
+       "body": "stone1",
+       "moved": 1.1,
+       "turned": 80,
+       "broke": false,
+       "from": 22,
+       "linkedByJoint": false
+      },
+      {
+       "body": "bridge",
+       "moved": 3.5,
+       "turned": 104,
+       "broke": false,
+       "from": 9.3,
+       "linkedByJoint": false
+      },
+      {
+       "body": "chock",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 31.75,
+     "hit": "gate",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 0,
+       "turned": 21,
+       "broke": false,
+       "from": 1,
+       "linkedByJoint": false
+      },
+      {
+       "body": "stone1",
+       "moved": 0.7,
+       "turned": 50,
+       "broke": false,
+       "from": 21.1,
+       "linkedByJoint": false
+      }
+     ]
+    },
+    {
+     "shot": 31.75,
+     "hit": "gate",
+     "set": [
+      {
+       "body": "gate",
+       "moved": 0.1,
+       "turned": 6,
+       "broke": true,
+       "from": 1.1,
+       "linkedByJoint": true
+      },
+      {
+       "body": "gem",
+       "moved": 20.5,
+       "turned": 1887,
+       "broke": false,
+       "from": 1,
+       "linkedByJoint": false
+      },
+      {
+       "body": "stone1",
+       "moved": 0.7,
+       "turned": 50,
+       "broke": false,
+       "from": 20.5,
+       "linkedByJoint": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "methods": "cannonballs into the crane bucket | great stone into the bridge basket | break the curb",
+   "cost": 4,
+   "route": [
+    16.5,
+    59.75,
+    59.5,
+    53
+   ],
+   "targets": [
+    "curb",
+    "big",
+    "big",
+    "chock"
+   ],
+   "windows": [
+    {
+     "target": "curb",
+     "width": 11.5,
+     "fine": false
+    },
+    {
+     "target": "big",
+     "width": 11,
+     "fine": false
+    },
+    {
+     "target": "big",
+     "width": 9.5,
+     "fine": false
+    },
+    {
+     "target": "chock",
+     "width": 3.5,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "12/24",
+   "narrowest": 3.5,
+   "effects": [
+    {
+     "shot": 16.5,
+     "hit": "curb",
+     "set": [
+      {
+       "body": "stone1",
+       "moved": 6.4,
+       "turned": 423,
+       "broke": false,
+       "from": 1.3,
+       "linkedByJoint": false
+      },
+      {
+       "body": "stone2",
+       "moved": 6.6,
+       "turned": 241,
+       "broke": false,
+       "from": 2.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "curb",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 59.75,
+     "hit": "big",
+     "set": [
+      {
+       "body": "big",
+       "moved": 0.4,
+       "turned": 22,
+       "broke": false,
+       "from": 1,
+       "linkedByJoint": true
+      }
+     ]
+    },
+    {
+     "shot": 59.5,
+     "hit": "big",
+     "set": [
+      {
+       "body": "big",
+       "moved": 0.6,
+       "turned": 34,
+       "broke": false,
+       "from": 1,
+       "linkedByJoint": true
+      }
+     ]
+    },
+    {
+     "shot": 53,
+     "hit": "chock",
+     "set": [
+      {
+       "body": "crane",
+       "moved": 0,
+       "turned": 26,
+       "broke": false,
+       "from": 8.1,
+       "linkedByJoint": false
+      },
+      {
+       "body": "counterweight",
+       "moved": 1.1,
+       "turned": 26,
+       "broke": false,
+       "from": 10.5,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gate",
+       "moved": 1.8,
+       "turned": 0,
+       "broke": false,
+       "from": 9.2,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gem",
+       "moved": 19.7,
+       "turned": 1321,
+       "broke": false,
+       "from": 8.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "big",
+       "moved": 24.5,
+       "turned": 1141,
+       "broke": false,
+       "from": 2.5,
+       "linkedByJoint": false
+      },
+      {
+       "body": "bridge",
+       "moved": 3.7,
+       "turned": 110,
+       "broke": false,
+       "from": 9.3,
+       "linkedByJoint": false
+      },
+      {
+       "body": "ledge",
+       "broke": true,
+       "from": 0
+      },
+      {
+       "body": "chock",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "methods": "break the gate | cannonballs into the bridge basket | break the curb",
+   "cost": 4,
+   "route": [
+    16.5,
+    74.25,
+    31.75,
+    31.75
+   ],
+   "targets": [
+    "curb",
+    "bridge",
+    "gate",
+    "gate"
+   ],
+   "windows": [
+    {
+     "target": "curb",
+     "width": 11.5,
+     "fine": false
+    },
+    {
+     "target": "bridge",
+     "width": 3.5,
+     "fine": true
+    },
+    {
+     "target": "gate",
+     "width": 4,
+     "fine": false
+    },
+    {
+     "target": "gate",
+     "width": 4,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "6/24",
+   "narrowest": 3.5,
+   "effects": [
+    {
+     "shot": 16.5,
+     "hit": "curb",
+     "set": [
+      {
+       "body": "stone1",
+       "moved": 6.4,
+       "turned": 423,
+       "broke": false,
+       "from": 1.3,
+       "linkedByJoint": false
+      },
+      {
+       "body": "stone2",
+       "moved": 6.6,
+       "turned": 241,
+       "broke": false,
+       "from": 2.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "curb",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 74.25,
+     "hit": "bridge",
+     "set": [
+      {
+       "body": "bridge",
+       "moved": 3.7,
+       "turned": 110,
+       "broke": false,
+       "from": 1.4,
+       "linkedByJoint": true
+      }
+     ]
+    },
+    {
+     "shot": 31.75,
+     "hit": "gate",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 0,
+       "turned": 21,
+       "broke": false,
+       "from": 1,
+       "linkedByJoint": false
+      }
+     ]
+    },
+    {
+     "shot": 31.75,
+     "hit": "gate",
+     "set": [
+      {
+       "body": "gate",
+       "moved": 0.1,
+       "turned": 6,
+       "broke": true,
+       "from": 1.1,
+       "linkedByJoint": true
+      },
+      {
+       "body": "gem",
+       "moved": 22,
+       "turned": 2124,
+       "broke": false,
+       "from": 1,
+       "linkedByJoint": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "methods": "great stone into the crane bucket | break the bridge | break the curb",
+   "cost": 4,
+   "route": [
+    31.75,
+    49,
+    77.25,
+    16.5
+   ],
+   "targets": [
+    "bridge",
+    "ledge",
+    "bridge",
+    "curb"
+   ],
+   "windows": [
+    {
+     "target": "bridge",
+     "width": 12,
+     "fine": true
+    },
+    {
+     "target": "ledge",
+     "width": 4.5,
+     "fine": false
+    },
+    {
+     "target": "bridge",
+     "width": 4,
+     "fine": false
+    },
+    {
+     "target": "curb",
+     "width": 11.5,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "24/24",
+   "narrowest": 4,
+   "effects": [
+    {
+     "shot": 31.75,
+     "hit": "bridge",
+     "set": []
+    },
+    {
+     "shot": 49,
+     "hit": "ledge",
+     "set": [
+      {
+       "body": "crane",
+       "moved": 0,
+       "turned": 25,
+       "broke": false,
+       "from": 8.5,
+       "linkedByJoint": false
+      },
+      {
+       "body": "counterweight",
+       "moved": 1,
+       "turned": 25,
+       "broke": false,
+       "from": 10.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gate",
+       "moved": 1.8,
+       "turned": 0,
+       "broke": false,
+       "from": 8.6,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gem",
+       "moved": 14.5,
+       "turned": 1437,
+       "broke": false,
+       "from": 8.3,
+       "linkedByJoint": false
+      },
+      {
+       "body": "big",
+       "moved": 4.8,
+       "turned": 7,
+       "broke": false,
+       "from": 2.9,
+       "linkedByJoint": false
+      },
+      {
+       "body": "bridge",
+       "moved": 3.3,
+       "turned": 96,
+       "broke": false,
+       "from": 8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "ledge",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 77.25,
+     "hit": "bridge",
+     "set": [
+      {
+       "body": "bridge",
+       "moved": 0,
+       "turned": 0,
+       "broke": true,
+       "from": 0.2,
+       "linkedByJoint": true
+      }
+     ]
+    },
+    {
+     "shot": 16.5,
+     "hit": "curb",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 8,
+       "turned": 421,
+       "broke": false,
+       "from": 1.5,
+       "linkedByJoint": false
+      },
+      {
+       "body": "stone1",
+       "moved": 6.4,
+       "turned": 421,
+       "broke": false,
+       "from": 1.3,
+       "linkedByJoint": false
+      },
+      {
+       "body": "stone2",
+       "moved": 6.3,
+       "turned": 413,
+       "broke": false,
+       "from": 2.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "curb",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "shortcuts": {
+  "winsInTwoOrFewer": [],
+  "unintendedFamilies": []
+ },
+ "mistakeProbes": [
+  {
+   "after": "bridge",
+   "where": "first shot",
+   "bestBefore": 3,
+   "result": "best finish 4 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "chock",
+   "where": "first shot",
+   "bestBefore": 3,
+   "result": "no win within 5 shots (plan-relevant targets only), and the level does not say it is lost",
+   "recoverable": false,
+   "announced": false,
+   "extraShots": null
+  },
+  {
+   "after": "big",
+   "where": "first shot",
+   "bestBefore": 3,
+   "result": "best finish 4 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "curb > bridge",
+   "where": "after curb",
+   "bestBefore": 3,
+   "result": "no win within 5 shots (plan-relevant targets only), and the level does not say it is lost",
+   "recoverable": false,
+   "announced": false,
+   "extraShots": null
+  },
+  {
+   "after": "curb > chock",
+   "where": "after curb",
+   "bestBefore": 3,
+   "result": "best finish 4 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "curb > big",
+   "where": "after curb",
+   "bestBefore": 3,
+   "result": "best finish 4 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "bridge > bridge",
+   "where": "after bridge",
+   "bestBefore": 3,
+   "result": "best finish 4 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "bridge > chock",
+   "where": "after bridge",
+   "bestBefore": 3,
+   "result": "no win within 5 shots (plan-relevant targets only), and the level does not say it is lost",
+   "recoverable": false,
+   "announced": false,
+   "extraShots": null
+  }
+ ],
+ "mistakeCosts": {
+  "+1 shot": 5,
+  "no win found (silent)": 3
+ },
+ "readabilityRisks": [
+  {
+   "risk": "effect far from the impact",
+   "detail": "hitting ledge moves crane, counterweight, gate, gem 8.3–10.8 m from the impact, with no joint linking them (through falling, rolling or floating bodies)"
+  },
+  {
+   "risk": "long chain reaction",
+   "detail": "hitting ledge sets 4 parts moving (crane, counterweight, gate, big)"
+  },
+  {
+   "risk": "hidden at the start",
+   "detail": "gate cannot be hit at the start; it becomes reachable only after earlier shots"
+  },
+  {
+   "risk": "effect far from the impact",
+   "detail": "hitting chock moves stone1, bridge 9.3–22 m from the impact, with no joint linking them (through falling, rolling or floating bodies)"
+  },
+  {
+   "risk": "long chain reaction",
+   "detail": "hitting chock sets 3 parts moving (big, stone1, bridge)"
+  },
+  {
+   "risk": "effect far from the impact",
+   "detail": "hitting gate moves stone1 20.5–21.1 m from the impact, with no joint linking them (through falling, rolling or floating bodies)"
+  },
+  {
+   "risk": "effect far from the impact",
+   "detail": "hitting chock moves crane, counterweight, gate, gem, bridge 8.1–10.5 m from the impact, with no joint linking them (through falling, rolling or floating bodies)"
+  },
+  {
+   "risk": "long chain reaction",
+   "detail": "hitting chock sets 5 parts moving (crane, counterweight, gate, big, bridge)"
+  },
+  {
+   "risk": "effect far from the impact",
+   "detail": "hitting ledge moves crane, counterweight, gate, gem, bridge 8–10.8 m from the impact, with no joint linking them (through falling, rolling or floating bodies)"
+  },
+  {
+   "risk": "long chain reaction",
+   "detail": "hitting ledge sets 5 parts moving (crane, counterweight, gate, big, bridge)"
+  },
+  {
+   "risk": "silent dead end",
+   "detail": "after chock no win was found within the probe, but the level does not tell the player"
+  },
+  {
+   "risk": "silent dead end",
+   "detail": "after curb > bridge no win was found within the probe, but the level does not tell the player"
+  },
+  {
+   "risk": "silent dead end",
+   "detail": "after bridge > chock no win was found within the probe, but the level does not tell the player"
+  }
+ ],
+ "contextSensitiveWithConsequence": [
+  "chock",
+  "bridge"
+ ],
+ "diagnostics": [
+  {
+   "name": "Minimal strategy families",
+   "status": "ok",
+   "value": 5,
+   "note": "M24 has 5. One or two usually means a single intended answer."
+  },
+  {
+   "name": "Different costs between plans",
+   "status": "ok",
+   "value": "3, 4 shots",
+   "note": "When every plan costs the same, choosing between them carries no stakes."
+  },
+  {
+   "name": "Scarce resource with competing uses",
+   "status": "ok",
+   "value": "great stone",
+   "note": "M24's central decision: where to spend the great stone."
+  },
+  {
+   "name": "Context-sensitive targets whose wrong use costs 2+ shots or the plan",
+   "status": "ok",
+   "value": "chock, bridge",
+   "note": "Right in one situation, costly in another: the player must read the state. (11 targets are right somewhere and wrong somewhere, at any cost.)"
+  },
+  {
+   "name": "Probed mistakes costing 2+ shots, the plan or the gem",
+   "status": "ok",
+   "value": "3 of 8 (5 +1 shot, 3 no win found (silent))",
+   "note": "If every mistake costs one shot, decisions carry little weight."
+  },
+  {
+   "name": "Some probed mistakes are recoverable",
+   "status": "ok",
+   "value": "5 of 8",
+   "note": "Players learn more from mistakes they can still recover from."
+  },
+  {
+   "name": "★★★ plans needing a target under 3°",
+   "status": "ok",
+   "value": "0 of 5",
+   "note": "Precision should decide at most the cleverest plan."
+  },
+  {
+   "name": "Unintended shortcuts",
+   "status": "ok",
+   "value": "0 two-shot wins, 0 unintended families",
+   "note": ""
+  },
+  {
+   "name": "Readability risks flagged",
+   "status": "info",
+   "value": 13,
+   "note": "Risks to check in playtesting, not verdicts."
+  },
+  {
+   "name": "Winning shot sequences found (not a depth measure)",
+   "status": "info",
+   "value": 154,
+   "note": "Reported only to show it is NOT depth: it mostly counts reorderings and wasted shots."
+  }
+ ],
+ "seconds": 18
+}

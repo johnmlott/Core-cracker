@@ -1,0 +1,1246 @@
+{
+ "level": "The Sluice Lock (M26, hand-written)",
+ "stars": {
+  "three": 4,
+  "two": 6
+ },
+ "maxShots": 12,
+ "horizon": 4,
+ "statesExplored": 3962,
+ "shotsSimulated": 9749,
+ "minimumShots": 4,
+ "winningStatesNaive": 23,
+ "families": [
+  {
+   "methods": {
+    "line up the pool raft": "upper spout lowers the pool",
+    "raise the Lock": "equaliser",
+    "leave the Lock": "break the exit gate"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 5,
+   "unintended": [],
+   "redundant": false
+  },
+  {
+   "methods": {
+    "line up the pool raft": "ballast cannonball on the raft",
+    "raise the Lock": "equaliser",
+    "leave the Lock": "break the exit gate"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 4,
+   "unintended": [],
+   "redundant": false
+  },
+  {
+   "methods": {
+    "line up the pool raft": "ballast cannonball on the raft",
+    "raise the Lock": "lower spout",
+    "leave the Lock": "break the exit gate"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 6,
+   "unintended": [],
+   "redundant": false
+  },
+  {
+   "methods": {
+    "line up the pool raft": "lock gate opened first (pool drains to the sill)",
+    "raise the Lock": "lower spout",
+    "leave the Lock": "break the exit gate"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 4,
+   "unintended": [],
+   "redundant": false
+  },
+  {
+   "methods": {
+    "line up the pool raft": "lock gate opened first (pool drains to the sill)",
+    "raise the Lock": "equaliser",
+    "leave the Lock": "break the exit gate"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 2,
+   "unintended": [],
+   "redundant": false
+  },
+  {
+   "methods": {
+    "line up the pool raft": "upper spout lowers the pool",
+    "raise the Lock": "lower spout",
+    "leave the Lock": "break the exit gate"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 2,
+   "unintended": [],
+   "redundant": false
+  }
+ ],
+ "minimalFamilies": 6,
+ "minimalFamilyCosts": [
+  4
+ ],
+ "familiesEarning3Stars": 6,
+ "methods": [
+  {
+   "subgoal": "line up the pool raft",
+   "methods": [
+    {
+     "method": "upper spout lowers the pool",
+     "uses": [
+      "pool water"
+     ],
+     "cheapestPlan": 4
+    },
+    {
+     "method": "ballast cannonball on the raft",
+     "uses": [
+      "cannonballs"
+     ],
+     "cheapestPlan": 4
+    },
+    {
+     "method": "lock gate opened first (pool drains to the sill)",
+     "uses": [
+      "pool water"
+     ],
+     "cheapestPlan": 4
+    }
+   ]
+  },
+  {
+   "subgoal": "raise the Lock",
+   "methods": [
+    {
+     "method": "lower spout",
+     "uses": [
+      "pool water"
+     ],
+     "cheapestPlan": 4
+    },
+    {
+     "method": "equaliser",
+     "uses": [
+      "pool water"
+     ],
+     "cheapestPlan": 4
+    }
+   ]
+  },
+  {
+   "subgoal": "leave the Lock",
+   "methods": [
+    {
+     "method": "break the exit gate",
+     "uses": [
+      "cannonballs"
+     ],
+     "cheapestPlan": 4
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "resource": "pool water",
+   "scarce": true,
+   "usableFor": [
+    "line up the pool raft (upper spout lowers the pool, lock gate opened first (pool drains to the sill))",
+    "raise the Lock (lower spout and equaliser, lower spout, equaliser)"
+   ],
+   "competing": true,
+   "winsUsingItTwice": 13,
+   "spendOptions": [
+    {
+     "on": "line up the pool raft",
+     "cheapestPlan": 4
+    },
+    {
+     "on": "raise the Lock",
+     "cheapestPlan": 4
+    }
+   ],
+   "exclusive": false
+  },
+  {
+   "resource": "cannonballs",
+   "scarce": false,
+   "usableFor": [
+    "line up the pool raft (ballast cannonball on the raft)",
+    "leave the Lock (break the exit gate)"
+   ],
+   "competing": false,
+   "winsUsingItTwice": 10
+  }
+ ],
+ "competingResources": [],
+ "contextSensitiveTargets": [
+  "equaliser",
+  "exitGate",
+  "spoutLo",
+  "spoutHi",
+  "poolWall"
+ ],
+ "targetsWithAnEffect": 14,
+ "strongStates": 43,
+ "consequentialDecisions": 42,
+ "plausibleWrongMoves": {
+  "gem lost": "25%",
+  "ends ★★★": "75%"
+ },
+ "plausibleWrongMoveCount": 104,
+ "startMoves": {
+  "equaliser": "gem lost",
+  "drainLo": "ends ★★★",
+  "lockWallB": "ends ★★★",
+  "exitGate": "right",
+  "lockGate": "right",
+  "divideA": "ends ★★★",
+  "spoutLo": "gem lost",
+  "spoutHi": "right",
+  "poolRaft": "ends ★★★",
+  "gem": "ends ★★★",
+  "divideB": "ends ★★★",
+  "lockRaft": "ends ★★★"
+ },
+ "visibleAtStart": [
+  "basinL",
+  "equaliser",
+  "drainLo",
+  "lockWallB",
+  "exitGate",
+  "lockGate",
+  "divideA",
+  "spoutLo",
+  "spoutHi",
+  "poolRaft",
+  "gem",
+  "divideB",
+  "lockRaft"
+ ],
+ "routeWindows": [
+  {
+   "methods": "upper spout lowers the pool | equaliser | break the exit gate",
+   "cost": 4,
+   "route": [
+    50.25,
+    55.5,
+    64.75,
+    17.25
+   ],
+   "targets": [
+    "exitGate",
+    "lockGate",
+    "spoutHi",
+    "equaliser"
+   ],
+   "windows": [
+    {
+     "target": "exitGate",
+     "width": 7,
+     "fine": false
+    },
+    {
+     "target": "lockGate",
+     "width": 4.5,
+     "fine": false
+    },
+    {
+     "target": "spoutHi",
+     "width": 3,
+     "fine": false
+    },
+    {
+     "target": "equaliser",
+     "width": 9,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "24/24",
+   "narrowest": 3,
+   "effects": [
+    {
+     "shot": 50.25,
+     "hit": "exitGate",
+     "set": [
+      {
+       "body": "exitGate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 55.5,
+     "hit": "lockGate",
+     "set": [
+      {
+       "body": "poolRaft",
+       "moved": 3.3,
+       "turned": 0,
+       "broke": false,
+       "from": 3.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockRaft",
+       "moved": 3.2,
+       "turned": 0,
+       "broke": false,
+       "from": 12.7,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gem",
+       "moved": 3.3,
+       "turned": 17,
+       "broke": false,
+       "from": 3.9,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockGate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 64.75,
+     "hit": "spoutHi",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 9.7,
+       "turned": 568,
+       "broke": false,
+       "from": 3.4,
+       "linkedByJoint": false
+      },
+      {
+       "body": "spoutHi",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 17.25,
+     "hit": "equaliser",
+     "set": [
+      {
+       "body": "poolRaft",
+       "moved": 3.8,
+       "turned": 0,
+       "broke": false,
+       "from": 13.7,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockRaft",
+       "moved": 3.6,
+       "turned": 0,
+       "broke": false,
+       "from": 4.2,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gem",
+       "moved": 7.6,
+       "turned": 346,
+       "broke": false,
+       "from": 4.2,
+       "linkedByJoint": false
+      },
+      {
+       "body": "equaliser",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "methods": "ballast cannonball on the raft | equaliser | break the exit gate",
+   "cost": 4,
+   "route": [
+    50.25,
+    55.5,
+    69.75,
+    17.25
+   ],
+   "targets": [
+    "exitGate",
+    "lockGate",
+    "poolWall",
+    "equaliser"
+   ],
+   "windows": [
+    {
+     "target": "exitGate",
+     "width": 7,
+     "fine": false
+    },
+    {
+     "target": "lockGate",
+     "width": 4.5,
+     "fine": false
+    },
+    {
+     "target": "poolWall",
+     "width": 3,
+     "fine": false
+    },
+    {
+     "target": "equaliser",
+     "width": 9,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "24/24",
+   "narrowest": 3,
+   "effects": [
+    {
+     "shot": 50.25,
+     "hit": "exitGate",
+     "set": [
+      {
+       "body": "exitGate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 55.5,
+     "hit": "lockGate",
+     "set": [
+      {
+       "body": "poolRaft",
+       "moved": 3.3,
+       "turned": 0,
+       "broke": false,
+       "from": 3.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockRaft",
+       "moved": 3.2,
+       "turned": 0,
+       "broke": false,
+       "from": 12.7,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gem",
+       "moved": 3.3,
+       "turned": 17,
+       "broke": false,
+       "from": 3.9,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockGate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 69.75,
+     "hit": "poolWall",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 9.8,
+       "turned": 562,
+       "broke": false,
+       "from": 4.7,
+       "linkedByJoint": false
+      }
+     ]
+    },
+    {
+     "shot": 17.25,
+     "hit": "equaliser",
+     "set": [
+      {
+       "body": "poolRaft",
+       "moved": 3.4,
+       "turned": 0,
+       "broke": false,
+       "from": 13.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockRaft",
+       "moved": 3.8,
+       "turned": 0,
+       "broke": false,
+       "from": 4.1,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gem",
+       "moved": 7.6,
+       "turned": 389,
+       "broke": false,
+       "from": 4,
+       "linkedByJoint": false
+      },
+      {
+       "body": "equaliser",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "methods": "ballast cannonball on the raft | lower spout | break the exit gate",
+   "cost": 4,
+   "route": [
+    50.25,
+    55.5,
+    69.75,
+    77.25
+   ],
+   "targets": [
+    "exitGate",
+    "lockGate",
+    "poolWall",
+    "spoutLo"
+   ],
+   "windows": [
+    {
+     "target": "exitGate",
+     "width": 7,
+     "fine": false
+    },
+    {
+     "target": "lockGate",
+     "width": 4.5,
+     "fine": false
+    },
+    {
+     "target": "poolWall",
+     "width": 3,
+     "fine": false
+    },
+    {
+     "target": "spoutLo",
+     "width": 1,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "19/24",
+   "narrowest": 1,
+   "effects": [
+    {
+     "shot": 50.25,
+     "hit": "exitGate",
+     "set": [
+      {
+       "body": "exitGate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 55.5,
+     "hit": "lockGate",
+     "set": [
+      {
+       "body": "poolRaft",
+       "moved": 3.3,
+       "turned": 0,
+       "broke": false,
+       "from": 3.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockRaft",
+       "moved": 3.2,
+       "turned": 0,
+       "broke": false,
+       "from": 12.7,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gem",
+       "moved": 3.3,
+       "turned": 17,
+       "broke": false,
+       "from": 3.9,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockGate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 69.75,
+     "hit": "poolWall",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 9.8,
+       "turned": 562,
+       "broke": false,
+       "from": 4.7,
+       "linkedByJoint": false
+      }
+     ]
+    },
+    {
+     "shot": 77.25,
+     "hit": "spoutLo",
+     "set": [
+      {
+       "body": "poolRaft",
+       "moved": 3.3,
+       "turned": 0,
+       "broke": false,
+       "from": 5.2,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockRaft",
+       "moved": 2.9,
+       "turned": 0,
+       "broke": false,
+       "from": 11.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gem",
+       "moved": 9.3,
+       "turned": 667,
+       "broke": false,
+       "from": 10.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "spoutLo",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "methods": "lock gate opened first (pool drains to the sill) | lower spout | break the exit gate",
+   "cost": 4,
+   "route": [
+    50.25,
+    55.5,
+    73.25,
+    77.25
+   ],
+   "targets": [
+    "exitGate",
+    "lockGate",
+    "divideA",
+    "spoutLo"
+   ],
+   "windows": [
+    {
+     "target": "exitGate",
+     "width": 7,
+     "fine": false
+    },
+    {
+     "target": "lockGate",
+     "width": 4.5,
+     "fine": false
+    },
+    {
+     "target": "divideA",
+     "width": 3,
+     "fine": false
+    },
+    {
+     "target": "spoutLo",
+     "width": 1,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "14/24",
+   "narrowest": 1,
+   "effects": [
+    {
+     "shot": 50.25,
+     "hit": "exitGate",
+     "set": [
+      {
+       "body": "exitGate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 55.5,
+     "hit": "lockGate",
+     "set": [
+      {
+       "body": "poolRaft",
+       "moved": 3.3,
+       "turned": 0,
+       "broke": false,
+       "from": 3.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockRaft",
+       "moved": 3.2,
+       "turned": 0,
+       "broke": false,
+       "from": 12.7,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gem",
+       "moved": 3.3,
+       "turned": 17,
+       "broke": false,
+       "from": 3.9,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockGate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 73.25,
+     "hit": "divideA",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 9.5,
+       "turned": 569,
+       "broke": false,
+       "from": 4.2,
+       "linkedByJoint": false
+      }
+     ]
+    },
+    {
+     "shot": 77.25,
+     "hit": "spoutLo",
+     "set": [
+      {
+       "body": "poolRaft",
+       "moved": 2.9,
+       "turned": 0,
+       "broke": false,
+       "from": 5.5,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockRaft",
+       "moved": 2.6,
+       "turned": 0,
+       "broke": false,
+       "from": 11.4,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gem",
+       "moved": 9.6,
+       "turned": 659,
+       "broke": false,
+       "from": 10.4,
+       "linkedByJoint": false
+      },
+      {
+       "body": "spoutLo",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "methods": "lock gate opened first (pool drains to the sill) | equaliser | break the exit gate",
+   "cost": 4,
+   "route": [
+    55.75,
+    50.25,
+    73.25,
+    17.25
+   ],
+   "targets": [
+    "lockGate",
+    "exitGate",
+    "divideA",
+    "equaliser"
+   ],
+   "windows": [
+    {
+     "target": "lockGate",
+     "width": 4,
+     "fine": false
+    },
+    {
+     "target": "exitGate",
+     "width": 7,
+     "fine": false
+    },
+    {
+     "target": "divideA",
+     "width": 3,
+     "fine": false
+    },
+    {
+     "target": "equaliser",
+     "width": 9,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "19/24",
+   "narrowest": 3,
+   "effects": [
+    {
+     "shot": 55.75,
+     "hit": "lockGate",
+     "set": [
+      {
+       "body": "poolRaft",
+       "moved": 3.3,
+       "turned": 0,
+       "broke": false,
+       "from": 3.7,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockRaft",
+       "moved": 3.2,
+       "turned": 0,
+       "broke": false,
+       "from": 12.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gem",
+       "moved": 3.3,
+       "turned": 17,
+       "broke": false,
+       "from": 3.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockGate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 50.25,
+     "hit": "exitGate",
+     "set": [
+      {
+       "body": "exitGate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 73.25,
+     "hit": "divideA",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 9.5,
+       "turned": 568,
+       "broke": false,
+       "from": 4.2,
+       "linkedByJoint": false
+      }
+     ]
+    },
+    {
+     "shot": 17.25,
+     "hit": "equaliser",
+     "set": [
+      {
+       "body": "poolRaft",
+       "moved": 3.1,
+       "turned": 0,
+       "broke": false,
+       "from": 13.6,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockRaft",
+       "moved": 3.4,
+       "turned": 0,
+       "broke": false,
+       "from": 4.3,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gem",
+       "moved": 7.9,
+       "turned": 385,
+       "broke": false,
+       "from": 4.4,
+       "linkedByJoint": false
+      },
+      {
+       "body": "equaliser",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "methods": "upper spout lowers the pool | lower spout | break the exit gate",
+   "cost": 4,
+   "route": [
+    55.75,
+    64.75,
+    61.25,
+    50.25
+   ],
+   "targets": [
+    "lockGate",
+    "spoutHi",
+    "spoutLo",
+    "exitGate"
+   ],
+   "windows": [
+    {
+     "target": "lockGate",
+     "width": 4,
+     "fine": false
+    },
+    {
+     "target": "spoutHi",
+     "width": 3,
+     "fine": false
+    },
+    {
+     "target": "spoutLo",
+     "width": 4,
+     "fine": false
+    },
+    {
+     "target": "exitGate",
+     "width": 7,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "24/24",
+   "narrowest": 3,
+   "effects": [
+    {
+     "shot": 55.75,
+     "hit": "lockGate",
+     "set": [
+      {
+       "body": "poolRaft",
+       "moved": 3.3,
+       "turned": 0,
+       "broke": false,
+       "from": 3.7,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockRaft",
+       "moved": 3.2,
+       "turned": 0,
+       "broke": false,
+       "from": 12.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gem",
+       "moved": 3.3,
+       "turned": 17,
+       "broke": false,
+       "from": 3.8,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockGate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 64.75,
+     "hit": "spoutHi",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 9.7,
+       "turned": 568,
+       "broke": false,
+       "from": 3.4,
+       "linkedByJoint": false
+      },
+      {
+       "body": "spoutHi",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 61.25,
+     "hit": "spoutLo",
+     "set": [
+      {
+       "body": "poolRaft",
+       "moved": 3.1,
+       "turned": 0,
+       "broke": false,
+       "from": 5,
+       "linkedByJoint": false
+      },
+      {
+       "body": "lockRaft",
+       "moved": 2.8,
+       "turned": 0,
+       "broke": false,
+       "from": 11.1,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gem",
+       "moved": 2.8,
+       "turned": 5,
+       "broke": false,
+       "from": 10.1,
+       "linkedByJoint": false
+      },
+      {
+       "body": "spoutLo",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    },
+    {
+     "shot": 50.25,
+     "hit": "exitGate",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 10.3,
+       "turned": 366,
+       "broke": false,
+       "from": 1.1,
+       "linkedByJoint": false
+      },
+      {
+       "body": "exitGate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "shortcuts": {
+  "winsInTwoOrFewer": [],
+  "unintendedFamilies": []
+ },
+ "mistakeProbes": [
+  {
+   "after": "equaliser",
+   "where": "first shot",
+   "bestBefore": 4,
+   "result": "gem lost (the level says so)",
+   "recoverable": false,
+   "announced": true,
+   "extraShots": null
+  },
+  {
+   "after": "divideA",
+   "where": "first shot",
+   "bestBefore": 4,
+   "result": "best finish 5 shots (★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "spoutLo",
+   "where": "first shot",
+   "bestBefore": 4,
+   "result": "gem lost (the level says so)",
+   "recoverable": false,
+   "announced": true,
+   "extraShots": null
+  },
+  {
+   "after": "exitGate > equaliser",
+   "where": "after exitGate",
+   "bestBefore": 4,
+   "result": "gem lost (the level says so)",
+   "recoverable": false,
+   "announced": true,
+   "extraShots": null
+  },
+  {
+   "after": "exitGate > divideA",
+   "where": "after exitGate",
+   "bestBefore": 4,
+   "result": "best finish 5 shots (★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "exitGate > spoutLo",
+   "where": "after exitGate",
+   "bestBefore": 4,
+   "result": "gem lost (the level says so)",
+   "recoverable": false,
+   "announced": true,
+   "extraShots": null
+  },
+  {
+   "after": "lockGate > equaliser",
+   "where": "after lockGate",
+   "bestBefore": 4,
+   "result": "gem lost (the level says so)",
+   "recoverable": false,
+   "announced": true,
+   "extraShots": null
+  },
+  {
+   "after": "lockGate > divideA",
+   "where": "after lockGate",
+   "bestBefore": 4,
+   "result": "best finish 5 shots (★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  }
+ ],
+ "mistakeCosts": {
+  "gem lost": 5,
+  "+1 shot": 3
+ },
+ "readabilityRisks": [
+  {
+   "risk": "effect far from the impact",
+   "detail": "hitting lockGate moves lockRaft 12.7–12.8 m from the impact, with no joint linking them (through falling, rolling or floating bodies)"
+  },
+  {
+   "risk": "effect far from the impact",
+   "detail": "hitting equaliser moves poolRaft 13.6–13.8 m from the impact, with no joint linking them (through falling, rolling or floating bodies)"
+  },
+  {
+   "risk": "hidden at the start",
+   "detail": "poolWall cannot be hit at the start; it becomes reachable only after earlier shots"
+  },
+  {
+   "risk": "narrow target",
+   "detail": "spoutLo is 1° wide on a ★★★ plan (ballast cannonball on the raft | lower spout | break the exit gate)"
+  },
+  {
+   "risk": "effect far from the impact",
+   "detail": "hitting spoutLo moves lockRaft, gem 10.1–11.8 m from the impact, with no joint linking them (through falling, rolling or floating bodies)"
+  },
+  {
+   "risk": "narrow target",
+   "detail": "spoutLo is 1° wide on a ★★★ plan (lock gate opened first (pool drains to the sill) | lower spout | break the exit gate)"
+  }
+ ],
+ "contextSensitiveWithConsequence": [
+  "equaliser",
+  "spoutLo"
+ ],
+ "diagnostics": [
+  {
+   "name": "Minimal strategy families",
+   "status": "ok",
+   "value": 6,
+   "note": "M24 has 5. One or two usually means a single intended answer."
+  },
+  {
+   "name": "Different costs between plans",
+   "status": "watch",
+   "value": "4 shots",
+   "note": "When every plan costs the same, choosing between them carries no stakes."
+  },
+  {
+   "name": "Scarce resource with competing uses",
+   "status": "watch",
+   "value": "none",
+   "note": "M24's central decision: where to spend the great stone."
+  },
+  {
+   "name": "Context-sensitive targets whose wrong use costs 2+ shots or the plan",
+   "status": "ok",
+   "value": "equaliser, spoutLo",
+   "note": "Right in one situation, costly in another: the player must read the state. (5 targets are right somewhere and wrong somewhere, at any cost.)"
+  },
+  {
+   "name": "Probed mistakes costing 2+ shots, the plan or the gem",
+   "status": "ok",
+   "value": "5 of 8 (5 gem lost, 3 +1 shot)",
+   "note": "If every mistake costs one shot, decisions carry little weight."
+  },
+  {
+   "name": "Some probed mistakes are recoverable",
+   "status": "ok",
+   "value": "3 of 8",
+   "note": "Players learn more from mistakes they can still recover from."
+  },
+  {
+   "name": "★★★ plans needing a target under 3°",
+   "status": "watch",
+   "value": "2 of 6",
+   "note": "Precision should decide at most the cleverest plan."
+  },
+  {
+   "name": "Unintended shortcuts",
+   "status": "ok",
+   "value": "0 two-shot wins, 0 unintended families",
+   "note": ""
+  },
+  {
+   "name": "Readability risks flagged",
+   "status": "info",
+   "value": 6,
+   "note": "Risks to check in playtesting, not verdicts."
+  },
+  {
+   "name": "Winning shot sequences found (not a depth measure)",
+   "status": "info",
+   "value": 23,
+   "note": "Reported only to show it is NOT depth: it mostly counts reorderings and wasted shots."
+  }
+ ],
+ "seconds": 11
+}

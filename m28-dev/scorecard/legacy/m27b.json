@@ -1,0 +1,120 @@
+{
+  "doc": "Scorecard analysis for the hand-written M27B The Timber Viaduct, in the level-file vocabulary.",
+  "zones": [],
+  "resources": [
+    {
+      "id": "cannonballs",
+      "scarce": false
+    }
+  ],
+  "subgoals": [
+    {
+      "id": "near pier",
+      "methods": [
+        {
+          "name": "tip and sink",
+          "when": [
+            {
+              "broken": "leg1L"
+            },
+            {
+              "broken": "crib1L"
+            }
+          ],
+          "uses": [
+            "cannonballs"
+          ],
+          "redundant": true
+        },
+        {
+          "name": "tip the span (leg)",
+          "when": [
+            {
+              "broken": "leg1L"
+            }
+          ],
+          "uses": [
+            "cannonballs"
+          ]
+        },
+        {
+          "name": "sink the pier (crib)",
+          "when": [
+            {
+              "broken": "crib1L"
+            }
+          ],
+          "uses": [
+            "cannonballs"
+          ]
+        },
+        {
+          "name": "untouched",
+          "when": [],
+          "uses": [],
+          "intended": false
+        }
+      ]
+    },
+    {
+      "id": "far pier",
+      "methods": [
+        {
+          "name": "tip and sink",
+          "when": [
+            {
+              "broken": "leg2L"
+            },
+            {
+              "broken": "crib2L"
+            }
+          ],
+          "uses": [
+            "cannonballs"
+          ],
+          "redundant": true
+        },
+        {
+          "name": "tip the span (leg)",
+          "when": [
+            {
+              "broken": "leg2L"
+            }
+          ],
+          "uses": [
+            "cannonballs"
+          ]
+        },
+        {
+          "name": "sink the pier (crib)",
+          "when": [
+            {
+              "broken": "crib2L"
+            }
+          ],
+          "uses": [
+            "cannonballs"
+          ]
+        },
+        {
+          "name": "push the gem with a shot",
+          "when": [
+            {
+              "hit": "gem"
+            }
+          ],
+          "uses": [
+            "cannonballs"
+          ],
+          "intended": false
+        },
+        {
+          "name": "untouched",
+          "when": [],
+          "uses": [],
+          "intended": false
+        }
+      ]
+    }
+  ]
+}

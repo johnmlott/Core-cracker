@@ -1,0 +1,6 @@
+00:33:00 The Sluice Lock (M26, hand-written): exhaustive search to 4 shots (the level's ★★★ threshold)
+00:33:00 search reused from cache m26-f1363dbc0198.json
+00:33:22 probe divideA: best finish 5 shots (★★)
+00:33:35 probe exitGate > divideA: best finish 5 shots (★★)
+00:34:35 probe lockGate > divideA: best finish 5 shots (★★)
+00:34:47 done in 107 s → /home/claude/core-cracker/m28-dev/scorecards/m26.scorecard.md

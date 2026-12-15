@@ -1,0 +1,465 @@
+{
+  "format": "core-cracker-level",
+  "version": 1,
+  "id": "M24",
+  "title": "The Stone Orchard",
+  "goal": "Get the gem into the basin.",
+  "source": "Milestone 24, rebuilt from parts. Every value and relationship is the original's; nothing new.",
+  "maxShots": 10,
+  "stars": {
+    "three": 4,
+    "two": 5
+  },
+  "quietV": 0.004,
+  "parts": [
+    {
+      "id": "board",
+      "type": "sunkBasin",
+      "params": {
+        "x0": 5.6,
+        "x1": 10.4,
+        "pit": 20.4,
+        "lip": 18.2,
+        "wall": 0.4
+      }
+    },
+    {
+      "id": "causeway",
+      "type": "ground",
+      "params": {
+        "x0": "=@board.x1",
+        "y0": 18.3,
+        "x1": "=@ravine.x0",
+        "y1": "=@ravine.yL",
+        "group": -7
+      }
+    },
+    {
+      "id": "ravine",
+      "type": "ravine",
+      "params": {
+        "x0": 17.0,
+        "x1": 21.0,
+        "bottom": 18.9,
+        "yL": 16.8,
+        "yR": 16.0
+      }
+    },
+    {
+      "id": "hill",
+      "type": "ground",
+      "params": {
+        "x0": "=@ravine.x1",
+        "y0": "=@ravine.yR",
+        "x1": 26.8,
+        "y1": "=@terrace.y0 + 0.05",
+        "group": -7
+      }
+    },
+    {
+      "id": "terrace",
+      "type": "ground",
+      "params": {
+        "x0": 27.25,
+        "y0": 14.0,
+        "x1": 34.5,
+        "y1": 13.85,
+        "group": -3
+      }
+    },
+    {
+      "id": "slotFloor",
+      "type": "block",
+      "params": {
+        "x": "=(@hill.x1 + @terrace.x0) / 2",
+        "y": "=@terrace.y0 + 3.4 + 0.5",
+        "w": "=@terrace.x0 - @hill.x1",
+        "h": 1
+      }
+    },
+    {
+      "id": "crane",
+      "type": "crane",
+      "params": {
+        "x": 31.0,
+        "py": 10.3,
+        "postTop": "=@ledge.top",
+        "postBase": "=@terrace.y1"
+      },
+      "names": {
+        "counterweight": "counterweight"
+      }
+    },
+    {
+      "id": "gate",
+      "type": "slidingGate",
+      "params": {
+        "crane": "@crane",
+        "slot": "@terrace",
+        "x": "=@crane.x - @crane.rodAt * cos(@crane.a)",
+        "groundY": "=@terrace.y0"
+      }
+    },
+    {
+      "id": "gem",
+      "type": "gem",
+      "params": {
+        "x": "=@gate.x + @gate.t / 2 + 0.63",
+        "y": "=surf(@terrace.surface, @gate.x + 0.8) - 0.62"
+      }
+    },
+    {
+      "id": "ledge",
+      "type": "ledge",
+      "params": {
+        "x0": 23.5,
+        "x1": "=@crane.x - 0.35",
+        "top": 6.0
+      }
+    },
+    {
+      "id": "big",
+      "type": "boulder",
+      "params": {
+        "on": "@ledge.surface",
+        "x": 26.1,
+        "r": 1.0,
+        "density": 7.0,
+        "friction": 0.7
+      }
+    },
+    {
+      "id": "chock",
+      "type": "post",
+      "params": {
+        "on": "@ledge.surface",
+        "x": "=@big.x - @big.r - w / 2 - 0.02",
+        "w": 0.45,
+        "h": 0.9,
+        "hp": 15,
+        "sink": 0.05
+      }
+    },
+    {
+      "id": "stone1",
+      "type": "boulder",
+      "params": {
+        "on": "@causeway.surface",
+        "x": 13.8,
+        "r": 0.8,
+        "density": 3.0,
+        "friction": 0.7,
+        "fit": "slope"
+      }
+    },
+    {
+      "id": "stone2",
+      "type": "boulder",
+      "params": {
+        "on": "@causeway.surface",
+        "x": "=@stone1.x + 2 * @stone1.r + 0.02",
+        "r": 0.8,
+        "density": 3.0,
+        "friction": 0.7,
+        "fit": "slope"
+      }
+    },
+    {
+      "id": "curb",
+      "type": "post",
+      "params": {
+        "on": "@causeway.surface",
+        "x": "=@stone1.x - @stone1.r - w / 2 - 0.05",
+        "w": 0.45,
+        "h": 2.2,
+        "hp": 40,
+        "sink": 0.15
+      }
+    },
+    {
+      "id": "bridge",
+      "type": "drawbridge",
+      "params": {
+        "hingeOn": "@hill",
+        "hx": "=@ravine.x1 - 0.1",
+        "hy": "=@ravine.yR"
+      }
+    }
+  ],
+  "win": {
+    "type": "restInBasin",
+    "gem": "gem",
+    "basin": "@board",
+    "below": "=FLOOR - 1.4",
+    "maxSpeed": 1,
+    "steps": 20
+  },
+  "lose": [
+    {
+      "say": "The gem left the orchard.",
+      "body": "gem",
+      "inactive": true
+    },
+    {
+      "say": "The gem fell into the ravine.",
+      "body": "gem",
+      "xGt": "=@ravine.x0",
+      "xLt": "=@ravine.x1",
+      "yGt": "=max(@ravine.yL, @ravine.yR) + 0.5"
+    },
+    {
+      "say": "The gem bounced out of the basin.",
+      "body": "gem",
+      "xLt": "=@board.x0 - 0.3",
+      "yGt": "=FLOOR - 1.3"
+    }
+  ],
+  "analysis": {
+    "doc": "Read only by the scorecard (m28-dev/scorecard.js). It names what the designer intends; the scorecard measures whether play agrees.",
+    "ignoreTargets": [
+      "table",
+      "tableL",
+      "wallL",
+      "wallR"
+    ],
+    "fineTargets": [
+      "crane",
+      "bridge",
+      "counterweight"
+    ],
+    "zones": [
+      {
+        "name": "bucket",
+        "body": "crane",
+        "x": [
+          "=-@crane.bucket.1",
+          "=-@crane.bucket.0"
+        ],
+        "y": [
+          "=-@crane.bucketH - 1.5",
+          0
+        ]
+      },
+      {
+        "name": "basket",
+        "body": "bridge",
+        "needsActive": true,
+        "x": [
+          "=-0.2 - @bridge.basket.w",
+          -0.1
+        ],
+        "y": [
+          "=-@bridge.len / 2 + @bridge.basket.at - @bridge.basket.h - 0.6",
+          "=-@bridge.len / 2 + @bridge.basket.at"
+        ]
+      },
+      {
+        "name": "ravine",
+        "x": [
+          "=@ravine.x0",
+          "=@ravine.x1"
+        ],
+        "y": [
+          15.2,
+          null
+        ]
+      },
+      {
+        "name": "basin",
+        "x": [
+          "=@board.x0",
+          "=@board.x1"
+        ]
+      },
+      {
+        "name": "causeway",
+        "x": [
+          "=@board.x1",
+          "=@ravine.x0"
+        ],
+        "y": [
+          null,
+          17
+        ]
+      },
+      {
+        "name": "hill",
+        "x": [
+          "=@ravine.x1",
+          "=@hill.x1"
+        ]
+      },
+      {
+        "name": "terrace",
+        "x": [
+          "=@hill.x1",
+          null
+        ]
+      }
+    ],
+    "state": {
+      "breakables": [
+        "bridge",
+        "curb",
+        "chock",
+        "ledge",
+        "gate"
+      ],
+      "positions": [
+        "gem",
+        "big",
+        "stone1",
+        "stone2"
+      ],
+      "angles": [
+        [
+          "bridge",
+          15
+        ],
+        [
+          "crane",
+          6
+        ]
+      ]
+    },
+    "resources": [
+      {
+        "id": "great stone",
+        "body": "big",
+        "scarce": true
+      },
+      {
+        "id": "cannonballs",
+        "scarce": false
+      }
+    ],
+    "subgoals": [
+      {
+        "id": "open the gate",
+        "methods": [
+          {
+            "name": "break the gate",
+            "when": [
+              {
+                "broken": "gate"
+              }
+            ],
+            "uses": [
+              "cannonballs"
+            ]
+          },
+          {
+            "name": "great stone into the crane bucket",
+            "when": [
+              {
+                "angleBelow": [
+                  "crane",
+                  0
+                ]
+              },
+              {
+                "zone": [
+                  "big",
+                  "bucket"
+                ]
+              }
+            ],
+            "uses": [
+              "great stone"
+            ]
+          },
+          {
+            "name": "cannonballs into the crane bucket",
+            "when": [
+              {
+                "angleBelow": [
+                  "crane",
+                  0
+                ]
+              }
+            ],
+            "uses": [
+              "cannonballs"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cross the ravine",
+        "methods": [
+          {
+            "name": "break the bridge",
+            "when": [
+              {
+                "broken": "bridge"
+              }
+            ],
+            "uses": [
+              "cannonballs"
+            ],
+            "note": "the gem must then cross some other way"
+          },
+          {
+            "name": "great stone into the bridge basket",
+            "when": [
+              {
+                "angleBelow": [
+                  "bridge",
+                  -45
+                ]
+              },
+              {
+                "broken": "chock"
+              },
+              {
+                "notZone": [
+                  "big",
+                  "bucket"
+                ]
+              }
+            ],
+            "uses": [
+              "great stone"
+            ]
+          },
+          {
+            "name": "cannonballs into the bridge basket",
+            "when": [
+              {
+                "angleBelow": [
+                  "bridge",
+                  -45
+                ]
+              }
+            ],
+            "uses": [
+              "cannonballs"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "clear the stones",
+        "methods": [
+          {
+            "name": "break the curb",
+            "when": [
+              {
+                "broken": "curb"
+              }
+            ],
+            "uses": [
+              "cannonballs"
+            ]
+          },
+          {
+            "name": "stones moved without breaking the curb",
+            "when": [],
+            "uses": [],
+            "intended": false
+          }
+        ]
+      }
+    ]
+  }
+}

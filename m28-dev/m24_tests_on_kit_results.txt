@@ -1,0 +1,61 @@
+M24 is now the kit build: yes
+
+== stability, preview, replay
+PASS Stands still for 30 s untouched  largest drift 0.0e+0 m ()
+PASS Aim preview matches the real flight to the first contact  {"steps":1208,"worst":0}
+PASS Replays identically [32,49,16.5]
+PASS Replays identically [16.5,52.5,31.75,31.75]
+
+== each mechanism on its own (real physics, no scripts)
+PASS Ledge gone: the great stone drops into the crane bucket, the crane tips, the rod sinks the gate, the gem rolls down to the bridge  {"big":"bucket","crane":-13,"gem":[22,15]}
+PASS Chock gone: the great stone rolls off the open end into the bridge basket and its weight lowers the drawbridge flat  {"bridge":-94}
+PASS Curb gone: both orchard stones roll down the causeway into the basin
+PASS The upright bridge holds back the gem (and anything else rolling down the orchard)  [22,15]
+
+== consequences that cannot be undone
+PASS Use the great stone for the crane and it is gone for the bridge (removing the chock afterwards does nothing)
+PASS Use it for the bridge and the crane stays shut (breaking the ledge afterwards drops nothing)
+PASS Lower the bridge before clearing the causeway and it comes down on the stones (it does not lie flat)  {"bridge":-60}
+PASS Break the bridge instead of lowering it and the gem falls into the ravine: the page says it is stuck  The gem fell into the ravine.
+
+== the collection basin and victory
+PASS The basin is a pit sunk into the table between x 5.6 and 10.4 m, 0.9 m deep, with a low stone lip on its far side
+PASS A gem dropped into the basin wins
+PASS A gem stopped on the causeway behind the orchard stones does not win
+PASS A gem resting on the table outside the basin lip does not win
+PASS Victory needs the gem to stay in the basin for a moment (a gem bouncing across does not count)  won after 54 steps
+PASS Route [16.5,52.5,31.75,31.75] wins only once the gem has rolled down the causeway into the basin  [8,18.7]
+PASS Route [68.5,66.25,16.5] wins only once the gem has rolled down the causeway into the basin  [9.8,18.7]
+
+== routes found by the strategy explorer, replayed in the real game (stars: 3 = 4 or fewer, 2 = 5, 1 = 6–10)
+PASS Score thresholds: 3 stars for 4 shots or fewer, 2 stars for 5, 1 star for 6–10  3333211111
+PASS A win in 4 shots (four-shot route after 0 wasted shots) scores 3 stars  {"won":true,"shots":4,"stars":3}
+PASS A win in 5 shots (four-shot route after 1 wasted shot) scores 2 stars  {"won":true,"shots":5,"stars":2}
+PASS A win in 6 shots (four-shot route after 2 wasted shots) scores 1 star  {"won":true,"shots":6,"stars":1}
+PASS A win in 7 shots (four-shot route after 3 wasted shots) scores 1 star  {"won":true,"shots":7,"stars":1}
+PASS Expert: a ball into the bridge basket, the ledge, the curb [32,49,16.5]  {"won":true,"shots":3,"stars":3,"approach":"great stone tips the crane + drawbridge lowered by cannonballs in its basket + curb broken"}
+PASS Great stone to the bridge, break the gate [16.5,52.5,31.75,31.75]  {"won":true,"shots":4,"stars":3,"approach":"gate broken + drawbridge lowered by the great stone + curb broken"}
+PASS Great stone to the crane, two balls into the bridge basket [49,28,28,16.5]  {"won":true,"shots":4,"stars":3,"approach":"great stone tips the crane + drawbridge lowered by cannonballs in its basket + curb broken"}
+
+== aiming windows (fixed power, 0.25° census from the start)
+PASS curb can be hit across at least 6°  11.5°
+PASS bridge can be hit across at least 6°  12°
+PASS big can be hit across at least 6°  10.75°
+PASS ledge can be hit across at least 2°  4.5°
+PASS chock can be hit across at least 2°  3.25°
+PASS A four-shot route survives ±0.5° on every shot in most combinations  43/81
+PASS The three-shot route survives ±0.5° on every shot  27/27
+
+== shortcut census
+PASS No one-shot win  none (0.25° census)
+PASS No two-shot win (2° grid of both shots)  none
+
+== shot limit and failure feedback
+PASS The level allows 10 shots
+PASS Not declared stuck while still winnable []
+PASS Not declared stuck while still winnable [16.5]
+PASS Not declared stuck while still winnable [52.5]
+PASS Not declared stuck while still winnable [49]
+PASS Not declared stuck while still winnable [16.5,52.5]
+
+42 passed, 0 failed  (219 s)

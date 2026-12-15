@@ -1,0 +1,19 @@
+PASS Moving the crane 1 m moves its post, counterweight, gate, gem and rod with it  — {"post":1,"beam":1,"gate":1,"gem":1}
+PASS …and the ledge, which ends at the crane post, grows to meet it (the stone on it stays put)
+PASS Moving the first orchard stone moves the second stone and the curb that holds them  — both moved −0.8 m; the stones sit lower because the causeway slopes down
+PASS Raising the terrace lifts the gate, the gem on it, the slot floor and the top of the hill
+PASS An unbreakable chock is one number in the level file (the chock survives a direct hit)
+PASS Star thresholds come from the level file, not from a rule like "minimum + 1"
+PASS A level may bring its own cannon: shots and the aim preview both start there
+PASS Without one, the Milestone 24 cannon is used
+PASS A level file with an unknown part type is rejected with a clear message  — level file: part "gate": unknown type "trapdoor"
+PASS A level file with a missing required parameter is rejected with a clear message  — level file: part "big" needs parameter "r"
+PASS A level file with a reference to a part that does not exist is rejected with a clear message  — level file: no part "portcullis"
+PASS A level file with a duplicate part id is rejected with a clear message  — level file: every part needs a unique id (gem)
+PASS A level file with a newer format version is rejected with a clear message  — level file: unsupported version 2 (this kit reads version 1)
+PASS A level file with a typo in an expression is rejected with a clear message  — unexpected "*" in @gate.x + * 2
+PASS Two builds from the same file play out identically
+PASS Every body records the stable part id it was built from (what a Workshop selects and edits)
+PASS The Stone Orchard uses 11 of the 11 prefabs; every prefab is documented with a purpose and roles  — sunkBasin, ground, block, ravine, crane, slidingGate, gem, ledge, boulder, post, drawbridge
+
+17 passed, 0 failed

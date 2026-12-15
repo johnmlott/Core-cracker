@@ -1,0 +1,25 @@
+
+== the built world (bodies, fixtures, materials, joints, limits, flags)
+PASS Identical as built: 24 bodies, 5 joints, every value bit for bit  — no difference
+PASS Identical after the opening settle (900 steps)  — no difference
+
+== aim preview
+PASS The preview hits the same part along the same path at all 353 angles (1°–89°, 0.25° apart)  — 
+
+== step-by-step runs (positions, angles, velocities after every step; events; damage; result)
+PASS win: stone to crane, cannonballs to bridge (3) [16.5,49,28]  — 1728 steps, 2481 events (24 hits, 2 breaks), won at step 1618
+PASS win: gate broken, stone to bridge (4) [16.5,52.75,31.75,31.75]  — 3672 steps, 92 events (43 hits, 3 breaks), won at step 3559
+PASS win: cannonballs to crane, stone to bridge (4) [16.5,59.75,59.5,53]  — 4212 steps, 534 events (37 hits, 3 breaks), won at step 4209
+PASS win: gate broken, cannonballs to bridge (4) [16.5,74.25,31.75,31.75]  — 3342 steps, 71 events (45 hits, 2 breaks), won at step 3302
+PASS win: stone to crane, bridge broken (4) [31.75,49,77.25,16.5]  — 1818 steps, 3041 events (25 hits, 3 breaks), won at step 1716
+PASS win after a wasted first shot into the crane (5) [43.5,16.5,43.5,49,36.5]  — 3726 steps, 3263 events (39 hits, 2 breaks), won at step 3270
+PASS loss: gem falls into the ravine [24.75,49]  — 1812 steps, 2700 events (14 hits, 2 breaks), The gem fell into the ravine.
+PASS loss: gem bounces out of the basin [74.25,16.5,13,49]  — 3360 steps, 1636 events (34 hits, 2 breaks), The gem bounced out of the basin.
+PASS mistake: stone released to the bridge before the stones are cleared (no win) [52.75,16.5,31.75,31.75,49]  — 3732 steps, 340 events (54 hits, 4 breaks), not won
+PASS mistake: shots into the causeway [16.5,13,13,13]  — 2916 steps, 53 events (34 hits, 1 breaks), not won
+PASS out of shots: ten shots that never finish [13,26.5,40,60,70,80,85,13,26.5,40]  — 4752 steps, 77 events (49 hits, 2 breaks), not won
+
+== deterministic replay of the kit build
+PASS Two runs of the kit build give bit-identical results
+
+15 passed, 0 failed

@@ -1,0 +1,14 @@
+00:32:05 The Timber Viaduct (M27B, hand-written): exhaustive search to 4 shots (the level's ★★★ threshold)
+00:32:05 {"depth":1,"states":12,"live":11,"sims":21,"sec":1}
+00:32:07 {"depth":2,"states":68,"live":56,"sims":243,"sec":2}
+00:32:13 {"depth":3,"states":290,"live":214,"sims":1328,"sec":9}
+00:32:37 {"depth":4,"states":1069,"live":747,"sims":5349,"sec":32}
+00:32:40 probe crib1L > leg1L: best finish 4 shots (★★★)
+00:32:41 probe crib1L > gate: best finish 4 shots (★★★)
+00:32:42 probe leg1L > crib1L: best finish 4 shots (★★★)
+00:32:43 probe crib1L > crib2L > leg1L: best finish 4 shots (★★★)
+00:32:43 probe crib1L > crib2L > leg2L: best finish 4 shots (★★★)
+00:32:44 probe crib1L > leg2L > leg1L: best finish 4 shots (★★★)
+00:32:46 probe crib1L > leg2L > crib2L: best finish 4 shots (★★★)
+00:32:47 probe crib1L > leg2L > farBank: best finish 4 shots (★★★)
+00:32:51 done in 46 s → /home/claude/core-cracker/m28-dev/scorecards/m27b.scorecard.md

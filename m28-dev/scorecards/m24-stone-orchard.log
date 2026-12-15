@@ -1,0 +1,11 @@
+00:34:47 M24 (kit: m24-stone-orchard.json): exhaustive search to 4 shots (the level's ★★★ threshold)
+00:34:47 search reused from cache m24-stone-orchard-dfa7dc77b7f4.json
+00:37:07 probe bridge: best finish 4 shots (★★★)
+00:38:03 probe chock: no win within 5 shots (plan-relevant targets only), and the level does not say it is lost
+00:40:40 probe big: best finish 4 shots (★★★)
+00:40:48 probe curb > bridge: no win within 5 shots (plan-relevant targets only), and the level does not say it is lost
+00:40:55 probe curb > chock: best finish 4 shots (★★★)
+00:41:23 probe curb > big: best finish 4 shots (★★★)
+00:41:38 probe bridge > bridge: best finish 4 shots (★★★)
+00:41:49 probe bridge > chock: no win within 5 shots (plan-relevant targets only), and the level does not say it is lost
+00:42:08 done in 440 s → /home/claude/core-cracker/m28-dev/scorecards/m24-stone-orchard.scorecard.md

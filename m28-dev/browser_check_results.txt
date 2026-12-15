@@ -1,0 +1,25 @@
+{
+ "844x390": {
+  "errors": [],
+  "sameWorldAsOriginalPage": true,
+  "title": "The Stone Orchard \u00b7 Core Cracker",
+  "fits": true,
+  "won": true,
+  "winCard": "\u2605\u2605\u2605",
+  "retryResets": true,
+  "outOfShotsCard": true
+ },
+ "667x375": {
+  "errors": [],
+  "sameWorldAsOriginalPage": true,
+  "title": "The Stone Orchard \u00b7 Core Cracker",
+  "fits": true
+ },
+ "390x844": {
+  "errors": [],
+  "sameWorldAsOriginalPage": true,
+  "title": "The Stone Orchard \u00b7 Core Cracker",
+  "fits": true
+ }
+}
+ALL OK

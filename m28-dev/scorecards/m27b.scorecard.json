@@ -1,0 +1,769 @@
+{
+ "level": "The Timber Viaduct (M27B, hand-written)",
+ "stars": {
+  "three": 4,
+  "two": 6
+ },
+ "maxShots": 12,
+ "horizon": 4,
+ "statesExplored": 1069,
+ "shotsSimulated": 5349,
+ "minimumShots": 3,
+ "winningStatesNaive": 29,
+ "families": [
+  {
+   "methods": {
+    "near pier": "sink the pier (crib)",
+    "far pier": "sink the pier (crib)"
+   },
+   "cost": 3,
+   "stars": 3,
+   "winningStates": 2,
+   "unintended": [],
+   "redundant": false
+  },
+  {
+   "methods": {
+    "near pier": "sink the pier (crib)",
+    "far pier": "tip the span (leg)"
+   },
+   "cost": 3,
+   "stars": 3,
+   "winningStates": 4,
+   "unintended": [],
+   "redundant": false
+  },
+  {
+   "methods": {
+    "near pier": "tip the span (leg)",
+    "far pier": "tip the span (leg)"
+   },
+   "cost": 3,
+   "stars": 3,
+   "winningStates": 7,
+   "unintended": [],
+   "redundant": false
+  },
+  {
+   "methods": {
+    "near pier": "tip the span (leg)",
+    "far pier": "push the gem with a shot"
+   },
+   "cost": 3,
+   "stars": 3,
+   "winningStates": 6,
+   "unintended": [
+    "push the gem with a shot"
+   ],
+   "redundant": false
+  },
+  {
+   "methods": {
+    "near pier": "tip and sink",
+    "far pier": "sink the pier (crib)"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 2,
+   "unintended": [],
+   "redundant": true
+  },
+  {
+   "methods": {
+    "near pier": "tip and sink",
+    "far pier": "tip the span (leg)"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 2,
+   "unintended": [],
+   "redundant": true
+  },
+  {
+   "methods": {
+    "near pier": "tip and sink",
+    "far pier": "push the gem with a shot"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 2,
+   "unintended": [
+    "push the gem with a shot"
+   ],
+   "redundant": true
+  },
+  {
+   "methods": {
+    "near pier": "sink the pier (crib)",
+    "far pier": "tip and sink"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 2,
+   "unintended": [],
+   "redundant": true
+  },
+  {
+   "methods": {
+    "near pier": "sink the pier (crib)",
+    "far pier": "push the gem with a shot"
+   },
+   "cost": 4,
+   "stars": 3,
+   "winningStates": 2,
+   "unintended": [
+    "push the gem with a shot"
+   ],
+   "redundant": false
+  }
+ ],
+ "minimalFamilies": 3,
+ "minimalFamilyCosts": [
+  3
+ ],
+ "familiesEarning3Stars": 3,
+ "methods": [
+  {
+   "subgoal": "near pier",
+   "methods": [
+    {
+     "method": "tip the span (leg)",
+     "uses": [
+      "cannonballs"
+     ],
+     "cheapestPlan": 3
+    },
+    {
+     "method": "sink the pier (crib)",
+     "uses": [
+      "cannonballs"
+     ],
+     "cheapestPlan": 3
+    }
+   ]
+  },
+  {
+   "subgoal": "far pier",
+   "methods": [
+    {
+     "method": "tip the span (leg)",
+     "uses": [
+      "cannonballs"
+     ],
+     "cheapestPlan": 3
+    },
+    {
+     "method": "sink the pier (crib)",
+     "uses": [
+      "cannonballs"
+     ],
+     "cheapestPlan": 3
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "resource": "cannonballs",
+   "scarce": false,
+   "usableFor": [
+    "near pier (tip and sink, tip the span (leg), sink the pier (crib))",
+    "far pier (tip and sink, tip the span (leg), sink the pier (crib))"
+   ],
+   "competing": false,
+   "winsUsingItTwice": 29
+  }
+ ],
+ "competingResources": [],
+ "contextSensitiveTargets": [
+  "crib1L",
+  "block1",
+  "span1",
+  "leg1L",
+  "leg2L",
+  "gate",
+  "farBank",
+  "crib2L"
+ ],
+ "targetsWithAnEffect": 17,
+ "strongStates": 78,
+ "consequentialDecisions": 74,
+ "plausibleWrongMoves": {
+  "costs a shot": "11%",
+  "ends ★★★": "88%",
+  "gem lost": "1%"
+ },
+ "plausibleWrongMoveCount": 202,
+ "startMoves": {
+  "rim1L": "costs a shot",
+  "crib1L": "right",
+  "block1": "costs a shot",
+  "span1": "costs a shot",
+  "leg1L": "right",
+  "span2": "costs a shot",
+  "leg2L": "right",
+  "gate": "right",
+  "nearBank": "costs a shot"
+ },
+ "visibleAtStart": [
+  "cliff",
+  "pedestal1L",
+  "rim1L",
+  "crib1L",
+  "block1",
+  "span1",
+  "leg1L",
+  "span2",
+  "leg2L",
+  "farBank",
+  "gate",
+  "gem",
+  "nearBank"
+ ],
+ "routeWindows": [
+  {
+   "methods": "sink the pier (crib) | sink the pier (crib)",
+   "cost": 3,
+   "route": [
+    2.75,
+    19.75,
+    39.75
+   ],
+   "targets": [
+    "crib1L",
+    "crib2L",
+    "gate"
+   ],
+   "windows": [
+    {
+     "target": "crib1L",
+     "width": 4,
+     "fine": false
+    },
+    {
+     "target": "crib2L",
+     "width": 3,
+     "fine": false
+    },
+    {
+     "target": "gate",
+     "width": 5,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "9/27",
+   "narrowest": 3,
+   "effects": [
+    {
+     "shot": 2.75,
+     "hit": "crib1L",
+     "set": [
+      {
+       "body": "crib1L",
+       "moved": 0.1,
+       "turned": 0,
+       "broke": true,
+       "from": 1,
+       "linkedByJoint": true
+      },
+      {
+       "body": "block1",
+       "moved": 1.8,
+       "turned": 6,
+       "broke": false,
+       "from": 2,
+       "linkedByJoint": false
+      },
+      {
+       "body": "leg1L",
+       "moved": 2,
+       "turned": 10,
+       "broke": false,
+       "from": 3.4,
+       "linkedByJoint": false
+      },
+      {
+       "body": "leg1R",
+       "moved": 2.4,
+       "turned": 98,
+       "broke": false,
+       "from": 4,
+       "linkedByJoint": false
+      },
+      {
+       "body": "span1",
+       "moved": 1.8,
+       "turned": 3,
+       "broke": false,
+       "from": 4.5,
+       "linkedByJoint": false
+      }
+     ]
+    },
+    {
+     "shot": 19.75,
+     "hit": "crib2L",
+     "set": [
+      {
+       "body": "crib2L",
+       "moved": 0.1,
+       "turned": 0,
+       "broke": true,
+       "from": 1,
+       "linkedByJoint": true
+      },
+      {
+       "body": "block2",
+       "moved": 1.8,
+       "turned": 7,
+       "broke": false,
+       "from": 1.9,
+       "linkedByJoint": false
+      },
+      {
+       "body": "leg2L",
+       "moved": 2,
+       "turned": 10,
+       "broke": false,
+       "from": 3.1,
+       "linkedByJoint": false
+      },
+      {
+       "body": "leg2R",
+       "moved": 1.7,
+       "turned": 41,
+       "broke": false,
+       "from": 3.9,
+       "linkedByJoint": false
+      },
+      {
+       "body": "span2",
+       "moved": 1.6,
+       "turned": 12,
+       "broke": false,
+       "from": 4.3,
+       "linkedByJoint": false
+      }
+     ]
+    },
+    {
+     "shot": 39.75,
+     "hit": "gate",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 28.9,
+       "turned": 2536,
+       "broke": false,
+       "from": 1.2,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "methods": "sink the pier (crib) | tip the span (leg)",
+   "cost": 3,
+   "route": [
+    2.75,
+    28.25,
+    39.75
+   ],
+   "targets": [
+    "crib1L",
+    "leg2L",
+    "gate"
+   ],
+   "windows": [
+    {
+     "target": "crib1L",
+     "width": 4,
+     "fine": false
+    },
+    {
+     "target": "leg2L",
+     "width": 2,
+     "fine": false
+    },
+    {
+     "target": "gate",
+     "width": 5,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "16/27",
+   "narrowest": 2,
+   "effects": [
+    {
+     "shot": 2.75,
+     "hit": "crib1L",
+     "set": [
+      {
+       "body": "crib1L",
+       "moved": 0.1,
+       "turned": 0,
+       "broke": true,
+       "from": 1,
+       "linkedByJoint": true
+      },
+      {
+       "body": "block1",
+       "moved": 1.8,
+       "turned": 6,
+       "broke": false,
+       "from": 2,
+       "linkedByJoint": false
+      },
+      {
+       "body": "leg1L",
+       "moved": 2,
+       "turned": 10,
+       "broke": false,
+       "from": 3.4,
+       "linkedByJoint": false
+      },
+      {
+       "body": "leg1R",
+       "moved": 2.4,
+       "turned": 98,
+       "broke": false,
+       "from": 4,
+       "linkedByJoint": false
+      },
+      {
+       "body": "span1",
+       "moved": 1.8,
+       "turned": 3,
+       "broke": false,
+       "from": 4.5,
+       "linkedByJoint": false
+      }
+     ]
+    },
+    {
+     "shot": 28.25,
+     "hit": "leg2L",
+     "set": [
+      {
+       "body": "leg2L",
+       "moved": 0,
+       "turned": 0,
+       "broke": true,
+       "from": 0.5,
+       "linkedByJoint": true
+      }
+     ]
+    },
+    {
+     "shot": 39.75,
+     "hit": "gate",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 28.9,
+       "turned": 2513,
+       "broke": false,
+       "from": 1.2,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "methods": "tip the span (leg) | tip the span (leg)",
+   "cost": 3,
+   "route": [
+    16.25,
+    28.25,
+    36.5
+   ],
+   "targets": [
+    "leg1L",
+    "leg2L",
+    "farBank"
+   ],
+   "windows": [
+    {
+     "target": "leg1L",
+     "width": 3,
+     "fine": false
+    },
+    {
+     "target": "leg2L",
+     "width": 2,
+     "fine": false
+    },
+    {
+     "target": "farBank",
+     "width": 1.5,
+     "fine": false
+    }
+   ],
+   "survivesHalfDegree": "18/27",
+   "narrowest": 1.5,
+   "effects": [
+    {
+     "shot": 16.25,
+     "hit": "leg1L",
+     "set": [
+      {
+       "body": "leg1L",
+       "moved": 0.1,
+       "turned": 5,
+       "broke": true,
+       "from": 0.5,
+       "linkedByJoint": true
+      },
+      {
+       "body": "span1",
+       "moved": 0.8,
+       "turned": 18,
+       "broke": false,
+       "from": 2.2,
+       "linkedByJoint": false
+      }
+     ]
+    },
+    {
+     "shot": 28.25,
+     "hit": "leg2L",
+     "set": [
+      {
+       "body": "leg2L",
+       "moved": 0,
+       "turned": 0,
+       "broke": true,
+       "from": 0.5,
+       "linkedByJoint": true
+      }
+     ]
+    },
+    {
+     "shot": 36.5,
+     "hit": "farBank",
+     "set": [
+      {
+       "body": "gem",
+       "moved": 28.9,
+       "turned": 2557,
+       "broke": false,
+       "from": 2.1,
+       "linkedByJoint": false
+      },
+      {
+       "body": "gate",
+       "broke": true,
+       "from": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "shortcuts": {
+  "winsInTwoOrFewer": [],
+  "unintendedFamilies": [
+   {
+    "methods": {
+     "near pier": "tip the span (leg)",
+     "far pier": "push the gem with a shot"
+    },
+    "cost": 3,
+    "unintended": [
+     "push the gem with a shot"
+    ]
+   },
+   {
+    "methods": {
+     "near pier": "tip and sink",
+     "far pier": "push the gem with a shot"
+    },
+    "cost": 4,
+    "unintended": [
+     "push the gem with a shot"
+    ]
+   },
+   {
+    "methods": {
+     "near pier": "sink the pier (crib)",
+     "far pier": "push the gem with a shot"
+    },
+    "cost": 4,
+    "unintended": [
+     "push the gem with a shot"
+    ]
+   }
+  ]
+ },
+ "mistakeProbes": [
+  {
+   "after": "crib1L > leg1L",
+   "where": "after crib1L",
+   "bestBefore": 3,
+   "result": "best finish 4 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "crib1L > gate",
+   "where": "after crib1L",
+   "bestBefore": 3,
+   "result": "best finish 4 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "leg1L > crib1L",
+   "where": "after leg1L",
+   "bestBefore": 3,
+   "result": "best finish 4 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "crib1L > crib2L > leg1L",
+   "where": "after crib1L > crib2L",
+   "bestBefore": 3,
+   "result": "best finish 4 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "crib1L > crib2L > leg2L",
+   "where": "after crib1L > crib2L",
+   "bestBefore": 3,
+   "result": "best finish 4 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "crib1L > leg2L > leg1L",
+   "where": "after crib1L > leg2L",
+   "bestBefore": 3,
+   "result": "best finish 4 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "crib1L > leg2L > crib2L",
+   "where": "after crib1L > leg2L",
+   "bestBefore": 3,
+   "result": "best finish 4 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  },
+  {
+   "after": "crib1L > leg2L > farBank",
+   "where": "after crib1L > leg2L",
+   "bestBefore": 3,
+   "result": "best finish 4 shots (★★★)",
+   "recoverable": true,
+   "announced": false,
+   "extraShots": 1
+  }
+ ],
+ "mistakeCosts": {
+  "+1 shot": 8
+ },
+ "readabilityRisks": [
+  {
+   "risk": "hidden at the start",
+   "detail": "crib2L cannot be hit at the start; it becomes reachable only after earlier shots"
+  },
+  {
+   "risk": "long chain reaction",
+   "detail": "hitting crib1L sets 4 parts moving (block1, leg1L, leg1R, span1)"
+  },
+  {
+   "risk": "long chain reaction",
+   "detail": "hitting crib2L sets 4 parts moving (block2, leg2L, leg2R, span2)"
+  },
+  {
+   "risk": "narrow target",
+   "detail": "farBank is 1.5° wide on a ★★★ plan (tip the span (leg) | tip the span (leg))"
+  }
+ ],
+ "contextSensitiveWithConsequence": [],
+ "diagnostics": [
+  {
+   "name": "Minimal strategy families",
+   "status": "ok",
+   "value": 3,
+   "note": "M24 has 5. One or two usually means a single intended answer."
+  },
+  {
+   "name": "Different costs between plans",
+   "status": "watch",
+   "value": "3 shots",
+   "note": "When every plan costs the same, choosing between them carries no stakes."
+  },
+  {
+   "name": "Scarce resource with competing uses",
+   "status": "watch",
+   "value": "none",
+   "note": "M24's central decision: where to spend the great stone."
+  },
+  {
+   "name": "Context-sensitive targets whose wrong use costs 2+ shots or the plan",
+   "status": "watch",
+   "value": "none",
+   "note": "Right in one situation, costly in another: the player must read the state. (8 targets are right somewhere and wrong somewhere, at any cost.)"
+  },
+  {
+   "name": "Probed mistakes costing 2+ shots, the plan or the gem",
+   "status": "watch",
+   "value": "0 of 8 (8 +1 shot)",
+   "note": "If every mistake costs one shot, decisions carry little weight."
+  },
+  {
+   "name": "Some probed mistakes are recoverable",
+   "status": "ok",
+   "value": "8 of 8",
+   "note": "Players learn more from mistakes they can still recover from."
+  },
+  {
+   "name": "★★★ plans needing a target under 3°",
+   "status": "watch",
+   "value": "2 of 3",
+   "note": "Precision should decide at most the cleverest plan."
+  },
+  {
+   "name": "Unintended shortcuts",
+   "status": "watch",
+   "value": "0 two-shot wins, 3 unintended families",
+   "note": ""
+  },
+  {
+   "name": "Readability risks flagged",
+   "status": "info",
+   "value": 4,
+   "note": "Risks to check in playtesting, not verdicts."
+  },
+  {
+   "name": "Winning shot sequences found (not a depth measure)",
+   "status": "info",
+   "value": 29,
+   "note": "Reported only to show it is NOT depth: it mostly counts reorderings and wasted shots."
+  }
+ ],
+ "seconds": 44
+}
